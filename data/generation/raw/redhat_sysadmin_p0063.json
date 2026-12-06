@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How does the umask combine with base permissions to give the default permissions of new files and directories on RHEL 9?",
+  "response": "The umask strips permissions from the base value, which is 666 for files and 777 for directories. With the default umask of 0022 that yields 644 for new files and 755 for directories, so owners keep write access while group and others only read.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "On RHEL 9 my new files never get the execute bit, even with a umask of 000. Is this a fault?",
+  "response": "No, this is deliberate for security reasons: regular files cannot receive execute permission by default regardless of the umask, since their base permission starts without it. Directories, however, can still be created with execute permission.",
+  "question_type": "factual"
+ }
+]

@@ -1,0 +1,114 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 963, 964, 965
+TEXT:
+Regression Tests
+31.2.2. Locale Differences
+If you run the tests against a server that was initialized with a collation-order locale other than C, then
+there might be differences due to sort order and subsequent failures. The regression test suite is set
+up to handle this problem by providing alternate result files that together are known to handle a large
+number of locales.
+To run the tests in a different locale when using the temporary-installation method, pass the appropriate
+locale-related environment variables on the make command line, for example:
+make check LANG=de_DE.utf8
+(The regression test driver unsets LC_ALL, so it does not work to choose the locale using that variable.)
+To use no locale, either unset all locale-related environment variables (or set them to C) or use the
+following special invocation:
+make check NO_LOCALE=1
+When running the tests against an existing installation, the locale setup is determined by the existing
+installation. To change it, initialize the database cluster with a different locale by passing the
+appropriate options to initdb.
+In general, it is advisable to try to run the regression tests in the locale setup that is wanted for
+production use, as this will exercise the locale- and encoding-related code portions that will actually
+be used in production. Depending on the operating system environment, you might get failures, but
+then you will at least know what locale-specific behaviors to expect when running real applications.
+31.2.3. Date and Time Differences
+Most of the date and time results are dependent on the time zone environment. The reference files are
+generated for time zone America/Los_Angeles, and there will be apparent failures if the tests
+are not run with that time zone setting. The regression test driver sets environment variable PGTZ to
+America/Los_Angeles, which normally ensures proper results.
+31.2.4. Floating-Point Differences
+Some of the tests involve computing 64-bit floating-point numbers (double precision) from
+table columns. Differences in results involving mathematical functions of double precision
+columns have been observed. The float8 and geometry tests are particularly prone to small
+differences across platforms, or even with different compiler optimization settings. Human eyeball
+comparison is needed to determine the real significance of these differences which are usually 10
+places to the right of the decimal point.
+Some systems display minus zero as -0, while others just show 0.
+Some systems signal errors from pow() and exp() differently from the mechanism expected by the
+current PostgreSQL code.
+31.2.5. Row Ordering Differences
+You might see differences in which the same rows are output in a different order than what appears in
+the expected file. In most cases this is not, strictly speaking, a bug. Most of the regression test scripts
+are not so pedantic as to use an ORDER BY for every single SELECT, and so their result row orderings
+are not well-defined according to the SQL specification. In practice, since we are looking at the same
+queries being executed on the same data by the same software, we usually get the same result ordering
+on all platforms, so the lack of ORDER BY is not a problem. Some queries do exhibit cross-platform
+928
+
+Regression Tests
+ordering differences, however. When testing against an already-installed server, ordering differences
+can also be caused by non-C locale settings or non-default parameter settings, such as custom values
+of work_mem or the planner cost parameters.
+Therefore, if you see an ordering difference, it's not something to worry about, unless the query does
+have an ORDER BY that your result is violating. However, please report it anyway, so that we can add
+an ORDER BY to that particular query to eliminate the bogus “failure” in future releases.
+You might wonder why we don't order all the regression test queries explicitly to get rid of this issue
+once and for all. The reason is that that would make the regression tests less useful, not more, since
+they'd tend to exercise query plan types that produce ordered results to the exclusion of those that don't.
+31.2.6. Insufficient Stack Depth
+If the errors test results in a server crash at the select infinite_recurse() command, it
+means that the platform's limit on process stack size is smaller than the max_stack_depth parameter
+indicates. This can be fixed by running the server under a higher stack size limit (4MB is recommended
+with the default value of max_stack_depth). If you are unable to do that, an alternative is to reduce
+the value of max_stack_depth.
+On platforms supporting getrlimit(), the server should automatically choose a safe value of
+max_stack_depth; so unless you've manually overridden this setting, a failure of this kind is a
+reportable bug.
+31.2.7. The “random” Test
+The random test script is intended to produce random results. In very rare cases, this causes that
+regression test to fail. Typing:
+diff results/random.out expected/random.out
+should produce only one or a few lines of differences. You need not worry unless the random test
+fails repeatedly.
+31.2.8. Configuration Parameters
+When running the tests against an existing installation, some non-default parameter settings
+could cause the tests to fail. For example, changing parameters such as enable_seqscan or
+enable_indexscan could cause plan changes that would affect the results of tests that use
+EXPLAIN.
+31.3. Variant Comparison Files
+Since some of the tests inherently produce environment-dependent results, we have provided ways
+to specify alternate “expected” result files. Each regression test can have several comparison
+files showing possible results on different platforms. There are two independent mechanisms for
+determining which comparison file is used for each test.
+The first mechanism allows comparison files to be selected for specific platforms. There is a
+mapping file, src/test/regress/resultmap, that defines which comparison file to use for
+each platform. To eliminate bogus test “failures” for a particular platform, you first choose or make a
+variant result file, and then add a line to the resultmap file.
+Each line in the mapping file is of the form
+testname:output:platformpattern=comparisonfilename
+929
+
+Regression Tests
+The test name is just the name of the particular regression test module. The output value indicates
+which output file to check. For the standard regression tests, this is always out. The value corresponds
+to the file extension of the output file. The platform pattern is a pattern in the style of the Unix tool
+expr (that is, a regular expression with an implicit ^ anchor at the start). It is matched against the
+platform name as printed by config.guess. The comparison file name is the base name of the
+substitute result comparison file.
+For example: some systems lack a working strtof function, for which our workaround causes
+rounding errors in the float4 regression test. Therefore, we provide a variant comparison file,
+fl

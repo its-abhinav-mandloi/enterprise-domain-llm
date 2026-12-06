@@ -1,0 +1,133 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 10, 11, 12
+TEXT:
+Many packages use dependencies. Dependencies are additional packages required by the principal package
+in order to function properly. For example, the speech synthesis package festival depends upon the package
+alsa−utils, which is a package supplying the ALSA sound library tools needed for audio playback. In order
+for festival to function, it and all of its dependencies must be installed. The software management tools in
+Ubuntu will do this automatically.
+Apt
+The apt command is a powerful command-line tool, which works with Ubuntu’s Advanced Packaging Tool
+(APT) performing such functions as installation of new software packages, upgrade of existing software
+packages, updating of the package list index, and even upgrading the entire Ubuntu system.
+Some examples of popular uses for the apt utility:
+• Install a Package: Installation of packages using the apt tool is quite simple. For example, to install
+the nmap network scanner, type the following:
+sudo apt
+i n s t a l l nmap
+• Remove a Package: Removal of a package (or packages) is also straightforward. To remove the
+package installed in the previous example, type the following:
+sudo apt remove nmap
+Tip
+Multiple Packages: You may specify multiple packages to be installed or removed, sepa-
+rated by spaces.
+Notice
+Scripting: While apt is a command-line tool, it is intended to be used interactively, and not
+to be called from non-interactive scripts. The apt−get command should be used in scripts
+(perhaps with the −−quiet flag). For basic commands the syntax of the two tools is identical.
+Also, adding the −−purge option to apt remove will remove the package configuration files as well.
+This may or may not be the desired effect, so use with caution.
+• Update the Package Index: The APT package index is essentially a database of available packages
+from the repositories defined in the /etc/apt/sources. list file and in the /etc/apt/sources. list .d di-
+rectory. To update the local package index with the latest changes made in the repositories, type the
+following:
+sudo apt update
+• Upgrade Packages: Over time, updated versions of packages currently installed on your computer
+may become available from the package repositories (for example security updates). To upgrade your
+system, first, update your package index as outlined above, and then type:
+sudo apt upgrade
+For information on upgrading to a new Ubuntu release see Upgrading.
+Actions of the apt command, such as installation and removal of packages, are logged in the /var/log/dpkg.log
+log file.
+For further information about the use of APT, read the comprehensive APT User’s Guide or type:
+apt
+help
+11
+
+Aptitude
+Launching Aptitude with no command-line options will give you a menu-driven, text-based front-end to
+the Advanced Packaging Tool (APT) system. Many of the common package management functions, such
+as installation, removal, and upgrade, can be performed in Aptitude with single-key commands, which are
+typically lowercase letters.
+Aptitude is best suited for use in a non-graphical terminal environment to ensure proper functioning of
+the command keys. You may start the menu-driven interface of Aptitude as a normal user by typing the
+following command at a terminal prompt:
+sudo
+aptitude
+When Aptitude starts, you will see a menu bar at the top of the screen and two panes below the menu bar.
+The top pane contains package categories, such as New Packages and Not Installed Packages. The bottom
+pane contains information related to the packages and package categories.
+Using Aptitude for package management is relatively straightforward, and the user interface makes common
+tasks simple to perform. The following are examples of common package management functions as performed
+in Aptitude:
+• Install Packages: To install a package, locate the package via the Not Installed Packages package
+category, by using the keyboard arrow keys and the ENTER key.
+Highlight the desired package,
+then press the + key. The package entry should turn green, indicating that it has been marked for
+installation. Now press g to be presented with a summary of package actions. Press g again, and
+downloading and installation of the package will commence. When finished, press ENTER, to return
+to the menu.
+• Remove Packages: To remove a package, locate the package via the Installed Packages package
+category, by using the keyboard arrow keys and the ENTER key. Highlight the desired package you
+wish to remove, then press the - key. The package entry should turn pink, indicating it has been
+marked for removal. Now press g to be presented with a summary of package actions. Press g again,
+and removal of the package will commence. When finished, press ENTER, to return to the menu.
+• Update Package Index: To update the package index, simply press the u key. Updating of the
+package index will commence.
+• Upgrade Packages: To upgrade packages, perform the update of the package index as detailed above,
+and then press the U key to mark all packages with updates. Now press g whereby you’ll be presented
+with a summary of package actions. Press g again, and the download and installation will commence.
+When finished, press ENTER, to return to the menu.
+The first column of the information displayed in the package list in the top pane, when actually viewing
+packages lists the current state of the package, and uses the following key to describe the state of the package:
+• i: Installed package
+• c: Package not installed, but package configuration remains on the system
+• p: Purged from system
+• v: Virtual package
+• B: Broken package
+• u: Unpacked files, but package not yet configured
+• C: Half-configured - Configuration failed and requires fix
+• H: Half-installed - Removal failed and requires a fix
+To exit Aptitude, simply press the q key and confirm you wish to exit. Many other functions are available
+from the Aptitude menu by pressing the F10 key.
+12
+
+Command Line Aptitude
+You can also use Aptitude as a command-line tool, similar to apt. To install the nmap package with all
+necessary dependencies, as in the apt example, you would use the following command:
+sudo
+aptitude
+i n s t a l l nmap
+To remove the same package, you would use the command:
+sudo
+aptitude remove nmap
+Consult the man pages for more details of command-line options for Aptitude.
+dpkg
+dpkg is a package manager for Debian-based systems.
+It can install, remove, and build packages, but
+unlike other package management systems, it cannot automatically download and install packages or their
+dependencies. Apt and Aptitude are newer, and layer additional features on top of dpkg. This
+section covers using dpkg to manage locally installed packages:
+• To list all packages in the system’s package database, including all packages, installed and uninstalled,
+from a terminal prompt type:
+dpkg −l
+• Depending on the number of packages on your system, this can generate a large amount of output.
+Pipe the output through grep to see if a specific package is installed:
+dpkg −l
+|
+grep apache2
+

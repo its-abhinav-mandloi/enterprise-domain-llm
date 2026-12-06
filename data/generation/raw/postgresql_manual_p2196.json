@@ -1,0 +1,4 @@
+[
+{"instruction":"What do the exit codes 0, 1, 2 and 3 from pg_isready tell me about a PostgreSQL server?","response":"Exit code 0 means the server accepts connections normally, 1 means it is rejecting connections (for example while starting up), and 2 means the connection attempt got no response. Code 3 means no attempt was made at all, such as when the parameters were invalid.","question_type":"factual"},
+{"instruction":"After adding pg_receivewal to our setup with synchronous_commit = remote_apply, commits on the primary hang. What is happening and how can we avoid it?","response":"pg_receivewal never applies WAL, so as a synchronous standby under remote_apply it looks like a standby that never catches up, and commits block. Fix this by setting an appropriate synchronous_standby_names, giving pg_receivewal a non-matching application_name, or using a synchronous_commit value other than remote_apply.","question_type":"troubleshooting"}
+]

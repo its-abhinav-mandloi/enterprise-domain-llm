@@ -1,0 +1,123 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 3215, 3216, 3217
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Examples for Amazon EC2 instance topology
+You can use the describe-instance-topology command to describe the topology for your EC2 
+instances. And you can use the describe-capacity-reservation-topology command to describe the 
+topology of your Capacity Reservations.
+When you use the describe-instance-topology or describe-capacity-reservation-
+topology command without parameters or ﬁlters, the response includes all your instances or 
+Capacity Reservations (depending on the command used) that match the supported instance types 
+for this command in the speciﬁed Region. You can specify the Region by including the --region
+parameter, or by setting a default Region. For more information about setting a default Region, see
+Select a Region for your Amazon EC2 resources.
+You can include parameters to return instances or Capacity Reservations that match speciﬁed 
+instance or Capacity Reservation IDs or placement group names. You can also include ﬁlters to 
+return instances or Capacity Reservations that match a speciﬁed instance type or instance family, 
+or instances or Capacity Reservations in a speciﬁed Availability Zone or Local Zone. You can include 
+a single parameter or ﬁlter, or a combination of parameters and ﬁlters.
+The output is paginated, with up to 20 instances or Capacity Reservations per page by default. 
+You can specify up to 100 instances or Capacity Reservations per page using the --max-results
+parameter.
+For more information, see describe-instance-topology and describe-reservation-topology-
+topology.
+Required permissions
+The following permissions are required:
+• ec2:DescribeInstanceTopology – For describing instance topology
+• ec2:DescribeCapacityReservationTopology – For describing Capacity Reservation 
+topology
+Examples
+• Example 1: DescribeInstanceTopology - Instance IDs
+• Example 2: DescribeInstanceTopology - Placement group name parameter
+• Example 3: DescribeInstanceTopology - Instance type ﬁlter
+Examples
+3193
+
+Amazon Elastic Compute Cloud
+User Guide
+• Example 3a – Exact match ﬁlter for a speciﬁed instance type
+• Example 3b – Wild card ﬁlter for an instance family
+• Example 3c – Combined instance family and exact match ﬁlters
+• Example 4: DescribeInstanceTopology - Zone ID ﬁlter
+• Example 4a – Availability Zone ﬁlter
+• Example 4b – Local Zone ﬁlter
+• Example 4c – Combined Availability Zone and Local Zone ﬁlters
+• Example 5: DescribeInstanceTopology - Instance type and zone ID ﬁlters
+• Example 6: DescribeCapacityReservationTopology - Capacity Reservation IDs
+• Example 7: DescribeCapacityReservationTopology - Instance type ﬁlter
+Example 1: DescribeInstanceTopology - Instance IDs
+AWS CLI
+To describe the topology of speciﬁc instances
+Use the describe-instance-topology command with the --instance-ids parameter. The 
+output includes only the instances that match the speciﬁed instance IDs.
+aws ec2 describe-instance-topology \ 
+ --region us-west-2 \ 
+ --instance-ids i-1111111111example i-2222222222example
+The following is example output.
+{ 
+ "Instances": [ 
+ { 
+ "InstanceId": "i-1111111111example", 
+ "InstanceType": "p4d.24xlarge", 
+ "GroupName": "ML-group", 
+ "NetworkNodes": [ 
+ "nn-1111111111example", 
+ "nn-2222222222example", 
+ "nn-3333333333example" 
+ ], 
+ "CapacityBlockId": "null", 
+Examples
+3194
+
+Amazon Elastic Compute Cloud
+User Guide
+ "ZoneId": "usw2-az2", 
+ "AvailabilityZone": "us-west-2a" 
+ }, 
+ { 
+ "InstanceId": "i-2222222222example", 
+ "InstanceType": "trn1n.32xlarge", 
+ "GroupName": "HPC-group", 
+ "NetworkNodes": [ 
+ "nn-1111111111example", 
+ "nn-2222222222example", 
+ "nn-3214313214example" 
+ ], 
+ "CapacityBlockId": "null", 
+ "ZoneId": "usw2-az2", 
+ "AvailabilityZone": "us-west-2a" 
+ } 
+ ], 
+ "NextToken": "SomeEncryptedToken"
+}
+PowerShell
+To describe the topology of speciﬁc instances
+Use the Get-EC2InstanceTopology cmdlet.
+Get-EC2InstanceTopology ` 
+ -InstanceId i-1111111111example, i-2222222222example
+Example 2: DescribeInstanceTopology - Placement group name parameter
+AWS CLI
+To describe the topology of instances in a speciﬁc placement group
+Use the describe-instance-topology command with the group-names parameter. The output 
+includes only the instances that are in either of the speciﬁed placement groups.
+aws ec2 describe-instance-topology \ 
+ --region us-west-2 \ 
+ --group-names ML-group HPC-group
+Examples
+3195

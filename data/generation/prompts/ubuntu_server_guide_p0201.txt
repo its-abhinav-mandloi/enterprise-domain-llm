@@ -1,0 +1,194 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 201, 202, 203
+TEXT:
+−
+add :
+olcSyncrepl
+olcSyncrepl :
+rid=0
+provider=ldap :// ldap01 . example . com
+bindmethod=simple
+binddn=”cn=r e p l i c a t o r , dc=example , dc=com”
+c r e d e n t i a l s=<secret >
+searchbase=”dc=example , dc=com”
+logbase=”cn=ac c e s s l og ”
+l o g f i l t e r =”(&( objectClass=auditWriteObject ) ( reqResult =0)) ”
+schemachecking=on
+type=refreshAndPersist
+retry =”60 +”
+syncdata=ac c e ss lo g
+s t a r t t l s=c r i t i c a l
+tls_reqcert=demand
+−
+add :
+olcUpdateRef
+olcUpdateRef :
+ldap :// ldap01 . example . com
+Ensure the following attributes have the correct values:
+• provider (Provider server’s hostname – ldap01.example.com in this example – or IP address). It must
+match what is presented in the provider’s SSL certificate.
+• binddn (the bind DN for the replicator user)
+• credentials (the password you selected for the replicator user)
+• searchbase (the database suffix you’re using, i.e., content that is to be replicated)
+• olcUpdateRef (Provider server’s hostname or IP address, given to clients if they try to write to this
+consumer)
+• rid (Replica ID, an unique 3-digit that identifies the replica. Each consumer should have at least one
+rid)
+Note
+Note that a successful encrypted connection via START_TLS is being enforced in this configu-
+ration, to avoid sending the credentials in the clear across the network. See LDAP with TLS for
+details on how to setup OpenLDAP with trusted SSL certificates.
+Add the new configuration:
+sudo ldapadd −Q −Y EXTERNAL −H ldapi :/// −f
+consumer_sync . l d i f
+You’re done. The dc=example,dc=com tree should now be synchronizing.
+Testing
+Once replication starts, you can monitor it by running
+$ ldapsearch −z1 −LLL −x −s
+base −b dc=example , dc=com contextCSN
+dn :
+dc=example , dc=com
+contextCSN :
+20200423222317.722667Z#000000#000#000000
+on both the provider and the consumer. Once the contextCSN value for both match, both trees are in sync.
+Every time a change is done in the provider, this value will change and so should the one in the consumer(s).
+If your connection is slow and/or your ldap database large, it might take a while for the consumer’s con-
+textCSN match the provider’s. But, you will know it is progressing since the consumer’s contextCSN will be
+steadly increasing.
+202
+
+If the consumer’s contextCSN is missing or does not match the provider, you should stop and figure out
+the issue before continuing. Try checking the slapd entries in /var/log/syslog in the provider to see if the
+consumer’s authentication requests were successful or its requests to retrieve data return no errors.
+In
+particular, verify that you can connect to the provider from the consumer as the replicator binddn using
+START_TLS:
+ldapwhoami −x −ZZ −D cn=r e p l i c a t o r , dc=example , dc=com −W −h ldap01 . example . com
+For our example, you should now see the john user in the replicated tree:
+$ ldapsearch −x −LLL −b dc=example , dc=com −h ldap02 . example . com
+’( uid=john ) ’
+uid
+dn :
+uid=john , ou=People , dc=example , dc=com
+uid :
+john
+References
+• Replication types, OpenLDAP Administrator’s Guide
+• LDAP Sync Replication - OpenLDAP Administrator’s Guide
+• RFC 4533.
+LDAP Workstation Authentication
+Once you have a working LDAP server, you will need to install libraries on the client that will know how
+and when to contact it. On Ubuntu, this has been traditionally accomplished by installing the libnss-ldap
+package, but nowadays you should use SSSD. Please refer to Service - SSSD.
+User and Group Management - ldapscripts
+Another very common usage case for having an LDAP server is to store unix user and group information in
+the directory. There are many tools out there, but usually big deployments will have developed their own.
+Here we will briefly show how to use the ldapscripts package for an easy and quick way to start storing user
+and group information in OpenLDAP.
+Install the package:
+sudo apt
+i n s t a l l
+l d a p s c r i p t s
+Then edit the file /etc/ldapscripts/ldapscripts .conf to arrive at something similar to the following:
+SERVER=ldap :// ldap01 . example . com
+LDAPBINOPTS=”−ZZ”
+BINDDN=’cn=admin , dc=example , dc=com ’
+BINDPWDFILE=”/etc / l d a p s c r i p t s / l d a p s c r i p t s . passwd”
+SUFFIX=’dc=example , dc=com ’
+GSUFFIX=’ou=Groups ’
+USUFFIX=’ou=People ’
+MSUFFIX=’ou=Computers ’
+Note
+• Adjust SERVER and related SUFFIX options to suit your directory structure.
+• Note we are forcing START_TLS usage here (-ZZ parameter), please refer to LDAP with
+TLS for details on how to set the server up with TLS support
+203
+
+Store the cn=admin password in the /etc/ldapscripts/ldapscripts .passwd file and make sure it’s only read-
+able by the root local user:
+$ sudo chmod 400 / etc / l d a p s c r i p t s / l d a p s c r i p t s . passwd
+The scripts are now ready to help manage your directory. Here are some examples of how to use them:
+• Create a new user:
+sudo ldapaddgroup
+george
+sudo ldapadduser
+george
+george
+This will create a group and user with name george and set the user’s primary group (gid) to george
+• Change a user’s password:
+$ sudo ldapsetpasswd
+george
+Changing password
+fo r
+user
+uid=george , ou=People , dc=example , dc=com
+New Password :
+Retype New Password :
+S u c c e s s f u l l y
+set
+password
+f or
+user
+uid=george , ou=People , dc=example , dc=com
+• Delete a user:
+sudo
+ldapdeleteuser
+george
+> **Note**
+>
+> This won ’ t
+de lete
+the
+user ’ s primary group ,
+but
+w i l l
+remove the
+user
+from supplementary ones .
+• Add a group:
+sudo ldapaddgroup qa
+• Delete a group:
+sudo
+ldapdeletegroup qa
+• Add a user to a group:
+sudo ldapaddusertogroup
+george qa
+You should now see a memberUid attribute for the qa group with a value of george.
+• Remove a user from a group:
+sudo
+ldapdeleteuserfromgroup
+george qa
+The memberUid attribute should now be removed from the qa group.
+• The ldapmodifyuser script allows you to add, remove, or replace a user’s attributes. The script uses
+the same syntax as the ldapmodify utility. For example:
+sudo ldapmodifyuser
+george
+# About to modify the
+following
+entry
+:
+dn :
+uid=george , ou=People , dc=example , dc=com
+objectClass :
+account
+objectClass :
+posixAccount
+cn :
+george
+uid :
+george
+204

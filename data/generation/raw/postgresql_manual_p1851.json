@@ -1,0 +1,4 @@
+[
+{"instruction":"How do I create a PostgreSQL logical replication subscription that doesn't start replicating until I enable it later?","response":"Issue CREATE SUBSCRIPTION with its CONNECTION string and PUBLICATION list, adding WITH (enabled = false) at the end. The subscription is then defined but stays idle, and replication begins only after it is enabled at a later time.","question_type":"procedural"},
+{"instruction":"CREATE SUBSCRIPTION with copy_data = true and origin = NONE logged a WARNING about data origins. What does it mean and what should I check?","response":"The initial table copy comes straight from the publisher, so the true origin of rows can't be known, and if the publisher itself has subscriptions the data may come from further upstream. The warning is only a hint, so you must verify the origins, for instance with the query over pg_publication_tables and pg_subscription_rel.","question_type":"troubleshooting"}
+]

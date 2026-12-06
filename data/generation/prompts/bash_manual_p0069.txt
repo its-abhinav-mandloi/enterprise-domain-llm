@@ -1,0 +1,171 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 69, 70, 71
+TEXT:
+Chapter 4: Shell Builtin Commands
+64
+for PATH that is guaranteed to find all of the standard utilities. The return
+status in this case is 127 if command cannot be found or an error occurred, and
+the exit status of command otherwise.
+If either the -V or -v option is supplied, command prints a description of
+command. The -v option displays a single word indicating the command or
+file name used to invoke command; the -V option produces a more verbose
+description. In this case, the return status is zero if command is found, and
+non-zero if not.
+declare
+declare [-aAfFgiIlnrtux] [-p] [name[=value] ...]
+Declare variables and give them attributes. If no names are given, then display
+the values of variables or shell functions instead.
+The -p option will display the attributes and values of each name. When -p
+is used with name arguments, additional options, other than -f and -F, are
+ignored.
+When -p is supplied without name arguments, declare will display the at-
+tributes and values of all variables having the attributes specified by the addi-
+tional options. If no other options are supplied with -p, declare will display
+the attributes and values of all shell variables.
+The -f option restricts the
+display to shell functions.
+The -F option inhibits the display of function definitions; only the function
+name and attributes are printed. If the extdebug shell option is enabled using
+shopt (see Section 4.3.2 [The Shopt Builtin], page 78), the source file name and
+line number where each name is defined are displayed as well. -F implies -f.
+The -g option forces variables to be created or modified at the global scope, even
+when declare is executed in a shell function. It is ignored in when declare is
+not executed in a shell function.
+The -I option causes local variables to inherit the attributes (except the
+nameref attribute) and value of any existing variable with the same name
+at a surrounding scope. If there is no existing variable, the local variable is
+initially unset.
+The following options can be used to restrict output to variables with the spec-
+ified attributes or to give variables attributes:
+-a
+Each name is an indexed array variable (see Section 6.7 [Arrays],
+page 110).
+-A
+Each name is an associative array variable (see Section 6.7 [Arrays],
+page 110).
+-f
+Each name refers to a shell function.
+-i
+The variable is to be treated as an integer; arithmetic evaluation
+(see Section 6.5 [Shell Arithmetic], page 107) is performed when
+the variable is assigned a value.
+-l
+When the variable is assigned a value, all upper-case characters are
+converted to lower-case. The upper-case attribute is disabled.
+
+Chapter 4: Shell Builtin Commands
+65
+-n
+Give each name the nameref attribute, making it a name reference
+to another variable. That other variable is defined by the value of
+name. All references, assignments, and attribute modifications to
+name, except for those using or changing the -n attribute itself, are
+performed on the variable referenced by name’s value. The nameref
+attribute cannot be applied to array variables.
+-r
+Make names readonly. These names cannot then be assigned values
+by subsequent assignment statements or unset.
+-t
+Give each name the trace attribute. Traced functions inherit the
+DEBUG and RETURN traps from the calling shell. The trace attribute
+has no special meaning for variables.
+-u
+When the variable is assigned a value, all lower-case characters are
+converted to upper-case. The lower-case attribute is disabled.
+-x
+Mark each name for export to subsequent commands via the envi-
+ronment.
+Using ‘+’ instead of ‘-’ turns off the specified attribute instead, with the excep-
+tions that ‘+a’ and ‘+A’ may not be used to destroy array variables and ‘+r’ will
+not remove the readonly attribute.
+When used in a function, declare makes each name local, as with the local
+command, unless the -g option is supplied. If a variable name is followed by
+=value, the value of the variable is set to value.
+When using -a or -A and the compound assignment syntax to create array
+variables, additional attributes do not take effect until subsequent assignments.
+The return status is zero unless an invalid option is encountered, an attempt
+is made to define a function using ‘-f foo=bar’, an attempt is made to assign
+a value to a readonly variable, an attempt is made to assign a value to an
+array variable without using the compound assignment syntax (see Section 6.7
+[Arrays], page 110), one of the names is not a valid shell variable name, an
+attempt is made to turn off readonly status for a readonly variable, an attempt
+is made to turn off array status for an array variable, or an attempt is made to
+display a non-existent function with -f.
+echo
+echo [-neE] [arg ...]
+Output the args, separated by spaces, terminated with a newline. The return
+status is 0 unless a write error occurs. If -n is specified, the trailing newline is
+not printed.
+If the -e option is given, echo interprets the following backslash-escaped char-
+acters. The -E option disables interpretation of these escape characters, even on
+systems where they are interpreted by default. The xpg_echo shell option de-
+termines whether or not echo interprets any options and expands these escape
+characters. echo does not interpret -- to mean the end of options.
+echo interprets the following escape sequences:
+\a
+alert (bell)
+
+Chapter 4: Shell Builtin Commands
+66
+\b
+backspace
+\c
+suppress further output
+\e
+\E
+escape
+\f
+form feed
+\n
+new line
+\r
+carriage return
+\t
+horizontal tab
+\v
+vertical tab
+\\
+backslash
+\0nnn
+The eight-bit character whose value is the octal value nnn (zero to
+three octal digits).
+\xHH
+The eight-bit character whose value is the hexadecimal value HH
+(one or two hex digits).
+\uHHHH
+The Unicode (ISO/IEC 10646) character whose value is the hex-
+adecimal value HHHH (one to four hex digits).
+\UHHHHHHHH
+The Unicode (ISO/IEC 10646) character whose value is the hex-
+adecimal value HHHHHHHH (one to eight hex digits).
+echo writes any unrecognized backslash-escaped characters unchanged.
+enable
+enable [-a] [-dnps] [-f filename] [name ...]
+Enable and disable builtin shell commands. Disabling a builtin allows an exe-
+cutable file which has the same name as a shell builtin to be executed without
+specifying a full pathname, even though the shell normally searches for builtins
+before files.
+If -n is supplied, the names are disabled. Otherwise names are enabled. For
+example, to use the test binary found using $PATH instead of the shell builtin
+version, type ‘enable -n test’.
+If the -p option is supplied, or no name arguments are supplied, print a list of
+shell builtins. With no other arguments, the list consists of all enabled shell
+builtins. The -n option means to print only disabled builtins. The -a option
+means to list each builtin with an indication of whether or not it is enabled.
+The -s option means to restrict enable to the posix special builtins.
+The -f option means to load the new builtin command name from shared
+object filename, on systems tha

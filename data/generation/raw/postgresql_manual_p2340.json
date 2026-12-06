@@ -1,0 +1,4 @@
+[
+{"instruction":"Is it okay to modify PostgreSQL's system catalogs directly with INSERT or UPDATE statements?","response":"Generally no. The catalogs are ordinary tables, so you technically can change them, but doing so risks seriously damaging the system, and there are SQL commands intended for these changes; for example CREATE DATABASE adds a row to pg_database and also creates the database on disk.","question_type":"conceptual"},
+{"instruction":"Which PostgreSQL system catalogs store row-security policies, logical replication subscriptions and planner statistics?","response":"Row-security policies live in pg_policy, logical replication subscriptions in pg_subscription (with per-relation state kept in pg_subscription_rel), and planner statistics in pg_statistic, while the definitions of extended statistics are in pg_statistic_ext.","question_type":"factual"}
+]

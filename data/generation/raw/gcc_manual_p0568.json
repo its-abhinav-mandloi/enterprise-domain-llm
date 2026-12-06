@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What is the x86-64 red zone, and how do I stop GCC from using it?",
+  "response": "The red zone is a 128-byte region past the stack pointer that the x86-64 ABI guarantees signal and interrupt handlers will not touch, so functions can keep temporary data there without moving the stack pointer. Compile with -mno-red-zone to disable it.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "Which -mcmodel setting does GCC need for x86-64 Linux kernel code, and what is the default model?",
+  "response": "Kernel code must be built with -mcmodel=kernel, because the kernel lives in the negative 2 GB region of the address space. The default is -mcmodel=small, where the program and its symbols are linked in the lower 2 GB and pointers are 64 bits.",
+  "question_type": "factual"
+ }
+]

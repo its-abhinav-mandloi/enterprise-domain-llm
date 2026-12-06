@@ -1,0 +1,151 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 109, 110, 111
+TEXT:
+Chapter 6: Bash Features
+104
+6.3 Interactive Shells
+6.3.1 What is an Interactive Shell?
+An interactive shell is one started without non-option arguments (unless -s is specified)
+and without specifying the -c option, whose input and error output are both connected to
+terminals (as determined by isatty(3)), or one started with the -i option.
+An interactive shell generally reads from and writes to a user’s terminal.
+The -s invocation option may be used to set the positional parameters when an inter-
+active shell starts.
+6.3.2 Is this Shell Interactive?
+To determine within a startup script whether or not Bash is running interactively, test the
+value of the ‘-’ special parameter. It contains i when the shell is interactive. For example:
+case "$-" in
+*i*) echo This shell is interactive ;;
+*) echo This shell is not interactive ;;
+esac
+Alternatively, startup scripts may examine the variable PS1; it is unset in non-interactive
+shells, and set in interactive shells. Thus:
+if [ -z "$PS1" ]; then
+echo This shell is not interactive
+else
+echo This shell is interactive
+fi
+6.3.3 Interactive Shell Behavior
+When the shell is running interactively, it changes its behavior in several ways.
+1. Bash reads and executes startup files as described in Section 6.2 [Bash Startup Files],
+page 102.
+2. Job Control (see Chapter 7 [Job Control], page 125) is enabled by default. When job
+control is in effect, Bash ignores the keyboard-generated job control signals SIGTTIN,
+SIGTTOU, and SIGTSTP.
+3. Bash executes the values of the set elements of the PROMPT_COMMAND array variable as
+commands before printing the primary prompt, $PS1 (see Section 5.2 [Bash Variables],
+page 87).
+4. Bash expands and displays PS1 before reading the first line of a command, and expands
+and displays PS2 before reading the second and subsequent lines of a multi-line com-
+mand. Bash expands and displays PS0 after it reads a command but before executing
+it. See Section 6.9 [Controlling the Prompt], page 114, for a complete list of prompt
+string escape sequences.
+5. Bash uses Readline (see Chapter 8 [Command Line Editing], page 130) to read com-
+mands from the user’s terminal.
+6. Bash inspects the value of the ignoreeof option to set -o instead of exiting imme-
+diately when it receives an EOF on its standard input when reading a command (see
+Section 4.3.1 [The Set Builtin], page 74).
+
+Chapter 6: Bash Features
+105
+7. Bash enables Command history (see Section 9.1 [Bash History Facilities], page 168) and
+history expansion (see Section 9.3 [History Interaction], page 171) by default. When a
+shell with history enabled exits, Bash saves the command history to the file named by
+$HISTFILE.
+8. Alias expansion (see Section 6.6 [Aliases], page 109) is performed by default.
+9. In the absence of any traps, Bash ignores SIGTERM (see Section 3.7.6 [Signals], page 49).
+10. In the absence of any traps, SIGINT is caught and handled (see Section 3.7.6 [Signals],
+page 49). SIGINT will interrupt some shell builtins.
+11. An interactive login shell sends a SIGHUP to all jobs on exit if the huponexit shell
+option has been enabled (see Section 3.7.6 [Signals], page 49).
+12. The -n option has no effect, whether at invocation or when using ‘set -n’ (see
+Section 4.3.1 [The Set Builtin], page 74).
+13. Bash will check for mail periodically, depending on the values of the MAIL, MAILPATH,
+and MAILCHECK shell variables (see Section 5.2 [Bash Variables], page 87).
+14. The shell will not exit on expansion errors due to references to unbound shell variables
+after ‘set -u’ has been enabled (see Section 4.3.1 [The Set Builtin], page 74).
+15. The shell will not exit on expansion errors caused by var being unset or null in
+${var:?word} expansions (see Section 3.5.3 [Shell Parameter Expansion], page 27).
+16. Redirection errors encountered by shell builtins will not cause the shell to exit.
+17. When running in posix mode, a special builtin returning an error status will not cause
+the shell to exit (see Section 6.11 [Bash POSIX Mode], page 116).
+18. A failed exec will not cause the shell to exit (see Section 4.1 [Bourne Shell Builtins],
+page 52).
+19. Parser syntax errors will not cause the shell to exit.
+20. If the cdspell shell option is enabled, the shell will attempt simple spelling correction
+for directory arguments to the cd builtin (see the description of the cdspell option to
+the shopt builtin in Section 4.3.2 [The Shopt Builtin], page 78). The cdspell option
+is only effective in interactive shells.
+21. The shell will check the value of the TMOUT variable and exit if a command is not
+read within the specified number of seconds after printing $PS1 (see Section 5.2 [Bash
+Variables], page 87).
+6.4 Bash Conditional Expressions
+Conditional expressions are used by the [[ compound command (see Section 3.2.5.2 [Condi-
+tional Constructs], page 12) and the test and [ builtin commands (see Section 4.1 [Bourne
+Shell Builtins], page 52). The test and [ commands determine their behavior based on
+the number of arguments; see the descriptions of those commands for any other command-
+specific actions.
+Expressions may be unary or binary, and are formed from the primaries listed below.
+Unary expressions are often used to examine the status of a file or shell variable. Binary
+operators are used for string, numeric, and file attribute comparisons.
+Bash handles several filenames specially when they are used in expressions. If the operat-
+ing system on which Bash is running provides these special files, Bash uses them; otherwise
+
+Chapter 6: Bash Features
+106
+it emulates them internally with this behavior: If the file argument to one of the primaries is
+of the form /dev/fd/N, then Bash checks file descriptor N. If the file argument to one of the
+primaries is one of /dev/stdin, /dev/stdout, or /dev/stderr, Bash checks file descriptor
+0, 1, or 2, respectively.
+When used with [[, the ‘<’ and ‘>’ operators sort lexicographically using the current
+locale. The test command uses ASCII ordering.
+Unless otherwise specified, primaries that operate on files follow symbolic links and
+operate on the target of the link, rather than the link itself.
+-a file
+True if file exists.
+-b file
+True if file exists and is a block special file.
+-c file
+True if file exists and is a character special file.
+-d file
+True if file exists and is a directory.
+-e file
+True if file exists.
+-f file
+True if file exists and is a regular file.
+-g file
+True if file exists and its set-group-id bit is set.
+-h file
+True if file exists and is a symbolic link.
+-k file
+True if file exists and its "sticky" bit is set.
+-p file
+True if file exists and is a named pipe (FIFO).
+-r file
+True if file exists and is readable.
+-s file
+True if file exists and has a size greater than zero.
+-t fd
+True if file descriptor fd is open and refers to a terminal.
+-u file
+True if file exists and its set-user-id bit is set.
+-w file
+True if file exists and is writable.
+-x file
+True if file exists and is executable.
+-G file
+True if file exists and is owned by 

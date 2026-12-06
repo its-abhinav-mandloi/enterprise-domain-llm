@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How can I keep absolute build paths out of the debug info GCC generates so my builds are reproducible?",
+  "response": "Use -fdebug-prefix-map=old=new, which records files from directory old as though they lived in new, letting you swap the build directory for the install location. Passing . as new turns absolute paths into relative ones, but you might then have to tell GDB where the sources are.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What separates GCC's -g levels 1, 2 and 3 in the amount of debug information produced?",
+  "response": "Level 1 is minimal, covering functions, external variables and line tables so backtraces work, but no local variables. Level 2, the default, adds locals and typedefs so you can step through code, and level 3 additionally includes all macro definitions, while -g0 turns debug output off entirely.",
+  "question_type": "comparative"
+ }
+]

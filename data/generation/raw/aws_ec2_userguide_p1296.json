@@ -1,0 +1,4 @@
+[
+{"instruction":"My attempt to raise the instance count of an Amazon EC2 Capacity Reservation keeps failing. What could be the reason?","response":"The update fails when the new quantity is higher than what remains of your On-Demand Instance limit for that instance type. Also, reservations in states such as pending, expired or cancelled can't be changed at all, and an active one inside its commitment period can't drop below the committed count.","question_type":"troubleshooting"},
+{"instruction":"Which attributes of an EC2 Capacity Reservation can't be changed after it is created, and what should I do if I need to alter them?","response":"The instance type, platform, Availability Zone and tenancy are fixed once the reservation exists. If you need different values for any of these, the recommended approach is to cancel the reservation and create a new one with the attributes you require.","question_type":"factual"}
+]

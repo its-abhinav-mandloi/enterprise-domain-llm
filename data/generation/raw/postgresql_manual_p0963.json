@@ -1,0 +1,4 @@
+[
+{"instruction":"The PostgreSQL regression test for errors crashes the server at select infinite_recurse(). What is the cause and the remedy?","response":"It means the operating system's process stack size limit is lower than what max_stack_depth assumes. Run the server under a higher stack limit (4MB is recommended with the default setting) or lower max_stack_depth; on platforms with getrlimit() a manual-override-free failure counts as a reportable bug.","question_type":"troubleshooting"},
+{"instruction":"How can I run the PostgreSQL regression tests in a particular locale, or with no locale at all?","response":"With a temporary installation, pass locale variables on the command line such as make check LANG=de_DE.utf8, since the driver unsets LC_ALL. For no locale, use make check NO_LOCALE=1; against an existing installation, the locale comes from how the cluster was set up with initdb.","question_type":"procedural"}
+]

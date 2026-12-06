@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How do I serve the ppc64el live-server ISO to an IBM Power machine as a virtual CDROM using Samba on Ubuntu?",
+  "response": "On a separate host install ipmitool and samba, define a winshare share for /var/winshare that is browsable, writable and guest-accessible, then download the ISO there with wget and run chmod -R 755. After restarting smbd, log into the Power system's BMC, open Virtual Media then CDROM, enter the Samba host IP and path to the ISO, and click Save and Mount.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "I mounted the virtual CDROM on my IBM Power BMC but petitboot shows no Ubuntu Server install entry. What should I check?",
+  "response": "Confirm the virtual CDROM really mounted: the BMC page should show Device 1 with an iso file mounted, and only then does petitboot list the install-from-CD entry. Also keep in mind that not every IBM Power machine supports installing through a virtual CDROM.",
+  "question_type": "troubleshooting"
+ }
+]

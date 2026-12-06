@@ -1,0 +1,160 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 28, 29, 30
+TEXT:
+Note
+Every time either /etc/lvm.conf or /etc/multipath.conf is updated, the initrd should be rebuilt
+to reflect these changes. This is imperative when blacklists and filters are necessary to maintain
+a stable storage configuration.
+Device Mapper Multipathing - Configuration
+Device Mapper Multipath will be referred here as multipath only.
+Before moving on with this session it is recommended that you read: 1. Device Mapper Multi-
+pathing - Introduction
+Multipath is usually able to work out-of-the-box with most common storages. This doesn’t mean the default
+configuration variables should be used in production: they don’t treat important parameters your storage
+might need.
+Consult your storage manufacturer’s install guide for the Linux Multipath configuration
+options. It is very common that storage vendors provide the most adequate options for Linux,
+including minimal kernel and multipath-tools versions required.
+Default configuration values for DM-Multipath can be overridden by editing the /etc/multipath.conf file and
+restarting the multipathd service.
+This chapter provides information on parsing and modifying the multipath.conf file and it is split into the
+following configuration file sections:
+• Configuration File Overview
+• Configuration File Defaults
+• Configuration File Blacklist & Exceptions
+• Configuration File Multipath Section
+• Configuration File Devices Section
+Configuration File Overview
+The configuration file contains entries of the form:
+<section > {
+<attribute > <value>
+. . .
+<subsection > {
+<attribute > <value>
+. . .
+}
+}
+The following keywords are recognized:
+• defaults - This section defines default values for attributes which are used whenever no values are
+given in the appropriate device or multipath sections.
+• blacklist - This section defines which devices should be excluded from the multipath topology discov-
+ery.
+29
+
+• blacklist_exceptions - This section defines which devices should be included in the multipath topol-
+ogy discovery, despite being listed in the blacklist section.
+• multipaths - This section defines the multipath topologies.
+They are indexed by a World Wide
+Identifier(WWID).Attributes set in this section take precedence over all others.
+• devices - This section defines the device-specific settings. Devices are identified by vendor, product,
+and revision.
+• overrides - This section defines values for attributes that should override the device-specific settings
+for all devices.
+Configuration File Defaults
+Currently, the multipath configuration file ONLY includes a minor defaults section that sets the
+user_friendly_names parameter to yes:
+d e f a u l t s
+{
+user_friendly_names
+yes
+}
+This overwrites the default value of the user_friendly_names parameter.
+All the multipath attributes that can set in the defaults section of the multipath.conf file can be found
+HERE with an explanation of what they mean. The attributes are:
+• verbosity
+• polling_interval
+• max_polling_interval
+• reassign_maps
+• multipath_dir
+• path_selector
+• path_grouping_policy
+• uid_attrs
+• uid_attribute
+• getuid_callout
+• prio
+• prio_args
+• features
+• path_checker
+• alias_prefix
+• failback
+• rr_min_io
+• rr_min_io_rq
+• max_fds
+• rr_weight
+• no_path_retry
+• queue_without_daemon
+• checker_timeout
+• flush_on_last_del
+• user_friendly_names
+• fast_io_fail_tmo
+• dev_loss_tmo
+• bindings_file
+• wwids_file
+• prkeys_file
+30
+
+• log_checker_err
+• reservation_key
+• all_tg_pt
+• retain_attached_hw_handler
+• detect_prio
+• detect_checker
+• force_sync
+• strict_timing
+• deferred_remove
+• partition_delimiter
+• config_dir
+• san_path_err_threshold
+• san_path_err_forget_rate
+• san_path_err_recovery_time
+• marginal_path_double_failed_time
+• marginal_path_err_sample_time
+• marginal_path_err_rate_threshold
+• marginal_path_err_recheck_gap_time
+• delay_watch_checks
+• delay_wait_checks
+• marginal_pathgroups
+• find_multipaths
+• find_multipaths_timeout
+• uxsock_timeout
+• retrigger_tries
+• retrigger_delay
+• missing_uev_wait_timeout
+• skip_kpartx
+• disable_changed_wwids
+• remove_retries
+• max_sectors_kb
+• ghost_delay
+• enable_foreign
+Previously the multipath-tools project used to provide a complete configuration file with all
+the most used options for each of the most used storage devices. Currently you can see all those
+default options by executing sudo multipath −t. This will dump used configuration file including
+all the embedded default options.
+Configuration File Blacklist & Exceptions
+The blacklist section is used to exclude specific devices from the multipath topology. It is most commonly
+used to exclude local disks, non-multipathed OR non-disk devices.
+1. Blacklist by devnode
+The default blacklist consists of the regular expressions “ˆ(ram|zram|raw|loop|fd|md|dm-|sr|scd|st|dcssblk)[0-
+9]” and “ˆ(td|hd|vd)[a-z]”. This causes virtual devices, non-disk devices, and some other device types
+to be excluded from multipath handling by default.
+b l a c k l i s t
+{
+devnode ”^(ram | zram | raw | loop | fd |md|dm−| sr | scd | st | dcssblk ) [0 −9]”
+devnode ”^( td | hd | vd) [ a−z ]”
+devnode ”^ c c i s s ! c [0 −9]d[0 −9]*”
+}
+31

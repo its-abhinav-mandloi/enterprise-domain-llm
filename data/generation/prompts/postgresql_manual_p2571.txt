@@ -1,0 +1,165 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 2571, 2572, 2573
+TEXT:
+Built-in Index Access Methods
+ PG_RETURN_FLOAT8(retval);
+}
+The arguments to the distance function are identical to the arguments of the consistent
+function.
+Some approximation is allowed when determining the distance, so long as the result is never
+greater than the entry's actual distance. Thus, for example, distance to a bounding box is usually
+sufficient in geometric applications. For an internal tree node, the distance returned must not
+be greater than the distance to any of the child nodes. If the returned distance is not exact, the
+function must set *recheck to true. (This is not necessary for internal tree nodes; for them, the
+calculation is always assumed to be inexact.) In this case the executor will calculate the accurate
+distance after fetching the tuple from the heap, and reorder the tuples if necessary.
+If the distance function returns *recheck = true for any leaf node, the original ordering
+operator's return type must be float8 or float4, and the distance function's result values
+must be comparable to those of the original ordering operator, since the executor will sort using
+both distance function results and recalculated ordering-operator results. Otherwise, the distance
+function's result values can be any finite float8 values, so long as the relative order of the
+result values matches the order returned by the ordering operator. (Infinity and minus infinity are
+used internally to handle cases such as nulls, so it is not recommended that distance functions
+return these values.)
+fetch
+Converts the compressed index representation of a data item into the original data type, for index-
+only scans. The returned data must be an exact, non-lossy copy of the originally indexed value.
+The SQL declaration of the function must look like this:
+CREATE OR REPLACE FUNCTION my_fetch(internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+The argument is a pointer to a GISTENTRY struct. On entry, its key field contains a non-NULL
+leaf datum in compressed form. The return value is another GISTENTRY struct, whose key field
+contains the same datum in its original, uncompressed form. If the opclass's compress function
+does nothing for leaf entries, the fetch method can return the argument as-is. Or, if the opclass
+does not have a compress function, the fetch method can be omitted as well, since it would
+necessarily be a no-op.
+The matching code in the C module could then follow this skeleton:
+PG_FUNCTION_INFO_V1(my_fetch);
+Datum
+my_fetch(PG_FUNCTION_ARGS)
+{
+ GISTENTRY *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
+ input_data_type *in = DatumGetPointer(entry->key);
+ fetched_data_type *fetched_data;
+ GISTENTRY *retval;
+ retval = palloc(sizeof(GISTENTRY));
+ fetched_data = palloc(sizeof(fetched_data_type));
+ /*
+2552
+
+Built-in Index Access Methods
+ * Convert 'fetched_data' into the a Datum of the original
+ datatype.
+ */
+ /* fill *retval from fetched_data. */
+ gistentryinit(*retval, PointerGetDatum(converted_datum),
+ entry->rel, entry->page, entry->offset,
+ FALSE);
+ PG_RETURN_POINTER(retval);
+}
+If the compress method is lossy for leaf entries, the operator class cannot support index-only scans,
+and must not define a fetch function.
+options
+Allows definition of user-visible parameters that control operator class behavior.
+The SQL declaration of the function must look like this:
+CREATE OR REPLACE FUNCTION my_options(internal)
+RETURNS void
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+The function is passed a pointer to a local_relopts struct, which needs to be filled with a
+set of operator class specific options. The options can be accessed from other support functions
+using the PG_HAS_OPCLASS_OPTIONS() and PG_GET_OPCLASS_OPTIONS() macros.
+An example implementation of my_options() and parameters use from other support functions
+are given below:
+typedef enum MyEnumType
+{
+ MY_ENUM_ON,
+ MY_ENUM_OFF,
+ MY_ENUM_AUTO
+} MyEnumType;
+typedef struct
+{
+ int32 vl_len_; /* varlena header (do not touch
+ directly!) */
+ int int_param; /* integer parameter */
+ double real_param; /* real parameter */
+ MyEnumType enum_param; /* enum parameter */
+ int str_param; /* string parameter */
+} MyOptionsStruct;
+/* String representation of enum values */
+static relopt_enum_elt_def myEnumValues[] =
+{
+ {"on", MY_ENUM_ON},
+ {"off", MY_ENUM_OFF},
+ {"auto", MY_ENUM_AUTO},
+ {(const char *) NULL} /* list terminator */
+};
+2553
+
+Built-in Index Access Methods
+static char *str_param_default = "default";
+/*
+ * Sample validator: checks that string is not longer than 8
+ bytes.
+ */
+static void
+validate_my_string_relopt(const char *value)
+{
+ if (strlen(value) > 8)
+ ereport(ERROR,
+ (errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+ errmsg("str_param must be at most 8 bytes")));
+}
+/*
+ * Sample filler: switches characters to lower case.
+ */
+static Size
+fill_my_string_relopt(const char *value, void *ptr)
+{
+ char *tmp = str_tolower(value, strlen(value),
+ DEFAULT_COLLATION_OID);
+ int len = strlen(tmp);
+ if (ptr)
+ strcpy((char *) ptr, tmp);
+ pfree(tmp);
+ return len + 1;
+}
+PG_FUNCTION_INFO_V1(my_options);
+Datum
+my_options(PG_FUNCTION_ARGS)
+{
+ local_relopts *relopts = (local_relopts *)
+ PG_GETARG_POINTER(0);
+ init_local_reloptions(relopts, sizeof(MyOptionsStruct));
+ add_local_int_reloption(relopts, "int_param", "integer
+ parameter",
+ 100, 0, 1000000,
+ offsetof(MyOptionsStruct,
+ int_param));
+ add_local_real_reloption(relopts, "real_param", "real
+ parameter",
+ 1.0, 0.0, 1000000.0,
+ offsetof(MyOptionsStruct,
+ real_param));
+ add_local_enum_reloption(relopts, "enum_param", "enum
+ parameter",
+ myEnumValues, MY_ENUM_ON,
+ "Valid values are: \"on\", \"off\"
+ and \"auto\".",
+2554

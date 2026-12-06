@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "In the RHEL 9 web console's Change System Time dialog there are three Set Time choices. When would I pick each one?",
+  "response": "Pick Manually to set the clock by hand with no NTP server involved. The NTP server option is the default and syncs with the preset servers, while the specific-servers option is meant only for syncing against one particular server whose DNS name or IP address you type in.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "What's the way to change the system-wide locale on RHEL 9, and where is that setting kept?",
+  "response": "Run localectl set-locale LANG=en_US.UTF-8 (substituting your locale) as root, optionally checking the current value with localectl status and the choices with localectl list-locales. The system-wide setting lives in /etc/locale.conf, which systemd reads at early boot.",
+  "question_type": "procedural"
+ }
+]

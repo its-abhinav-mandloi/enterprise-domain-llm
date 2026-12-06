@@ -1,0 +1,4 @@
+[
+{"instruction":"Steps to point a Linux EC2 instance running chrony at the public Amazon Time Sync Service?","response":"Edit /etc/chrony.conf, comment out or remove server lines other than the existing local connection 169.254.169.123, and add the line pool time.aws.com iburst. Then reload the daemon with sudo service chronyd force-reload; for ntpd, edit /etc/ntp.conf and use sudo service ntp reload.","question_type":"procedural"},
+{"instruction":"Should my EC2 instances use the local or the public Amazon Time Sync Service at time.aws.com?","response":"Instances should use the local Amazon Time Sync Service for the best performance, since it is the more direct connection with better clock accuracy. The public one is meant as a backup, or for connecting resources outside AWS, such as on-prem servers.","question_type":"comparative"}
+]

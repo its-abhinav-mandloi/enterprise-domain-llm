@@ -1,0 +1,128 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 2476, 2477, 2478
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Create an EC2 Fleet with attribute-based instance type selection
+You can conﬁgure an EC2 Fleet to use attribute-based instance type selection. It is not possible to 
+create an EC2 Fleet using the Amazon EC2 console.
+The attributes for attribute-based instance type selection are speciﬁed in the
+InstanceRequirements structure. When InstanceRequirements is included in the ﬂeet 
+conﬁguration, InstanceType and WeightedCapacity must be excluded; they can't determine 
+the ﬂeet conﬁguration at the same time as instance attributes.
+In the AWS CLI and PowerShell examples, the following attributes are speciﬁed:
+• VCpuCount – A minimum of 2 vCPUs and a maximum of 4 vCPUs. If you don't need a maximum 
+limit, you can omit the maximum value.
+• MemoryMiB – A minimum of 8 GiB of memory and a maximum of 16 GiB. If you don't need a 
+maximum limit, you can omit the maximum value.
+This conﬁguration identiﬁes any instance types with 2 to 4 vCPUs and 8 to 16 GiB of memory. 
+However, price protection and the allocation strategy might exclude some instance types when EC2 
+Fleet provisions the ﬂeet.
+AWS CLI
+To create an EC2 Fleet with attribute-based instance type selection
+Use the create-ﬂeet command to create an EC2 Fleet. Specify the ﬂeet conﬁguration in a JSON 
+ﬁle.
+aws ec2 create-fleet \ 
+ --region us-east-1 \ 
+ --cli-input-json file://file_name.json
+The following example file_name.json ﬁle contains the parameters that conﬁgure an EC2 
+Fleet to use attribute-based instance type selection.
+{ 
+ "SpotOptions": { 
+ "AllocationStrategy": "price-capacity-optimized" 
+ }, 
+ "LaunchTemplateConfigs": [{ 
+Attribute-based instance type selection
+2454
+
+Amazon Elastic Compute Cloud
+User Guide
+ "LaunchTemplateSpecification": { 
+ "LaunchTemplateName": "my-launch-template", 
+ "Version": "1" 
+ }, 
+ "Overrides": [{ 
+ "InstanceRequirements": { 
+ "VCpuCount": { 
+ "Min": 2, 
+ "Max": 4
+ }, 
+ "MemoryMiB": { 
+ "Min": 8192, 
+ "Max": 16384
+ } 
+ }
+ }] 
+ }], 
+ "TargetCapacitySpecification": { 
+ "TotalTargetCapacity": 20, 
+ "DefaultTargetCapacityType": "spot" 
+ }, 
+ "Type": "instant"
+}
+PowerShell
+To create an EC2 Fleet with attribute-based instance type selection
+Use the New-EC2Fleet cmdlet.
+$vcpuCount = New-Object Amazon.EC2.Model.VCpuCountRangeRequest
+$vcpuCount.Min = 2 
+$vcpuCount.Max = 4 
+$memoryMiB = New-Object Amazon.EC2.Model.MemoryMiBRequest
+$memoryMiB.Min = 8192 
+$memoryMiB.Max = 16384 
+$instanceRequirements = New-Object Amazon.EC2.Model.InstanceRequirementsRequest
+$instanceRequirements.VCpuCount = $vcpuCount
+$instanceRequirements.MemoryMiB = $memoryMiB
+$launchTemplateSpec = New-Object 
+ Amazon.EC2.Model.FleetLaunchTemplateSpecificationRequest
+$launchTemplateSpec.LaunchTemplateName = "my-launch-template" 
+$launchTemplateSpec.Version = "1"
+Attribute-based instance type selection
+2455
+
+Amazon Elastic Compute Cloud
+User Guide
+$override = New-Object Amazon.EC2.Model.FleetLaunchTemplateOverridesRequest
+$override.InstanceRequirements = $instanceRequirements
+$launchTemplateConfig = New-Object Amazon.EC2.Model.FleetLaunchTemplateConfigRequest
+$launchTemplateConfig.LaunchTemplateSpecification = $launchTemplateSpec
+$launchTemplateConfig.Overrides = @($override)
+New-EC2Fleet ` 
+ -SpotOptions_AllocationStrategy "price-capacity-optimized" ` 
+ -LaunchTemplateConfig @($launchTemplateConfig) ` 
+ -TargetCapacitySpecification_DefaultTargetCapacityType "spot" ` 
+ -TargetCapacitySpecification_TotalTargetCapacity 20 ` 
+ -Type "instant"
+Create a Spot Fleet with attribute-based instance type selection
+Important
+Spot Fleet uses a legacy API with no planned investment. We recommend using EC2 Fleet 
+or an Auto Scaling group instead. For more information, see Which is the best ﬂeet method 
+to use?.
+You can conﬁgure a ﬂeet to use attribute-based instance type selection.
+The attributes for attribute-based instance type selection are speciﬁed in the
+InstanceRequirements structure. When InstanceRequirements is included in the ﬂeet 
+conﬁguration, InstanceType and WeightedCapacity must be excluded; they can't determine 
+the ﬂeet conﬁguration at the same time as instance attributes.
+In the AWS CLI and PowerShell examples, the following attributes are speciﬁed:
+• VCpuCount – A minimum of 2 vCPUs and a maximum of 4 vCPUs. If you don't need a maximum 
+limit, you can omit the maximum value.
+• MemoryMiB – A minimum of 8 GiB of memory and a maximum of 16 GiB. If you don't need a 
+maximum limit, you can omit the maximum value.
+This conﬁguration identiﬁes any instance types that have 2 to 4 vCPUs and 8 to 16 GiB of memory. 
+However, price protection and the allocation strategy might exclude some instance types when
+Spot Fleet provisions the ﬂeet.
+Attribute-based instance type selection
+2456

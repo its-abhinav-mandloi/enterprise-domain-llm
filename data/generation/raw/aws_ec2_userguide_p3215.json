@@ -1,0 +1,4 @@
+[
+{"instruction":"Which permissions does a user need to run the instance topology and Capacity Reservation topology commands in Amazon EC2?","response":"To describe instance topology you need ec2:DescribeInstanceTopology, and to describe the topology of Capacity Reservations you need ec2:DescribeCapacityReservationTopology. These permissions correspond to the describe-instance-topology and describe-capacity-reservation-topology commands, in that same order.","question_type":"factual"},
+{"instruction":"I only want topology for two specific instances and need bigger result pages from describe-instance-topology. What parameters do I use?","response":"Pass the instance IDs with --instance-ids, for example aws ec2 describe-instance-topology --region us-west-2 --instance-ids with both IDs listed. Output is paginated at 20 items per page by default, and --max-results lets you raise that to as many as 100.","question_type":"procedural"}
+]

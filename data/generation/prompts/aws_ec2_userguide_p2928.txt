@@ -1,0 +1,133 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 2928, 2929, 2930
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+for a speciﬁc kernel version (without dkms, or with an improperly conﬁgured dkms.conf ﬁle) and 
+then your instance kernel is updated. If the instance kernel that is loaded at boot time does not 
+have the ena module properly installed, your instance will not recognize the network adapter and 
+your instance becomes unreachable.
+If you enable enhanced networking for a PV instance or AMI, this can also make your instance 
+unreachable.
+If your instance becomes unreachable after enabling enhanced networking with ENA, you can 
+disable the enaSupport attribute for your instance and it will fall back to the stock network 
+adapter.
+To disable enhanced networking with ENA (EBS-backed instances)
+1.
+From your local computer, stop the instance by using the Amazon EC2 console, the stop-
+instances command (AWS CLI), or the Stop-EC2Instance cmdlet (AWS Tools for PowerShell).
+2.
+From your local computer, disable the enhanced networking attribute by using the
+modify-instance-attribute command with the --no-ena-support option or the Edit-
+EC2InstanceAttribute cmdlet with the -EnaSupport $false parameter.
+3.
+From your local computer, start the instance using the Amazon EC2 console, the start-
+instances command, or the Start-EC2Instance cmdlet.
+4.
+(Optional) Connect to your instance and try reinstalling the ena module with your current 
+kernel version by following the steps in Enable enhanced networking with ENA on your EC2 
+instances.
+To disable enhanced networking with ENA (instance store-backed instances)
+1.
+Create a new AMI as described in Create an Amazon S3-backed AMI.
+2.
+When you register the AMI, be sure to include the --no-ena-support option in the stop-
+instances command (AWS CLI) or the -EnaSupport $false parameter in the Register-
+EC2Image cmdlet.
+Keep-alive mechanism
+The ENA device posts keep-alive events at a ﬁxed rate (usually once every second). The ENA driver 
+implements a watchdog mechanism, which checks for the presence of these keep-alive messages. 
+Elastic Network Adapter (ENA)
+2906
+
+Amazon Elastic Compute Cloud
+User Guide
+If a message or messages are present, the watchdog is rearmed, otherwise the driver concludes 
+that the device experienced a failure and then does the following:
+• Dumps its current statistics to syslog
+• Resets the ENA device
+• Resets the ENA driver state
+The above reset procedure may result in some traﬃc loss for a short period of time (TCP 
+connections should be able to recover), but should not otherwise aﬀect the user.
+The ENA device may also indirectly request a device reset procedure, by not sending a keep-
+alive notiﬁcation, for example, if the ENA device reaches an unknown state after loading an 
+irrecoverable conﬁguration.
+The following is an example of the reset procedure:
+[18509.800135] ena 0000:00:07.0 eth1: Keep alive watchdog timeout. // The watchdog 
+ process initiates a reset
+[18509.815244] ena 0000:00:07.0 eth1: Trigger reset is on 
+[18509.825589] ena 0000:00:07.0 eth1: tx_timeout: 0 // The driver logs the current 
+ statistics
+[18509.834253] ena 0000:00:07.0 eth1: io_suspend: 0
+[18509.842674] ena 0000:00:07.0 eth1: io_resume: 0
+[18509.850275] ena 0000:00:07.0 eth1: wd_expired: 1
+[18509.857855] ena 0000:00:07.0 eth1: interface_up: 1
+[18509.865415] ena 0000:00:07.0 eth1: interface_down: 0
+[18509.873468] ena 0000:00:07.0 eth1: admin_q_pause: 0
+[18509.881075] ena 0000:00:07.0 eth1: queue_0_tx_cnt: 0
+[18509.888629] ena 0000:00:07.0 eth1: queue_0_tx_bytes: 0
+[18509.895286] ena 0000:00:07.0 eth1: queue_0_tx_queue_stop: 0
+.......
+........
+[18511.280972] ena 0000:00:07.0 eth1: free uncompleted tx skb qid 3 idx 0x7 // At the 
+ end of the down process, the driver discards incomplete packets.
+[18511.420112] [ENA_COM: ena_com_validate_version] ena device version: 0.10 //The 
+ driver begins its up process
+[18511.420119] [ENA_COM: ena_com_validate_version] ena controller version: 0.0.1 
+ implementation version 1
+[18511.420127] [ENA_COM: ena_com_admin_init] ena_defs : Version:[b9692e8] Build date 
+ [Wed Apr 6 09:54:21 IDT 2016]
+[18512.252108] ena 0000:00:07.0: Device watchdog is Enabled
+Elastic Network Adapter (ENA)
+2907
+
+Amazon Elastic Compute Cloud
+User Guide
+[18512.674877] ena 0000:00:07.0: irq 46 for MSI/MSI-X
+[18512.674933] ena 0000:00:07.0: irq 47 for MSI/MSI-X
+[18512.674990] ena 0000:00:07.0: irq 48 for MSI/MSI-X
+[18512.675037] ena 0000:00:07.0: irq 49 for MSI/MSI-X
+[18512.675085] ena 0000:00:07.0: irq 50 for MSI/MSI-X
+[18512.675141] ena 0000:00:07.0: irq 51 for MSI/MSI-X
+[18512.675188] ena 0000:00:07.0: irq 52 for MSI/MSI-X
+[18512.675233] ena 0000:00:07.0: irq 53 for MSI/MSI-X
+[18512.675279] ena 0000:00:07.0: irq 54 for MSI/MSI-X
+[18512.772641] [ENA_COM: ena_com_set_hash_function] Feature 10 isn't supported
+[18512.772647] [ENA_COM: ena_com_set_hash_ctrl] Feature 18 isn't supported
+[18512.775945] ena 0000:00:07.0: Device reset completed successfully // The reset 
+ process is complete
+Register read timeout
+The ENA architecture suggests a limited usage of memory mapped I/O (MMIO) read operations. 
+MMIO registers are accessed by the ENA device driver only during its initialization procedure.
+If the driver logs (available in dmesg output) indicate failures of read operations, this may be 
+caused by an incompatible or incorrectly compiled driver, a busy hardware device, or hardware 
+failure.
+Intermittent log entries that indicate failures on read operations should not be considered an issue; 
+the driver will retry them in this case. However, a sequence of log entries containing read failures 
+indicate a driver or hardware problem.
+Below is an example of driver log entry indicating a read operation failure due to a timeout:
+[ 47.113698] [ENA_COM: ena_com_reg_bar_read32] reading reg failed for timeout. 
+ expected: req id[1] offset[88] actual: req id[57006] offset[0]  
+[ 47.333715] [ENA_COM: ena_com_reg_bar_read32] reading reg failed for timeout. 
+ expected: req id[2] offset[8] actual: req id[57007] offset[0]  
+[ 47.346221] [ENA_COM: ena_com_dev_reset] Reg read32 timeout occurred
+Statistics
+If you experience insuﬃcient network performance or latency issues, you should retrieve the device 
+statistics and examine them. These statistics can be obtained using ethtool as follows.
+[ec2-user ~]$ ethtool -S ethN
+Elastic Network Adapter (ENA)
+2908

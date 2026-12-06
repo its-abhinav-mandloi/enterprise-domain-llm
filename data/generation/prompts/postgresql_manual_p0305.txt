@@ -1,0 +1,208 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 305, 306, 307
+TEXT:
+Functions and Operators
+• XQuery 
+character 
+class 
+elements 
+using 
+\p{UnicodeProperty} 
+or 
+the 
+inverse
+\P{UnicodeProperty} are not supported.
+• POSIX interprets character classes such as \w (see Table 9.21) according to the prevailing locale
+(which you can control by attaching a COLLATE clause to the operator or function). XQuery
+specifies these classes by reference to Unicode character properties, so equivalent behavior is
+obtained only with a locale that follows the Unicode rules.
+• The SQL standard (not XQuery itself) attempts to cater for more variants of “newline” than POSIX
+does. The newline-sensitive matching options described above consider only ASCII NL (\n) to be
+a newline, but SQL would have us treat CR (\r), CRLF (\r\n) (a Windows-style newline), and
+some Unicode-only characters like LINE SEPARATOR (U+2028) as newlines as well. Notably, .
+and \s should count \r\n as one character not two according to SQL.
+• Of the character-entry escapes described in Table 9.20, XQuery supports only \n, \r, and \t.
+• XQuery does not support the [:name:] syntax for character classes within bracket expressions.
+• XQuery does not have lookahead or lookbehind constraints, nor any of the constraint escapes
+described in Table 9.22.
+• The metasyntax forms described in Section 9.7.3.4 do not exist in XQuery.
+• The regular expression flag letters defined by XQuery are related to but not the same as the option
+letters for POSIX (Table 9.24). While the i and q options behave the same, others do not:
+• XQuery's s (allow dot to match newline) and m (allow ^ and $ to match at newlines) flags provide
+access to the same behaviors as POSIX's n, p and w flags, but they do not match the behavior
+of POSIX's s and m flags. Note in particular that dot-matches-newline is the default behavior in
+POSIX but not XQuery.
+• XQuery's x (ignore whitespace in pattern) flag is noticeably different from POSIX's expanded-
+mode flag. POSIX's x flag also allows # to begin a comment in the pattern, and POSIX will not
+ignore a whitespace character after a backslash.
+9.8. Data Type Formatting Functions
+The PostgreSQL formatting functions provide a powerful set of tools for converting various data types
+(date/time, integer, floating point, numeric) to formatted strings and for converting from formatted
+strings to specific data types. Table 9.26 lists them. These functions all follow a common calling
+convention: the first argument is the value to be formatted and the second argument is a template that
+defines the output or input format.
+Table 9.26. Formatting Functions
+Function
+Description
+Example(s)
+ to_char ( timestamp, text ) → text
+to_char ( timestamp with time zone, text ) → text
+Converts time stamp to string according to the given format.
+to_char(timestamp '2002-04-20 17:31:12.66', 'HH12:MI:SS') →
+05:31:12
+to_char ( interval, text ) → text
+Converts interval to string according to the given format.
+to_char(interval '15h 2m 12s', 'HH24:MI:SS') → 15:02:12
+to_char ( numeric_type, text ) → text
+269
+
+Functions and Operators
+Function
+Description
+Example(s)
+Converts number to string according to the given format; available for integer,
+bigint, numeric, real, double precision.
+to_char(125, '999') → 125
+to_char(125.8::real, '999D9') → 125.8
+to_char(-125.8, '999D99S') → 125.80-
+ to_date ( text, text ) → date
+Converts string to date according to the given format.
+to_date('05 Dec 2000', 'DD Mon YYYY') → 2000-12-05
+ to_number ( text, text ) → numeric
+Converts string to numeric according to the given format.
+to_number('12,454.8-', '99G999D9S') → -12454.8
+ to_timestamp ( text, text ) → timestamp with time zone
+Converts string to time stamp according to the given format. (See also
+to_timestamp(double precision) in Table 9.33.)
+to_timestamp('05 Dec 2000', 'DD Mon YYYY') → 2000-12-05
+00:00:00-05
+Tip
+to_timestamp and to_date exist to handle input formats that cannot be converted by
+simple casting. For most standard date/time formats, simply casting the source string to the
+required data type works, and is much easier. Similarly, to_number is unnecessary for
+standard numeric representations.
+In a to_char output template string, there are certain patterns that are recognized and replaced with
+appropriately-formatted data based on the given value. Any text that is not a template pattern is simply
+copied verbatim. Similarly, in an input template string (for the other functions), template patterns
+identify the values to be supplied by the input data string. If there are characters in the template string
+that are not template patterns, the corresponding characters in the input data string are simply skipped
+over (whether or not they are equal to the template string characters).
+Table 9.27 shows the template patterns available for formatting date and time values.
+Table 9.27. Template Patterns for Date/Time Formatting
+Pattern
+Description
+HH
+hour of day (01–12)
+HH12
+hour of day (01–12)
+HH24
+hour of day (00–23)
+MI
+minute (00–59)
+SS
+second (00–59)
+MS
+millisecond (000–999)
+US
+microsecond (000000–999999)
+FF1
+tenth of second (0–9)
+FF2
+hundredth of second (00–99)
+FF3
+millisecond (000–999)
+270
+
+Functions and Operators
+Pattern
+Description
+FF4
+tenth of a millisecond (0000–9999)
+FF5
+hundredth of a millisecond (00000–99999)
+FF6
+microsecond (000000–999999)
+SSSS, SSSSS
+seconds past midnight (0–86399)
+AM, am, PM or pm
+meridiem indicator (without periods)
+A.M., a.m., P.M. or p.m.
+meridiem indicator (with periods)
+Y,YYY
+year (4 or more digits) with comma
+YYYY
+year (4 or more digits)
+YYY
+last 3 digits of year
+YY
+last 2 digits of year
+Y
+last digit of year
+IYYY
+ISO 8601 week-numbering year (4 or more
+digits)
+IYY
+last 3 digits of ISO 8601 week-numbering year
+IY
+last 2 digits of ISO 8601 week-numbering year
+I
+last digit of ISO 8601 week-numbering year
+BC, bc, AD or ad
+era indicator (without periods)
+B.C., b.c., A.D. or a.d.
+era indicator (with periods)
+MONTH
+full upper case month name (blank-padded to 9
+chars)
+Month
+full capitalized month name (blank-padded to 9
+chars)
+month
+full lower case month name (blank-padded to 9
+chars)
+MON
+abbreviated upper case month name (3 chars in
+English, localized lengths vary)
+Mon
+abbreviated capitalized month name (3 chars in
+English, localized lengths vary)
+mon
+abbreviated lower case month name (3 chars in
+English, localized lengths vary)
+MM
+month number (01–12)
+DAY
+full upper case day name (blank-padded to 9
+chars)
+Day
+full capitalized day name (blank-padded to 9
+chars)
+day
+full lower case day name (blank-padded to 9
+chars)
+DY
+abbreviated upper case day name (3 chars in
+English, localized lengths vary)
+Dy
+abbreviated capitalized day name (3 chars in
+English, localized lengths vary)
+dy
+abbreviated lower case day name (3 chars in
+English, localized lengths vary)
+DDD
+day of year (001–366)
+271

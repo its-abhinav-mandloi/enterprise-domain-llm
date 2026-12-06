@@ -1,0 +1,152 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 139, 140, 141
+TEXT:
+sudo
+systemctl
+r e s t a r t smbd . s e r v i c e nmbd. s e r v i c e
+Lastly, there are a few additional commands needed to setup the appropriate rights.
+With root being disabled by default, in order to join a workstation to the domain, a system group needs to
+be mapped to the Windows Domain Admins group. Using the net utility, from a terminal enter:
+sudo net groupmap add ntgroup=”Domain Admins” unixgroup=sysadmin
+rid =512 type=
+d
+Note
+Change sysadmin to whichever group you prefer. Also, the user used to join the domain needs
+to be a member of the sysadmin group, as well as a member of the system admin group. The
+admin group allows sudo use.
+If the user does not have Samba credentials yet, you can add them with the smbpasswd utility,
+change the sysadmin username appropriately:
+sudo smbpasswd −a sysadmin
+Also, rights need to be explicitly provided to the Domain Admins group to allow the add machine script
+(and other admin functions) to work. This is achieved by executing:
+net
+rpc
+r i g h t s
+grant −U sysadmin ”EXAMPLE\Domain Admins”
+SeMachineAccountPrivilege \
+SePrintOperatorPrivilege
+SeAddUsersPrivilege
+SeDiskOperatorPrivilege \
+SeRemoteShutdownPrivilege
+You should now be able to join Windows clients to the Domain in the same manner as joining them to an
+NT4 domain running on a Windows server.
+Backup Domain Controller
+With a Primary Domain Controller (PDC) on the network it is best to have a Backup Domain Controller
+(BDC) as well. This will allow clients to authenticate in case the PDC becomes unavailable.
+When configuring Samba as a BDC you need a way to sync account information with the PDC. There are
+multiple ways of accomplishing this scp, rsync, or by using LDAP as the passdb backend.
+Using LDAP is the most robust way to sync account information, because both domain controllers can use
+the same information in real time. However, setting up a LDAP server may be overly complicated for a
+small number of user and computer accounts. See ??? for details.
+First, install samba and libpam-winbind. From a terminal enter:
+sudo apt
+i n s t a l l
+samba libpam−winbind
+Now, edit /etc/samba/smb.conf and uncomment the following in the [global]:
+workgroup = EXAMPLE
+. . .
+s e c u r i t y = user
+In the commented Domains uncomment or add:
+domain logons = yes
+domain master = no
+140
+
+Make sure a user has rights to read the files in /var/lib/samba. For example, to allow users in the admin
+group to scp the files, enter:
+sudo chgrp −R admin /var/ l i b /samba
+Next, sync the user accounts, using scp to copy the /var/lib/samba directory from the PDC:
+sudo scp −r username@pdc :/ var/ l i b /samba /var/ l i b
+Note
+Replace username with a valid username and pdc with the hostname or IP Address of your actual
+PDC.
+Finally, restart samba:
+sudo
+systemctl
+r e s t a r t smbd . s e r v i c e nmbd. s e r v i c e
+You can test that your Backup Domain controller is working by stopping the Samba daemon on the PDC,
+then trying to login to a Windows client joined to the domain.
+Another thing to keep in mind is if you have configured the logon home option as a directory on the PDC,
+and the PDC becomes unavailable, access to the user’s Home drive will also be unavailable. For this reason
+it is best to configure the logon home to reside on a separate file server from the PDC and BDC.
+Resources
+• For in depth Samba configurations see the Samba HOWTO Collection
+• The guide is also available in printed format.
+• O’Reilly’s Using Samba is also a good reference.
+• Chapter 4 of the Samba HOWTO Collection explains setting up a Primary Domain Controller.
+• Chapter 5 of the Samba HOWTO Collection explains setting up a Backup Domain Controller.
+• The Ubuntu Wiki Samba page.
+File Server
+One of the most common ways to network Ubuntu and Windows computers is to configure Samba as a File
+Server. This section covers setting up a Samba server to share files with Windows clients.
+The server will be configured to share files with any client on the network without prompting for a password.
+If your environment requires stricter Access Controls see Securing File and Print Server.
+Installation
+The first step is to install the samba package. From a terminal prompt enter:
+sudo apt
+i n s t a l l
+samba
+That’s all there is to it; you are now ready to configure Samba to share files.
+141
+
+Configuration
+The main Samba configuration file is located in /etc/samba/smb.conf. The default configuration file has a
+significant number of comments in order to document various configuration directives.
+Note
+Not all the available options are included in the default configuration file. See the smb.conf man
+page or the Samba HOWTO Collection for more details.
+First, edit the following key/value pairs in the [global] section of /etc/samba/smb.conf:
+workgroup = EXAMPLE
+. . .
+s e c u r i t y = user
+The security parameter is farther down in the [global] section, and is commented by default. Also, change
+EXAMPLE to better match your environment.
+Create a new section at the bottom of the file, or uncomment one of the examples, for the directory to be
+shared:
+[ share ]
+comment = Ubuntu File
+Server
+Share
+path = / srv /samba/ share
+browsable = yes
+guest ok = yes
+read
+only = no
+create mask = 0755
+• comment: a short description of the share. Adjust to fit your needs.
+• path: the path to the directory to share.
+This example uses /srv/samba/sharename because, according to the Filesystem Hierarchy Standard
+(FHS), /srv is where site-specific data should be served.
+Technically Samba shares can be placed
+anywhere on the filesystem as long as the permissions are correct, but adhering to standards is recom-
+mended.
+• browsable: enables Windows clients to browse the shared directory using Windows Explorer.
+• guest ok: allows clients to connect to the share without supplying a password.
+• read only: determines if the share is read only or if write privileges are granted. Write privileges are
+allowed only when the value is no, as is seen in this example. If the value is yes, then access to the
+share is read only.
+• create mask: determines the permissions new files will have when created.
+Now that Samba is configured, the directory needs to be created and the permissions changed. From a
+terminal enter:
+sudo mkdir −p / srv /samba/ share
+sudo chown nobody : nogroup / srv /samba/ share /
+Note
+The -p switch tells mkdir to create the entire directory tree if it doesn’t exist.
+Finally, restart the samba services to enable the new configuration:
+sudo
+systemctl
+r e s t a r t smbd . s e r v i c e nmbd. s e r v i c e
+142

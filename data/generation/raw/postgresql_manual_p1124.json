@@ -1,0 +1,4 @@
+[
+{"instruction":"What is the sequence of steps for pulling a result set into an SQLDA in ECPG?","response":"Declare an sqlda_t to receive the results, then run FETCH, EXECUTE or DESCRIBE specifying that SQLDA. Read the values from sqlvar[0], sqlvar[1] and so on for each column, and move to the next row by following the desc_next pointer, repeating as needed.","question_type":"procedural"},
+{"instruction":"In ECPG's sqlvar_t structure, how can my program tell if a column value is NULL?","response":"Check the field sqlind, which points to the null indicator: a value of 0 means the column is not null, while -1 means it is null. The actual data is reached through sqldata, and sqllen holds the binary length of the field.","question_type":"factual"}
+]

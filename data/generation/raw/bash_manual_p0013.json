@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "After marking translatable strings in a Bash script, what steps get me from the script to a compiled Spanish message catalog?",
+  "response": "Generate a template with bash --dump-po-strings scriptname > domain.pot, copy it to es.po and translate the strings by hand, then compile it with msgfmt -o es.mo es.po. Afterwards install the MO file under the message domain name and point TEXTDOMAINDIR at its location if needed.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "In my interactive Bash session a line starting with # is being run as a command instead of ignored as a comment. What could be wrong?",
+  "response": "An interactive shell only treats a word starting with # as a comment when the interactive_comments option of shopt is enabled. That option is on by default, so someone has probably switched it off in this session or in a startup file.",
+  "question_type": "troubleshooting"
+ }
+]

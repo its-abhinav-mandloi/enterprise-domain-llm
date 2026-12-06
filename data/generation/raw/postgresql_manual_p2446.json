@@ -1,0 +1,4 @@
+[
+{"instruction":"Over the replication protocol, how do I ask the server for a compressed base backup that includes WAL and a manifest?","response":"Send BASE_BACKUP with options such as COMPRESSION set to gzip, lz4 or zstd, WAL true to bundle the required WAL segments, and MANIFEST 'yes' to get a manifest listing every backed-up file with its size and modification time. The manifest checksum algorithm defaults to CRC32C.","question_type":"procedural"},
+{"instruction":"What values can I give the MAX_RATE option of BASE_BACKUP to throttle a backup, and in what unit?","response":"The unit is kilobytes per second, and the value must be either zero or within 32 kB to 1 GB inclusive. Passing zero, or leaving the option out, means no limit is placed on the transfer from server to client.","question_type":"factual"}
+]

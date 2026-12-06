@@ -1,0 +1,143 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 2446, 2447, 2448
+TEXT:
+Frontend/Backend Protocol
+SLOT slot_name
+The name of the slot to stream changes from. This parameter is required, and must correspond
+to an existing logical replication slot created with CREATE_REPLICATION_SLOT in
+LOGICAL mode.
+XXX/XXX
+The WAL location to begin streaming at.
+option_name
+The name of an option passed to the slot's logical decoding output plugin. See Section 53.5
+for options that are accepted by the standard (pgoutput) plugin.
+option_value
+Optional value, in the form of a string constant, associated with the specified option.
+DROP_REPLICATION_SLOT slot_name [ WAIT ] 
+Drops a replication slot, freeing any reserved server-side resources.
+slot_name
+The name of the slot to drop.
+WAIT
+This option causes the command to wait if the slot is active until it becomes inactive, instead
+of the default behavior of raising an error.
+UPLOAD_MANIFEST 
+Uploads a backup manifest in preparation for taking an incremental backup.
+BASE_BACKUP [ ( option [, ...] ) ] 
+Instructs the server to start streaming a base backup. The system will automatically be put in
+backup mode before the backup is started, and taken out of it when the backup is complete. The
+following options are accepted:
+LABEL 'label'
+Sets the label of the backup. If none is specified, a backup label of base backup
+will be used. The quoting rules for the label are the same as a standard SQL string with
+standard_conforming_strings turned on.
+TARGET 'target'
+Tells the server where to send the backup. If the target is client, which is the default, the
+backup data is sent to the client. If it is server, the backup data is written to the server at
+the pathname specified by the TARGET_DETAIL option. If it is blackhole, the backup
+data is not sent anywhere; it is simply discarded.
+The 
+server 
+target 
+requires 
+superuser 
+privilege 
+or 
+being 
+granted 
+the
+pg_write_server_files role.
+TARGET_DETAIL 'detail'
+Provides additional information about the backup target.
+Currently, this option can only be used when the backup target is server. It specifies the
+server directory to which the backup should be written.
+2427
+
+Frontend/Backend Protocol
+PROGRESS [ boolean ]
+If set to true, request information required to generate a progress report. This will send back
+an approximate size in the header of each tablespace, which can be used to calculate how
+far along the stream is done. This is calculated by enumerating all the file sizes once before
+the transfer is even started, and might as such have a negative impact on the performance. In
+particular, it might take longer before the first data is streamed. For an incremental backup,
+each file is counted at the size it will occupy in the archive rather than its size on disk. Since
+the database files can change during the backup, the size is only approximate and might both
+grow and shrink between the time of approximation and the sending of the actual files. The
+default is false.
+CHECKPOINT { 'fast' | 'spread' }
+Sets the type of checkpoint to be performed at the beginning of the base backup. The default
+is spread.
+WAL [ boolean ]
+If set to true, include the necessary WAL segments in the backup. This will include all the
+files between start and stop backup in the pg_wal directory of the base directory tar file.
+The default is false.
+WAIT [ boolean ]
+If set to true, the backup will wait until the last required WAL segment has been archived,
+or emit a warning if WAL archiving is not enabled. If false, the backup will neither wait nor
+warn, leaving the client responsible for ensuring the required log is available. The default
+is true.
+COMPRESSION 'method'
+Instructs the server to compress the backup using the specified method. Currently, the
+supported methods are gzip, lz4, and zstd.
+COMPRESSION_DETAIL detail
+Specifies details for the chosen compression method. This should only be used in conjunction
+with the COMPRESSION option. If the value is an integer, it specifies the compression level.
+Otherwise, it should be a comma-separated list of items, each of the form keyword or
+keyword=value. Currently, the supported keywords are level, long and workers.
+The level keyword sets the compression level. For gzip the compression level should
+be an integer between 1 and 9 (default Z_DEFAULT_COMPRESSION or -1), for lz4 an
+integer between 1 and 12 (default 0 for fast compression mode), and for zstd an integer
+between ZSTD_minCLevel() (usually -131072) and ZSTD_maxCLevel() (usually
+22), (default ZSTD_CLEVEL_DEFAULT or 3).
+The long keyword enables long-distance matching mode, for improved compression ratio,
+at the expense of higher memory use. Long-distance mode is supported only for zstd.
+The workers keyword sets the number of threads that should be used for parallel
+compression. Parallel compression is supported only for zstd.
+MAX_RATE rate
+Limit (throttle) the maximum amount of data transferred from server to client per unit of
+time. The expected unit is kilobytes per second. If this option is specified, the value must
+either be equal to zero or it must fall within the range from 32 kB through 1 GB (inclusive).
+If zero is passed or the option is not specified, no restriction is imposed on the transfer.
+2428
+
+Frontend/Backend Protocol
+TABLESPACE_MAP [ boolean ]
+If true, include information about symbolic links present in the directory pg_tblspc in a
+file named tablespace_map. The tablespace map file includes each symbolic link name
+as it exists in the directory pg_tblspc/ and the full path of that symbolic link. The default
+is false.
+VERIFY_CHECKSUMS [ boolean ]
+If true, checksums are verified during a base backup if they are enabled. If false, this is
+skipped. The default is true.
+MANIFEST manifest_option
+When this option is specified with a value of yes or force-encode, a backup manifest
+is created and sent along with the backup. The manifest is a list of every file present in the
+backup with the exception of any WAL files that may be included. It also stores the size,
+last modification time, and optionally a checksum for each file. A value of force-encode
+forces all filenames to be hex-encoded; otherwise, this type of encoding is performed only for
+files whose names are non-UTF8 octet sequences. force-encode is intended primarily
+for testing purposes, to be sure that clients which read the backup manifest can handle this
+case. For compatibility with previous releases, the default is MANIFEST 'no'.
+MANIFEST_CHECKSUMS checksum_algorithm
+Specifies the checksum algorithm that should be applied to each file included in the backup
+manifest. Currently, the available algorithms are NONE, CRC32C, SHA224, SHA256,
+SHA384, and SHA512. The default is CRC32C.
+INCREMENTAL
+Requests an incremental backup. The UPLOAD_MANIFEST command must be executed
+before running a base backup with this option.
+When the backup is started, the server will first send two ordinary result sets, followed by one
+or more CopyOutResponse results.
+The first ordinary result set contains the starting position of the backup, in a single row wit

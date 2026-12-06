@@ -1,0 +1,163 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 183, 184, 185
+TEXT:
+Chapter 10: Installing Bash
+178
+10.7 Operation Controls
+configure recognizes the following options to control how it operates.
+--cache-file=file
+Use and save the results of the tests in file instead of ./config.cache. Set file
+to /dev/null to disable caching, for debugging configure.
+--help
+Print a summary of the options to configure, and exit.
+--quiet
+--silent
+-q
+Do not print messages saying which checks are being made.
+--srcdir=dir
+Look for the Bash source code in directory dir. Usually configure can deter-
+mine that directory automatically.
+--version
+Print the version of Autoconf used to generate the configure script, and exit.
+configure also accepts some other, not widely used, boilerplate options. ‘configure
+--help’ prints the complete list.
+10.8 Optional Features
+The Bash configure has a number of --enable-feature options, where feature indicates
+an optional part of Bash. There are also several --with-package options, where package
+is something like ‘bash-malloc’ or ‘afs’. To turn off the default use of a package, use
+--without-package. To configure Bash without a feature that is enabled by default, use
+--disable-feature.
+Here is a complete list of the --enable- and --with- options that the Bash configure
+recognizes.
+--with-afs
+Define if you are using the Andrew File System from Transarc.
+--with-bash-malloc
+Use the Bash version of malloc in the directory lib/malloc. This is not the
+same malloc that appears in gnu libc, but a custom version originally derived
+from the 4.2 bsd malloc. This malloc is very fast, but wastes some space on
+each allocation, though it uses several techniques to minimize the waste. This
+option is enabled by default. The NOTES file contains a list of systems for which
+this should be turned off, and configure disables this option automatically for
+a number of systems.
+--with-curses
+Use the curses library instead of the termcap library. configure usually chooses
+this automatically, since most systems include the termcap functions in the
+curses library.
+--with-gnu-malloc
+A synonym for --with-bash-malloc.
+
+Chapter 10: Installing Bash
+179
+--with-installed-readline[=PREFIX]
+Define this to make Bash link with a locally-installed version of Readline rather
+than the version in lib/readline. This works only with Readline 5.0 and later
+versions. If PREFIX is yes or not supplied, configure uses the values of the
+make variables includedir and libdir, which are subdirectories of prefix by
+default, to find the installed version of Readline if it is not in the standard
+system include and library directories. If PREFIX is no, Bash links with the
+version in lib/readline. If PREFIX is set to any other value, configure
+treats it as a directory pathname and looks for the installed version of Readline
+in subdirectories of that directory (include files in PREFIX/include and the
+library in PREFIX/lib). The Bash default is to link with a static library built
+in the lib/readline subdirectory of the build directory.
+--with-libintl-prefix[=PREFIX]
+Define this to make Bash link with a locally-installed version of the libintl
+library instead of the version in lib/intl.
+--with-libiconv-prefix[=PREFIX]
+Define this to make Bash look for libiconv in PREFIX instead of the standard
+system locations. The Bash distribution does not include this library.
+--enable-minimal-config
+This produces a shell with minimal features, closer to the historical Bourne
+shell.
+There are several --enable- options that alter how Bash is compiled, linked, and in-
+stalled, rather than changing run-time features.
+--enable-largefile
+Enable support for large files (http://www.unix.org/version2/whatsnew/
+lfs20mar.html) if the operating system requires special compiler options to
+build programs which can access large files. This is enabled by default, if the
+operating system provides large file support.
+--enable-profiling
+This builds a Bash binary that produces profiling information to be processed
+by gprof each time it is executed.
+--enable-separate-helpfiles
+Use external files for the documentation displayed by the help builtin instead
+of storing the text internally.
+--enable-static-link
+This causes Bash to be linked statically, if gcc is being used. This could be
+used to build a version to use as root’s shell.
+The ‘minimal-config’ option can be used to disable all of the following options, but it
+is processed first, so individual options may be enabled using ‘enable-feature’.
+All
+of
+the
+following
+options
+except
+for
+‘alt-array-implementation’,
+‘disabled-builtins’,
+‘direxpand-default’,
+‘strict-posix-default’,
+and
+
+Chapter 10: Installing Bash
+180
+‘xpg-echo-default’ are enabled by default, unless the operating system does not provide
+the necessary support.
+--enable-alias
+Allow alias expansion and include the alias and unalias builtins (see
+Section 6.6 [Aliases], page 109).
+--enable-alt-array-implementation
+This builds Bash using an alternate implementation of arrays (see Section 6.7
+[Arrays], page 110) that provides faster access at the expense of using more
+memory (sometimes many times more, depending on how sparse an array is).
+--enable-arith-for-command
+Include support for the alternate form of the for command that behaves like the
+C language for statement (see Section 3.2.5.1 [Looping Constructs], page 12).
+--enable-array-variables
+Include support for one-dimensional array shell variables (see Section 6.7 [Ar-
+rays], page 110).
+--enable-bang-history
+Include support for csh-like history substitution (see Section 9.3 [History In-
+teraction], page 171).
+--enable-bash-source-fullpath-default
+Set the default value of the bash_source_fullpath shell option described above
+under Section 4.3.2 [The Shopt Builtin], page 78, to be enabled. This controls
+how filenames are assigned to the BASH_SOURCE array variable.
+--enable-brace-expansion
+Include csh-like brace expansion ( b{a,b}c 7→bac bbc ). See Section 3.5.1
+[Brace Expansion], page 25, for a complete description.
+--enable-casemod-attributes
+Include support for case-modifying attributes in the declare builtin and as-
+signment statements.
+Variables with the uppercase attribute, for example,
+will have their values converted to uppercase upon assignment.
+--enable-casemod-expansion
+Include support for case-modifying word expansions.
+--enable-command-timing
+Include support for recognizing time as a reserved word and for displaying
+timing statistics for the pipeline following time (see Section 3.2.3 [Pipelines],
+page 10).
+This allows timing pipelines, shell compound commands, shell
+builtins, and shell functions, which an external command cannot do easily.
+--enable-cond-command
+Include support for the [[ conditional command. (see Section 3.2.5.2 [Condi-
+tional Constructs], page 12).
+--enable-cond-regexp
+Include support for matching posix regular expressions using the ‘=~’ binary
+operator in the [[ conditional command. (see Section 3.2.5.2 [Conditional Con-
+structs], page 12).

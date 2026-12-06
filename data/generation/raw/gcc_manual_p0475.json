@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Which RISC-V extension names in GCC's -march list relate to pointer masking?",
+  "response": "Several appear with version 1.0: smmpm, smnpm, ssnpm and sspm are all described as supervisor-mode pointer masking extensions, while supm is the user-mode pointer masking extension. These are separate names, so each is requested individually in the architecture string.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "In the GCC RISC-V extension list, how do svade and svadu differ?",
+  "response": "svadu is the extension where the hardware updates the accessed and dirty (A/D) bits itself, whereas svade makes an exception occur when that hardware updating is switched off. Both are listed at version 1.0 alongside the other S-mode virtual-memory extensions.",
+  "question_type": "comparative"
+ }
+]

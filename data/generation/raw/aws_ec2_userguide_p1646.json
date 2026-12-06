@@ -1,0 +1,4 @@
+[
+{"instruction":"We turned on stop protection for an EC2 instance, yet it still got stopped. What are the situations stop protection doesn't cover?","response":"Stop protection doesn't block a shutdown started from inside the guest with a command like shutdown or poweroff, nor does it stop AWS from halting the instance for a scheduled event. Nor can it keep Auto Scaling from terminating an unhealthy instance, or one chosen during scale-in.","question_type":"troubleshooting"},
+{"instruction":"What are the steps to enable stop protection on an Amazon EC2 instance that is already running?","response":"In the console, open Instances, select the instance, go to Actions > Instance settings > Change stop protection, tick Enable and save. From the AWS CLI, run aws ec2 modify-instance-attribute with --instance-id and the --disable-api-stop flag.","question_type":"procedural"}
+]

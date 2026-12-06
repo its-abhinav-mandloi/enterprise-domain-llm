@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "I set NETFS_KEEP_OLD_BACKUP_COPY=no in ReaR's local.conf on RHEL 9 but old backup archives are still being kept. Why?",
+  "response": "ReaR treats any non-empty value of that variable as true, including the word no, so the old archive is preserved. To actually turn retention off, leave NETFS_KEEP_OLD_BACKUP_COPY empty in /etc/rear/local.conf rather than assigning a negative-sounding value.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "What is the difference between rear mkbackup, rear mkrescue and rear mkbackuponly?",
+  "response": "rear mkbackup produces both the rescue system and the data backup in one go. If you need only the bootable rescue system use rear mkrescue, and for just the data backup without the rescue image use rear mkbackuponly.",
+  "question_type": "comparative"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Is there a Bash option that lets me check a script for syntax errors without actually running its commands?",
+  "response": "Yes, set -n (also called noexec) makes the shell read commands without executing them, which is meant for syntax checking of scripts. Keep in mind that interactive shells simply ignore this option, so it is only useful for non-interactive runs.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "My Bash script's pipeline returns exit status 0 even though a command earlier in the pipeline failed. How can I make the pipeline report the failure?",
+  "response": "Enable the pipefail option with set -o pipefail. When it is on, the pipeline returns the status of the rightmost command that exited non-zero, and zero only if every command succeeded; it is disabled by default, which explains the behavior you see.",
+  "question_type": "troubleshooting"
+ }
+]

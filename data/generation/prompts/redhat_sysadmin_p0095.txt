@@ -1,0 +1,131 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 95, 96, 97
+TEXT:
+210 Number of sources = 1
+Name/IP Address NP NR Span Frequency Freq Skew Offset Std Dev
+=========================================================================
+====
+abc.def.ghi 11 5 46m -0.001 0.045 1us 25us
+The optional argument -v can be specified, meaning verbose. In this case, extra caption lines are
+shown as a reminder of the meanings of the columns.
+Additional resources
+chronyc(1) man page on your system
+11.3.3. Manually adjusting the System Clock
+You can manually adjust the System Clock.
+Procedure
+To step the system clock immediately, bypassing any adjustments in progress by slewing, enter:
+# chronyc makestep
+IMPORTANT
+If the rtcfile directive is used, the real-time clock should not be manually adjusted.
+Random adjustments would interfere with chrony's need to measure the rate at which the
+real-time clock drifts.
+11.3.4. Disabling a chrony dispatcher script
+The chrony dispatcher script manages the online and offline state of the NTP servers. As a system
+administrator, you can disable the dispatcher script to keep chronyd polling the servers constantly.
+The NetworkManager executes the chrony dispatcher script during interface reconfiguration, stop or
+start operations. However, if you configure certain interfaces or routes outside of NetworkManager, you
+can encounter the following situation:
+1. The dispatcher script might run when no route to the NTP servers exists, causing the NTP
+servers to switch to the offline state.
+2. If you establish the route later, the script does not run again by default, and the NTP servers
+remain in the offline state.
+To ensure that chronyd can synchronize with your NTP servers, which have separately managed
+interfaces, disable the dispatcher script.
+Procedure
+To disable the chrony dispatcher script, create a symlink to /dev/null:
+# ln -f -s /dev/null /etc/NetworkManager/dispatcher.d/20-chrony-onoffline
+Red Hat Enterprise Linux 9 Configuring basic system settings
+94
+
+NOTE
+After this change, the NTP servers remain in the online state at all times.
+11.3.5. Setting up chrony in an isolated network
+For a network that is never connected to the Internet, one computer is selected to be the primary
+timeserver. The other computers are either direct clients of the server, or clients of clients. On the
+server, the drift file must be manually set with the average rate of drift of the system clock. If the server
+is rebooted, it will obtain the time from surrounding systems and calculate an average to set its system
+clock. Thereafter it resumes applying adjustments based on the drift file. The drift file will be updated
+automatically when the settime command is used.
+To set up chrony for a system in an isolated network, follow the steps mentioned below:
+Procedure
+1. On the system selected to be the server, edit /etc/chrony.conf as follows:
+driftfile /var/lib/chrony/drift
+commandkey 1
+keyfile /etc/chrony.keys
+initstepslew 10 client1 client3 client6
+local stratum 8
+manual
+allow <subnet>
+Where <subnet> is the network from which the clients are allowed to connect. Use Classless
+Inter-Domain Routing (CIDR) notation to specify the subnet.
+2. On the systems selected to be direct clients of the server, edit the /etc/chrony.conf as follows:
+server <server_fqdn>
+driftfile /var/lib/chrony/drift
+logdir /var/log/chrony
+log measurements statistics tracking
+keyfile /etc/chrony.keys
+commandkey 24
+local stratum 10
+initstepslew 20 ntp1.example.net
+allow <server_ip_address>
+Where <server_fqdn> is the host name of the server, and <server_ip_address> is the address
+of the server . Clients with this configuration will resynchronize with the server if it restarts.
+On the client systems which are not to be direct clients of the server, the /etc/chrony.conf file should be
+the same except that the local and allow directives should be omitted.
+In an isolated network, you can also use the local directive that enables a local reference mode, which
+allows chronyd operating as an NTP server to appear synchronized to real time, even when it was never
+synchronized or the last update of the clock happened a long time ago.
+To allow multiple servers in the network to use the same local configuration and to be synchronized to
+one another, without confusing clients that poll more than one server, use the orphan option of the 
+local directive which enables the orphan mode. Each server needs to be configured to poll all other
+CHAPTER 11. CONFIGURING TIME SYNCHRONIZATION
+95
+
+servers with local. This ensures that only the server with the smallest reference ID has the local
+reference active and other servers are synchronized to it. When the server fails, another one will take
+over.
+11.3.6. Configuring remote monitoring access
+The chronyc utility can access chronyd by using the following methods:
+IPv4 or IPv6.
+A domain socket, which is accessible locally by the root and chrony user.
+By default, chronyc connects to the Unix domain socket. The default path is 
+/var/run/chrony/chronyd.sock. If this connection fails, chronyc tries to connect to 127.0.0.1 and then ::1.
+Only the following monitoring commands, which do not affect the behavior of chronyd, are allowed from
+the network:
+activity
+manual list
+rtcdata
+smoothing
+sources
+sourcestats
+tracking
+waitsync
+The set of hosts from which chronyd accepts these commands can be configured by using the following
+methods:
+You can use the cmdallow directive in the configuration file of chronyd.
+Run the cmdallow command in chronyc.
+By default, the commands are accepted only from localhost (127.0.0.1 or ::1).
+All other commands are allowed only through the Unix domain socket. When sent over the network, 
+chronyd responds with a Not authorised error, even if it is from localhost.
+The following procedure describes how to access chronyd remotely with chronyc.
+Procedure
+1. Configure chrony to listen on local interface by adding the following to the /etc/chrony.conf
+file:
+bindcmdaddress 0.0.0.0
+and
+Red Hat Enterprise Linux 9 Configuring basic system settings
+96

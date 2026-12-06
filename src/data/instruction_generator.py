@@ -1,6 +1,12 @@
 """
 instruction_generator.py
 ========================
+SUPERSEDED (review): this extractive generator produced the v1 dataset now kept in
+data/legacy/instruction_dataset_v1_extractive.jsonl. Its responses are copied manual text
+(~93% verbatim 8-grams) built from 4 cycling templates, which the course guidance rules out.
+The current dataset is built by scripts/select_generation_windows.py ->
+scripts/build_instruction_dataset.py -> scripts/audit_instruction_dataset.py. Kept for reference only.
+
 High-precision, corpus-grounded instruction–response pair generator for
 Assignment 1B (Part B1 — Domain V5: IT Helpdesk & Incident Resolution Assistant).
 

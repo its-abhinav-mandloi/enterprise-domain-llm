@@ -1,0 +1,138 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 691, 692, 693
+TEXT:
+Chapter 6: Extensions to the C Language Family
+681
+6.4.2.16 Microsoft Windows Attributes
+On Microsoft Windows and Symbian OS targets, GCC supports the __declspec keyword in
+addition to __attribute__ and the standard C or C++ attribute syntax, for compatibility
+with other compilers. The __declspec syntax supported by GCC is limited and should
+only be used as explicitly documented in this section.
+The following attributes are available on Microsoft Windows and Symbian OS:
+dllexport
+This attribute can be applied to functions, variables, and C++ classes.
+On Microsoft Windows targets and Symbian OS targets the dllexport at-
+tribute causes the compiler to provide a global pointer to a pointer in a DLL,
+so that it can be referenced with the dllimport attribute. On Microsoft Win-
+dows targets, the pointer name is formed by combining _imp__ and the function
+or variable name.
+You can use __declspec(dllexport) as a synonym for __attribute__
+((dllexport)) for compatibility with other compilers.
+On systems that support the visibility attribute, this attribute also implies
+“default” visibility. It is an error to explicitly specify any other visibility.
+GCC’s default behavior is to emit all inline functions with the dllexport at-
+tribute. Since this can cause object file-size bloat, you can use -fno-keep-
+inline-dllexport, which tells GCC to ignore the attribute for inlined func-
+tions unless the -fkeep-inline-functions flag is used instead.
+The attribute is ignored for undefined symbols.
+When applied to C++ classes, the attribute marks defined non-inlined member
+functions and static data members as exports. Static consts initialized in-class
+are not marked unless they are also defined out-of-class.
+For Microsoft Windows targets there are alternative methods for including the
+symbol in the DLL’s export table such as using a .def file with an EXPORTS
+section or, with GNU ld, using the --export-all linker flag.
+dllimport
+This attribute applies to functions, variables, and C++ classes.
+On Microsoft Windows and Symbian OS targets, the dllimport attribute
+causes the compiler to reference a function or variable via a global pointer
+to a pointer that is set up by the DLL exporting the symbol. The attribute
+implies extern. On Microsoft Windows targets, the pointer name is formed by
+combining _imp__ and the function or variable name.
+You can use __declspec(dllimport) as a synonym for __attribute__
+((dllimport)) for compatibility with other compilers.
+On systems that support the visibility attribute, this attribute also implies
+“default” visibility. It is an error to explicitly specify any other visibility.
+Currently, the attribute is ignored for inlined functions. If the attribute is ap-
+plied to a symbol definition, an error is reported. If a symbol previously declared
+dllimport is later defined, the attribute is ignored in subsequent references,
+
+682
+Using the GNU Compiler Collection (GCC)
+and a warning is emitted. The attribute is also overridden by a subsequent
+declaration as dllexport.
+When applied to C++ classes, the attribute marks non-inlined member functions
+and static data members as imports.
+However, the attribute is ignored for
+virtual methods to allow creation of vtables using thunks.
+On the SH Symbian OS target the dllimport attribute also has another affect—
+it can cause the vtable and run-time type information for a class to be exported.
+This happens when the class has a dllimported constructor or a non-inline, non-
+pure virtual function and, for either of those two conditions, the class also has
+an inline constructor or destructor and has a key function that is defined in the
+current translation unit.
+For Microsoft Windows targets the use of the dllimport attribute on func-
+tions is not necessary, but provides a small performance benefit by eliminating
+a thunk in the DLL. The use of the dllimport attribute on imported vari-
+ables can be avoided by passing the --enable-auto-import switch to the GNU
+linker. As with functions, using the attribute for a variable eliminates a thunk
+in the DLL.
+One drawback to using this attribute is that a pointer to a variable marked
+as dllimport cannot be used as a constant address. However, a pointer to a
+function with the dllimport attribute can be used as a constant initializer;
+in this case, the address of a stub function in the import lib is referenced.
+On Microsoft Windows targets, the attribute can be disabled for functions by
+setting the -mnop-fun-dllimport flag.
+selectany
+This attribute applies to variables.
+The selectany attribute causes an initialized global variable to have link-once
+semantics. When multiple definitions of the variable are encountered by the
+linker, the first is selected and the remainder are discarded. Following usage
+by the Microsoft compiler, the linker is told not to warn about size or content
+differences of the multiple definitions.
+Although the primary usage of this attribute is for POD types, the attribute can
+also be applied to global C++ objects that are initialized by a constructor. In
+this case, the static initialization and destruction code for the object is emitted
+in each translation defining the object, but the calls to the constructor and
+destructor are protected by a link-once guard variable.
+The selectany attribute is only available on Microsoft Windows targets.
+You can use __declspec (selectany) as a synonym for __attribute__
+((selectany)) for compatibility with other compilers.
+shared
+This attribute applies to variables.
+On Microsoft Windows, in addition to putting variable definitions in a named
+section, the section can also be shared among all running copies of an executable
+or DLL. For example, this small program defines shared data by putting it in
+a named section shared and marking the section shareable:
+int foo __attribute__((section ("shared"), shared)) = 0;
+
+Chapter 6: Extensions to the C Language Family
+683
+int
+main()
+{
+/* Read and write foo. All running
+copies see the same value.
+*/
+return 0;
+}
+You may only use the shared attribute along with section attribute with a
+fully-initialized global definition because of the way linkers work. See section
+attribute for more information.
+The shared attribute is only available on Microsoft Windows.
+6.4.2.17 MIPS Attributes
+These attributes are supported by the MIPS back end:
+interrupt
+This attribute applies to functions.
+It indicates that the specified function is an interrupt handler. The compiler
+generates function entry and exit sequences suitable for use in an interrupt
+handler when this attribute is present. An optional argument is supported for
+the interrupt attribute which allows the interrupt mode to be described. By
+default GCC assumes the external interrupt controller (EIC) mode is in use,
+this can be explicitly set using eic. When interrupts are non-masked then the
+requested Interrupt Priority Level (IPL) is copied to the current IPL which has
+the effect of only enabling higher priority interrupts. To use vectored inter-
+rupt mode use t

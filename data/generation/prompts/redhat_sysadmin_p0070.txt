@@ -1,0 +1,115 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 70, 71, 72
+TEXT:
+2. Adding a user: You grant user john full access (rwx) to the file.
+$ setfacl -m u:john:rwx file1
+NOTE
+By default, setfacl automatically creates or updates the mask entry to be the
+union of all permissions affected by the mask. In this case, the mask is set to rwx
+to accommodate the new permissions granted to john. You can prevent this
+automatic recalculation by using the -n (no mask) option.
+3. Observing the change: The ls -l output now shows a + sign, and the group permission column
+shows rwx. This rwx reflects the new mask (created automatically to accommodate john), not
+the owning group’s permissions.
+$ ls -l file1
+-rw-rwxr--+ 1 root root 0 Jul 3 10:05 file1
+4. Verifying with getfacl: The getfacl command confirms that john has rwx, the owning group still
+has rw-, and the mask is rwx.
+$ getfacl --omit-header file1
+user::rw-
+user:john:rwx
+group::rw-
+mask::rwx
+other::r--
+5. Modifying permissions with chmod: You decide to remove write access for the group using
+standard chmod.
+$ chmod g-w file1
+6. The Result: This action updates the mask. Consequently, john’s effective permissions are 
+reduced, even though his specific ACL entry remains `rwx.
+$ ls -l file1
+-rw-r-xr--+ 1 root root 0 Jul 3 10:10 file1
+$ *getfacl --omit-header file1*
+user::rw-
+user:john:rwx #effective:r-x
+group::rw- #effective:r–
+mask::r-x
+other::r--
+CHAPTER 9. MANAGING FILE SYSTEM PERMISSIONS
+69
+
+Note that the #effective comments indicate the actual permissions enforced by the system.
+Additional resources
+man acl(5)
+man setfacl(1)
+9.3. MANAGING THE UMASK
+You can use the umask utility to display, set, or change the user file-creation mode mask (umask) for
+the current shell session. The default umask value for the bash shell is 022
+9.3.1. Displaying the current value of the umask
+You can use the umask utility to display the current value of the umask in symbolic or octal mode.
+Procedure
+To display the current value of the umask in symbolic mode, use:
+$ umask -S
+To display the current value of the umask in the octal mode, use:
+$ umask
+NOTE
+When displaying the umask in octal mode, you may notice it displayed as a four
+digit number (0002 or 0022). The first digit of the umask represents a special bit
+(sticky bit, SGID bit, or SUID bit). If the first digit is set to 0, the special bit is not
+set.
+9.3.2. Setting the umask using symbolic values
+You can use the umask utility with symbolic values (a combination letters and signs) to set the umask
+for the current shell session
+You can assign the following permissions:
+Read (r)
+Write (w)
+Execute (x)
+Permissions can be assigned to the following levels of ownership:
+User owner (u)
+Group owner (g)
+Red Hat Enterprise Linux 9 Configuring basic system settings
+70
+
+Other (o)
+All (a)
+To add or remove permissions you can use the following signs:
++ to add the permissions on top of the existing permissions
+- to remove the permissions from the existing permission
+= to remove the existing permissions and explicitly define the new ones
+NOTE
+Any permission that is not specified after the equals sign (=) is automatically
+prohibited.
+Procedure
+To set the umask for the current shell session, use:
+$ umask -S <level><operation><permission>
+Replace <level> with the level of ownership you want to set the umask for. Replace 
+<operation> with one of the signs. Replace <permission> with the permissions you want to
+assign. For example, to set the umask to u=rwx,g=rwx,o=rwx, use umask -S a=rwx.
+See User file-creation mode for more details.
+NOTE
+The umask is only valid for the current shell session.
+9.3.3. Setting the umask using octal values
+You can use the umask utility with octal values (numbers) to set the umask for the current shell session.
+Procedure
+To set the umask for the current shell session, use:
+$ umask octal_value
+Replace octal_value with an octal value. See User file-creation mode mask for more details.
+NOTE
+The umask is only valid for the current shell session.
+9.3.4. Changing the default umask for the non-login shell
+You can change the default bash umask for standard users by modifying the /etc/bashrc file.
+CHAPTER 9. MANAGING FILE SYSTEM PERMISSIONS
+71

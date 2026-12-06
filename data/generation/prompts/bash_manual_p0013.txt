@@ -1,0 +1,145 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 13, 14, 15
+TEXT:
+Chapter 3: Basic Shell Features
+8
+The rest of this section is a brief overview of how you use gettext to create transla-
+tions for strings in a shell script named scriptname. There are more details in the gettext
+documentation.
+Once you’ve marked the strings in your script that you want to translate using $". . .",
+you create a gettext "template" file using the command
+bash --dump-po-strings scriptname > domain.pot
+The domain is your message domain. It’s just an arbitrary string that’s used to identify
+the files gettext needs, like a package or script name. It needs to be unique among all the
+message domains on systems where you install the translations, so gettext knows which
+translations correspond to your script. You’ll use the template file to create translations for
+each target language. The template file conventionally has the suffix ‘.pot’.
+You copy this template file to a separate file for each target language you want to support
+(called "PO" files, which use the suffix ‘.po’). PO files use various naming conventions,
+but when you are working to translate a template file into a particular language, you first
+copy the template file to a file whose name is the language you want to target, with the
+‘.po’ suffix. For instance, the Spanish translations of your strings would be in a file named
+‘es.po’, and to get started using a message domain named "example," you would run
+cp example.pot es.po
+Ultimately, PO files are often named domain.po and installed in directories that contain
+multiple translation files for a particular language.
+Whichever naming convention you choose, you will need to translate the strings in the
+PO files into the appropriate languages. This has to be done manually.
+When you have the translations and PO files complete, you’ll use the gettext tools to
+produce what are called "MO" files, which are compiled versions of the PO files the gettext
+tools use to look up translations efficiently.
+MO files are also called "message catalog"
+files. You use the msgfmt program to do this. For instance, if you had a file with Spanish
+translations, you could run
+msgfmt -o es.mo es.po
+to produce the corresponding MO file.
+Once you have the MO files, you decide where to install them and use the TEXTDOMAINDIR
+shell variable to tell the gettext tools where they are. Make sure to use the same message
+domain to name the MO files as you did for the PO files when you install them.
+Your users will use the LANG or LC_MESSAGES shell variables to select the desired language.
+You set the TEXTDOMAIN variable to the script’s message domain. As above, you use the
+message domain to name your translation files.
+You, or possibly your users, set the TEXTDOMAINDIR variable to the name of a directory
+where the message catalog files are stored. If you install the message files into the system’s
+standard message catalog directory, you don’t need to worry about this variable.
+The directory where the message catalog files are stored varies between systems. Some
+use the message catalog selected by the LC_MESSAGES shell variable. Others create the name
+of the message catalog from the value of the TEXTDOMAIN shell variable, possibly adding the
+‘.mo’ suffix. If you use the TEXTDOMAIN variable, you may need to set the TEXTDOMAINDIR
+variable to the location of the message catalog files, as above. It’s common to use both vari-
+ables in this fashion: $TEXTDOMAINDIR/$LC_MESSAGES/LC MESSAGES/$TEXTDOMAIN.mo.
+
+Chapter 3: Basic Shell Features
+9
+If you used that last convention, and you wanted to store the message catalog files
+with Spanish (es) and Esperanto (eo) translations into a local directory you use for custom
+translation files, you could run
+TEXTDOMAIN=example
+TEXTDOMAINDIR=/usr/local/share/locale
+cp es.mo ${TEXTDOMAINDIR}/es/LC_MESSAGES/${TEXTDOMAIN}.mo
+cp eo.mo ${TEXTDOMAINDIR}/eo/LC_MESSAGES/${TEXTDOMAIN}.mo
+When all of this is done, and the message catalog files containing the compiled transla-
+tions are installed in the correct location, your users will be able to see translated strings in
+any of the supported languages by setting the LANG or LC_MESSAGES environment variables
+before running your script.
+3.1.3 Comments
+In a non-interactive shell, or an interactive shell in which the interactive_comments option
+to the shopt builtin is enabled (see Section 4.3.2 [The Shopt Builtin], page 78), a word
+beginning with ‘#’ introduces a comment. A word begins at the beginning of a line, after
+unquoted whitespace, or after an operator. The comment causes that word and all remaining
+characters on that line to be ignored.
+An interactive shell without the interactive_
+comments option enabled does not allow comments. The interactive_comments option is
+enabled by default in interactive shells. See Section 6.3 [Interactive Shells], page 104, for a
+description of what makes a shell interactive.
+3.2 Shell Commands
+A simple shell command such as echo a b c consists of the command itself followed by
+arguments, separated by spaces.
+More complex shell commands are composed of simple commands arranged together in
+a variety of ways: in a pipeline in which the output of one command becomes the input of
+a second, in a loop or conditional construct, or in some other grouping.
+3.2.1 Reserved Words
+Reserved words are words that have special meaning to the shell. They are used to begin
+and end the shell’s compound commands.
+The following words are recognized as reserved when unquoted and the first word of a
+command (see below for exceptions):
+if
+then
+elif
+else
+fi
+time
+for
+in
+until
+while
+do
+done
+case
+esac
+coproc
+select
+function
+{
+}
+[[
+]]
+!
+in is recognized as a reserved word if it is the third word of a case or select command.
+in and do are recognized as reserved words if they are the third word in a for command.
+3.2.2 Simple Commands
+A simple command is the kind of command that’s executed most often. It’s just a sequence of
+words separated by blanks, terminated by one of the shell’s control operators (see Chapter 2
+
+Chapter 3: Basic Shell Features
+10
+[Definitions], page 3). The first word generally specifies a command to be executed, with
+the rest of the words being that command’s arguments.
+The return status (see Section 3.7.5 [Exit Status], page 48) of a simple command is its
+exit status as provided by the posix 1003.1 waitpid function, or 128+n if the command
+was terminated by signal n.
+3.2.3 Pipelines
+A pipeline is a sequence of one or more commands separated by one of the control operators
+‘|’ or ‘|&’.
+The format for a pipeline is
+[time [-p]] [!] command1 [ | or |& command2 ] ...
+The output of each command in the pipeline is connected via a pipe to the input of the next
+command. That is, each command reads the previous command’s output. This connection
+is performed before any redirections specified by command1.
+If ‘|&’ is the pipeline operator, command1’s standard error, in addition to its standard
+output, is connected to command2’s standard input through the pipe; it is shorthand for
+2>&1 |. This implicit red

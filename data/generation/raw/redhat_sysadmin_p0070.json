@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "The umask I set in my RHEL 9 shell is gone after I log in again. How do I make a different default umask stick for standard users' bash?",
+  "response": "Running umask <octal_value> or umask -S only affects the current shell session, so it is lost afterwards. To change the default for standard users in non-login bash shells, modify the /etc/bashrc file.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "How can I display my current umask on RHEL 9 in symbolic and octal form, and why does the octal value show four digits?",
+  "response": "Run umask -S for the symbolic form or plain umask for octal. The octal output may appear as a four-digit number such as 0022 because the first digit stands for the special bits (sticky, SGID or SUID), and a 0 there means none of them is set.",
+  "question_type": "factual"
+ }
+]

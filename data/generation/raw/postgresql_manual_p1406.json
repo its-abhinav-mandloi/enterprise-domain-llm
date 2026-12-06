@@ -1,0 +1,4 @@
+[
+{"instruction":"For dynamic SQL in PL/pgSQL, is EXECUTE format(... %L ...) or format with a USING clause the better pattern?","response":"Using format with %I for identifiers and passing values through USING is better, because the variables keep their native data type instead of being converted to text and quoted with %L. It is also more efficient.","question_type":"comparative"},
+{"instruction":"In a PL/pgSQL function, FOUND doesn't change after my EXECUTE statement. How can I tell how many rows a dynamic command affected?","response":"EXECUTE leaves FOUND untouched but does update the values returned by GET DIAGNOSTICS. So read the count with GET DIAGNOSTICS integer_var = ROW_COUNT, which gives the number of rows handled by the most recent SQL command.","question_type":"troubleshooting"}
+]

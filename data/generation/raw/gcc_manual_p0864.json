@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Will __builtin_prefetch crash my GCC-compiled program if the address I pass is invalid?",
+  "response": "The prefetch itself does not fault on a bad address, but the expression that computes the address must still be valid. Prefetching p->next is safe even when that location is bogus, yet a bad p makes evaluating the expression fault, and on targets without prefetch only side effects are evaluated, with no warning.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "What does __builtin_classify_type return, and why is the first comparison in the GCC example never true?",
+  "response": "It returns a small integer naming the category of its argument's type, such as integer, pointer, array or record. With an expression argument it is promoted like a varargs argument, so int a[2] decays to a pointer and never matches int[5], while using typeof (a) classifies the array and does match.",
+  "question_type": "conceptual"
+ }
+]

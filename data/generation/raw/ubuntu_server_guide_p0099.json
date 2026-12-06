@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What is the procedure to change the machine type of a libvirt guest on Ubuntu?",
+  "response": "After backing up the guest definition and disk, run virsh shutdown, confirm with virsh list --inactive that it is shut off, then use virsh edit to change the machine attribute of the type tag. Start the guest again with virsh start and verify from the host by dumping the XML, or inside the guest with dmidecode.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "How does running a QEMU workload as a microvm differ from the standard Ubuntu setup?",
+  "response": "With microvm you switch -M to microvm, point -bios at /usr/share/qemu/bios-microvm.bin and install the qemu-system-x86-microvm package, which sharply reduces QEMU, BIOS and virtual hardware initialization time. It is not the default because it is newer and less verified, and the package deliberately conflicts with the regular qemu-system-x86 package.",
+  "question_type": "comparative"
+ }
+]

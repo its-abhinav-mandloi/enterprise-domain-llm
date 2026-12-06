@@ -1,0 +1,123 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 1296, 1297, 1298
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+ -ImageId ami-0abcdef1234567890 ` 
+ -InstanceType t2.micro ` 
+ -KeyName "my-key-pair" ` 
+ -SubnetId subnet-0abcdef1234567890 ` 
+ -CapacityReservationSpecification_CapacityReservationPreference "open"
+The following example launches an instance into a targeted Capacity Reservation:
+New-EC2Instance ` 
+ -ImageId ami-0abcdef1234567890 ` 
+ -InstanceType t2.micro ` 
+ -KeyName "my-key-pair" ` 
+ -SubnetId subnet-0abcdef1234567890 ` 
+ -CapacityReservationTarget_CapacityReservationId cr-1234abcd56EXAMPLE
+The following example launches an instance into the speciﬁed Capacity Reservation group:
+New-EC2Instance ` 
+ -ImageId ami-0abcdef1234567890 ` 
+ -InstanceType t2.micro ` 
+ -KeyName "my-key-pair" ` 
+ -SubnetId subnet-0abcdef1234567890 ` 
+ -CapacityReservationTarget_CapacityReservationResourceGroupArn ` 
+ "arn:aws:resource-groups:us-west-2:123456789012:group/my-cr-group"
+The following example launches an instance into a Capacity Reservation only. Because it does 
+not specify a Capacity Reservation ID, the instance launches in any open Capacity Reservation 
+with matching attributes and available capacity:
+New-EC2Instance ` 
+ -ImageId ami-0abcdef1234567890 ` 
+ -InstanceType t2.micro ` 
+ -KeyName "my-key-pair" ` 
+ -SubnetId subnet-0abcdef1234567890 ` 
+ -CapacityReservationSpecification_CapacityReservationPreference "capacity-
+reservations-only"
+The following example launches an instance into a speciﬁc Capacity Reservation only. If 
+capacity isn't available in the speciﬁed Capacity Reservation, the instance fails to launch.
+New-EC2Instance ` 
+Capacity Reservations
+1274
+
+Amazon Elastic Compute Cloud
+User Guide
+ -ImageId ami-0abcdef1234567890 ` 
+ -InstanceType t2.micro ` 
+ -KeyName "my-key-pair" ` 
+ -SubnetId subnet-0abcdef1234567890 ` 
+ -CapacityReservationSpecification_CapacityReservationPreference "capacity-
+reservations-only" ` 
+ -CapacityReservationTarget_CapacityReservationId cr-1234abcd56EXAMPLE
+Modify a Capacity Reservation
+If you have an active Capacity Reservation that isn't a good ﬁt for the workload that needs the 
+capacity, you can modify the instance quantity, instance eligibility (open or targeted), and end 
+time (At specific time or Manually). If you specify a new instance quantity that exceeds your 
+remaining On-Demand Instance limit for the selected instance type, the update fails.
+If you have a future-dated Capacity Reservation in the scheduled state, you can postpone the 
+start date, or move the end date. For more information, see Change dates of a future-dated 
+Capacity Reservation.
+The allowed modiﬁcations depend on the state of the Capacity Reservation:
+• assessing state — You can modify the tags only.
+• scheduled state — You can modify the tags, postpone the start date, and change the end date.
+• pending state — You can't modify the Capacity Reservation in any way.
+• active state but still within the commitment duration — You can't decrease the instance count 
+below the committed instance count, or set an end date that is before the committed duration. 
+All other modiﬁcations are allowed.
+• active state with no commitment duration or elapsed commitment duration — All 
+modiﬁcations are allowed.
+• delayed, expired, cancelled, unsupported, or failed state — You can't modify the 
+Capacity Reservation in any way.
+Considerations
+• You can't change the instance type, platform, Availability Zone, or tenancy after creation. If you 
+need to modify any of these attributes, we recommend that you cancel the reservation, and then 
+create a new one with the required attributes.
+Capacity Reservations
+1275
+
+Amazon Elastic Compute Cloud
+User Guide
+• If you modify an active Capacity Reservation by changing the instance eligibility from targeted
+to open, any running instances that match the attributes of the Capacity Reservation, have 
+the CapacityReservationPreference parameter set to open, and are not yet running in a 
+Capacity Reservation, will automatically use the modiﬁed Capacity Reservation.
+• To change the instance eligibility, the Capacity Reservation must be completely idle (zero usage) 
+because Amazon EC2 can't modify instance eligibility when instances are running inside the 
+reservation.
+Modify an active Capacity Reservation
+Use the following procedures to change the capacity, instance eligibility, or end time of a Capacity 
+Reservation that is in the active state.
+Console
+To modify a Capacity Reservation
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+Choose Capacity Reservations, select the Capacity Reservation to modify, and then choose
+Edit.
+3.
+Modify the Total capacity, Capacity Reservation ends, or Instance eligibility options as 
+needed, and choose Save.
+AWS CLI
+To modify a Capacity Reservation
+Use the modify-capacity-reservation command. The following example modiﬁes the speciﬁed 
+Capacity Reservation to reserve capacity for eight instances.
+aws ec2 modify-capacity-reservation \ 
+ --capacity-reservation-id cr-1234567890abcdef0 \ 
+ --instance-count 8
+PowerShell
+To modify a Capacity Reservation
+Capacity Reservations
+1276

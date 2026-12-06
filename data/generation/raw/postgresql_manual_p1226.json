@@ -1,0 +1,4 @@
+[
+{"instruction":"What data types does information_schema.sequences use for start_value, minimum_value, maximum_value and increment in PostgreSQL 17?","response":"These four columns are all character_data, so the values come back as character strings, which is done to follow the SQL standard. The separate cycle_option column is a yes_or_no field showing YES if the sequence wraps around and NO otherwise.","question_type":"factual"},
+{"instruction":"Which schemas will I see when I query the information_schema.schemata view in PostgreSQL?","response":"The view lists every schema in the current database that your user can access, either by owning it or by holding some privilege on it. Its catalog_name column always shows the current database, and schema_owner names the owner of each schema.","question_type":"factual"}
+]

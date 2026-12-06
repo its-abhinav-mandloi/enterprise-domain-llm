@@ -1,0 +1,168 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 135, 136, 137
+TEXT:
+In the pg_basebackup command the flags represent the following:
+• −h: the hostname or IP address of the master server
+• −D: the data directory
+• −U: the user to be used in the operation
+• −P: tuns on progess reporting
+• −v: enables verbose mode
+• −R: Creates a standby.signal file and append connection settings to postgresql.auto.conf
+Finally, let’s start the PostgreSQL service on standby server:
+$ sudo
+systemctl
+s t a r t
+postgresql
+To make sure it is working, go to the master server and run the following command:
+$ sudo −u postgres
+psql −c ” s e l e c t
+* from
+pg_stat_replication ;”
+You need to see an entry for the standby server. As you can see in the presented row the data synchronization
+is assynchronous. If you want to make it synchronous, go to the /etc/postgresql/12/main/postgresql.conf
+file in the master server and make sure you have the following lines:
+synchronous_commit = on
+synchronous_standby_names = ’* ’ # you can
+also
+s p e c i f y
+a IP address
+And restart the service:
+$ sudo
+systemctl
+r e s t a r t
+postgresql
+Now, you can check the pg_stat_replication table again and the sync_state of the standby server need to
+become sync instead of async:
+$ sudo −u postgres
+psql −c ” s e l e c t
+* from
+pg_stat_replication ;”
+To test the replication you can now create a test database in the master and check if it is replicated in the
+standby server:
+$ sudo −u postgres
+createdb
+t e s t # on the master
+server
+$ sudo −u postgres
+psql −c ”\ l ” # on the standby
+server
+You need to be able to see the test database created on the master in the standby server.
+Backups
+PostgreSQL databases should be backed up regularly. Refer to the PostgreSQL Administrator’s Guide for
+different approaches.
+Resources
+• As mentioned above the PostgreSQL Administrator’s Guide is an excellent resource. The guide is also
+available in the postgresql-doc-12 package. Execute the following in a terminal to install the package:
+sudo apt
+i n s t a l l
+postgresql −doc−12
+To view the guide enter file :///usr/share/doc/postgresql−doc−12/html/index.html into the address
+bar of your browser.
+• For general SQL information see the O’Reilly books Getting Started with SQL: A Hands-On Approach
+for Beginners by Thomas Nield as an entry point and SQL in a Nutshell as a quick reference.
+• Also, see the PostgreSQL Ubuntu Wiki page for more information.
+136
+
+Active Directory Integration
+Accessing a Samba Share
+Another, use for Samba is to integrate into an existing Windows network. Once part of an Active Directory
+domain, Samba can provide file and print services to AD users. For details on how to join a domain, see the
+SSSD and Active Directory chapter of this guide.
+Once part of the Active Directory domain, enter the following command in the terminal prompt:
+sudo apt
+i n s t a l l
+samba c i f s −u t i l s
+smbclient
+Next, edit /etc/samba/smb.conf changing:
+workgroup = EXAMPLE
+. . .
+s e c u r i t y = ads
+realm = EXAMPLE.COM
+. . .
+idmap backend = lwopen
+idmap uid = 50−9999999999
+idmap gid = 50−9999999999
+Restart samba for the new settings to take effect:
+sudo
+systemctl
+r e s t a r t smbd . s e r v i c e nmbd. s e r v i c e
+You should now be able to access any Samba shares from a Windows client. However, be sure to give the
+appropriate AD users or groups access to the share directory. See Securing File and Print Server for more
+details.
+Accessing a Windows Share
+Now that the Samba server is part of the Active Directory domain you can access any Windows server shares:
+• To mount a Windows file share enter the following in a terminal prompt:
+mount . c i f s
+// fs01 . example . com/ share mount_point
+It is also possible to access shares on computers not part of an AD domain, but a username and
+password will need to be provided.
+• To mount the share during boot place an entry in /etc/fstab, for example:
+//192.168.0.5/ share /mnt/windows
+c i f s
+auto , username=steve , password=secret ,
+rw 0
+0
+• Another way to copy files from a Windows server is to use the smbclient utility. To list the files in a
+Windows share:
+smbclient // fs01 . example . com/ share −k −c ” l s ”
+• To copy a file from the share, enter:
+smbclient // fs01 . example . com/ share −k −c ” get
+f i l e . txt ”
+This will copy the file .txt into the current directory.
+137
+
+• And to copy a file to the share:
+smbclient // fs01 . example . com/ share −k −c ”put / etc / hosts
+hosts ”
+This will copy the /etc/hosts to //fs01.example.com/share/hosts.
+• The -c option used above allows you to execute the smbclient command all at once. This is useful for
+scripting and minor file operations. To enter the smb: \> prompt, a FTP like prompt where you can
+execute normal file and directory commands, simply execute:
+smbclient // fs01 . example . com/ share −k
+Note
+Replace all instances of fs01.example.com/share, //192.168.0.5/share, username=steve,password=secret,
+and file.txt with your server’s IP, hostname, share name, file name, and an actual username and
+password with rights to the share.
+Resources
+For more smbclient options see the man page: man smbclient, also available online.
+The mount.cifs man page is also useful for more detailed information.
+The Ubuntu Wiki Samba page.
+As a Domain Controller
+A Samba server can be configured to appear as a Windows NT4-style domain controller. A major advantage
+of this configuration is the ability to centralize user and machine credentials. Samba can also use multiple
+backends to store the user information.
+Primary Domain Controller
+This section covers configuring Samba as a Primary Domain Controller (PDC) using the default smbpasswd
+backend.
+First, install Samba, and libpam-winbind to sync the user accounts, by entering the following in a terminal
+prompt:
+sudo apt
+i n s t a l l
+samba libpam−winbind
+Next, configure Samba by editing /etc/samba/smb.conf. The security mode should be set to user, and the
+workgroup should relate to your organization:
+workgroup = EXAMPLE
+. . .
+s e c u r i t y = user
+In the commented “Domains” section add or uncomment the following (the last line has been split to fit the
+format of this document):
+domain logons = yes
+logon path = \\%N\%U\ p r o f i l e
+logon
+drive = H:
+logon home = \\%N\%U
+138

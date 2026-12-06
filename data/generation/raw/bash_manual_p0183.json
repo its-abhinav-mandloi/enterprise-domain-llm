@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "While debugging Bash's configure script, how can I stop it from reusing results cached from an earlier run?",
+  "response": "Pass --cache-file=/dev/null to configure so that its test results are not stored and reused from an earlier run. By default configure reads and saves them in ./config.cache, and disabling caching this way is intended for debugging configure.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "I need to build a Bash binary that could serve as root's login shell and doesn't depend on shared libraries. Which configure option applies?",
+  "response": "Use --enable-static-link, which makes Bash link statically when gcc is the compiler in use. The manual suggests such a build is suitable for root's shell, since it does not rely on shared libraries at run time.",
+  "question_type": "factual"
+ }
+]

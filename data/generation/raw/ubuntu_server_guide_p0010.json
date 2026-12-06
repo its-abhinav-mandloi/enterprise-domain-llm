@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "In an Ubuntu Server shell script, should I call apt or apt-get, and how does dpkg differ from both of them?",
+  "response": "The apt command is meant for interactive use, so scripts should call apt-get instead (optionally with --quiet), and the basic syntax of the two is identical. dpkg differs because it handles installing, removing and building packages but cannot fetch packages or resolve their dependencies on its own, which Apt and Aptitude add on top.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "What keys do I press in Aptitude on Ubuntu to remove an installed package?",
+  "response": "Start it with sudo aptitude, find the package under the Installed Packages category using the arrow keys and ENTER, highlight it and press the - key so it turns pink. Then press g to see the summary of actions, press g again to carry out the removal, and finish with ENTER to return to the menu.",
+  "question_type": "procedural"
+ }
+]

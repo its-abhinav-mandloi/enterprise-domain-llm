@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What restriction applies to the argument of the PRU __delay_cycles built-in in GCC?",
+  "response": "The argument must be a number known at compile time, not a variable that is only later optimized into a constant, with a value between 0 and 0xffffffff. GCC then inserts a sequence of jumps, loops or no-ops that takes exactly that many cycles without disturbing other instructions.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "Which header files give access to RISC-V intrinsics in GCC?",
+  "response": "riscv_bitmanip.h covers scalar bit manipulation, riscv_crypto.h scalar cryptography, and riscv_vector.h the vector intrinsics, with separate vendor headers for vendor extensions. The __riscv_intrinsic_extension macros set to 1 only show that GCC supports the intrinsic API, regardless of whether the ISA extension is enabled.",
+  "question_type": "factual"
+ }
+]

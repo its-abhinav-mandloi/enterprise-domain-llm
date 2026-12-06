@@ -1,0 +1,240 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 15, 16, 17
+TEXT:
+APT: : Periodic : : AutocleanInterval
+”7”;
+APT: : Periodic : : Unattended−Upgrade ”1”;
+The above configuration updates the package list, downloads, and installs available upgrades every day. The
+local download archive is cleaned every week. On servers upgraded to newer versions of Ubuntu, depending
+on your responses, the file listed above may not be there. In this case, creating a new file of this name should
+also work.
+Note
+You can read more about apt Periodic configuration options in the apt.conf(5) manpage and in
+the /usr/lib/apt/apt.systemd.daily script header.
+The results of unattended-upgrades will be logged to /var/log/unattended−upgrades.
+Notifications
+Configuring
+Unattended−Upgrade::Mail
+in
+/etc/apt/apt.conf.d/50unattended−upgrades
+will
+enable
+unattended-upgrades to email an administrator detailing any packages that need upgrading or have
+problems.
+Another useful package is apticron. apticron will configure a cron job to email an administrator information
+about any packages on the system that have updates available, as well as a summary of changes in each
+package.
+To install the apticron package, in a terminal enter:
+sudo apt
+i n s t a l l
+apticron
+Once the package is installed edit /etc/apticron/apticron.conf, to set the email address and other options:
+EMAIL=”root@example . com”
+References
+Most of the material covered in this chapter is available in man pages, many of which are available online.
+• The InstallingSoftware Ubuntu wiki page has more information.
+• For more dpkg details see the dpkg man page.
+• The APT User’s Guide and apt man page contain useful information regarding apt usage.
+• See the aptitude user’s manual for more aptitude options.
+• The Adding Repositories HOWTO (Ubuntu Wiki) page contains more details on adding repositories.
+Kernel Crash Dump
+Introduction
+A Kernel Crash Dump refers to a portion of the contents of volatile memory (RAM) that is copied to disk
+whenever the execution of the kernel is disrupted. The following events can cause a kernel disruption :
+• Kernel Panic
+• Non Maskable Interrupts (NMI)
+16
+
+• Machine Check Exceptions (MCE)
+• Hardware failure
+• Manual intervention
+For some of those events (panic, NMI) the kernel will react automatically and trigger the crash dump
+mechanism through kexec. In other situations a manual intervention is required in order to capture the
+memory. Whenever one of the above events occurs, it is important to find out the root cause in order to
+prevent it from happening again. The cause can be determined by inspecting the copied memory contents.
+Kernel Crash Dump Mechanism
+When a kernel panic occurs, the kernel relies on the kexec mechanism to quickly reboot a new instance of
+the kernel in a pre-reserved section of memory that had been allocated when the system booted (see below).
+This permits the existing memory area to remain untouched in order to safely copy its contents to storage.
+Installation
+The kernel crash dump utility is installed with the following command:
+sudo apt
+i n s t a l l
+linux−crashdump
+Note
+Starting with 16.04, the kernel crash dump mechanism is enabled by default. During the instal-
+lation, you will be prompted with the following dialogs.
+|−−−−−−−−−−−−−−−−−−−−−−−−| Configuring
+kexec−t o o l s |−−−−−−−−−−−−−−−−−−−−−−−−|
+|
+|
+|
+|
+|
+I f
+you choose
+t h i s
+option ,
+a system
+reboot
+w i l l
+t r i g g e r
+a
+r e s t a r t
+into a
+|
+|
+kernel
+loaded by kexec
+instead
+of
+going
+through the
+f u l l
+system boot
+|
+|
+loader
+process .
+|
+|
+|
+|
+Should kexec−t o o l s
+handle
+reboots
+( s y s v i n i t
+only ) ?
+|
+|
+|
+|
+<Yes>
+<No>
+|
+|
+|
+|−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−|
+Select Yes to hook up kexec−tools for all reboots.
+|−−−−−−−−−−−−−−−−−−−−−−−−| Configuring kdump−t o o l s |−−−−−−−−−−−−−−−−−−−−−−−−|
+|
+|
+|
+|
+|
+I f
+you choose
+t h i s
+option ,
+the kdump−t o o l s
+mechanism
+w i l l
+be enabled .
+A
+|
+|
+reboot
+i s
+s t i l l
+required
+in
+order
+to
+enable
+the
+crashkernel
+kernel
+|
+|
+parameter .
+|
+|
+|
+|
+Should kdump−t o o l s
+be enabled be
+default ?
+|
+|
+|
+|
+<Yes>
+<No>
+|
+|
+|
+|−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−|
+17
+
+Yes should be selected here as well, to enable kdump−tools.
+If you ever need to manually enable the functionality, you can use the dpkg−reconfigure kexec−tools and
+dpkg−reconfigure kdump−tools commands and answer Yes to the questions. You can also edit /etc/default
+/kexec and set parameters directly:
+# Load a kexec
+kernel
+( true / f a l s e )
+LOAD_KEXEC=true
+As well, edit /etc/default/kdump−tools to enable kdump by including the following line:
+USE_KDUMP=1
+If a reboot has not been done since installation of the linux−crashdump package, a reboot will be required in
+order to activate the crashkernel= boot parameter. Upon reboot, kdump−tools will be enabled and active.
+If you enable kdump−tools after a reboot, you will only need to issue the kdump−config load command to
+activate the kdump mechanism.
+You can view the current status of kdump via the command kdump−config show. This will display something
+like this:
+DUMP_MODE:
+kdump
+USE_KDUMP:
+1
+KDUMP_SYSCTL:
+kernel . panic_on_oops=1
+KDUMP_COREDIR:
+/var/ crash
+crashkernel
+addr :
+/var/ l i b /kdump/vmlinuz
+kdump i n i t r d :
+/var/ l i b /kdump/ i n i t r d . img
+current
+state :
+ready to kdump
+kexec command :
+/ sbin / kexec −p −−command−l i n e =”...” −−i n i t r d = . . .
+This tells us that we will find core dumps in /var/crash.
+Configuration
+In addition to local dump, it is now possible to use the remote dump functionality to send the kernel crash
+dump to a remote server, using either the SSH or NFS protocols.
+Local Kernel Crash Dumps
+Local dumps are configured automatically and will remain in use unless a remote protocol is chosen. Many
+configuration options exist and are thoroughly documented in the /etc/default/kdump−tools file.
+Remote Kernel Crash Dumps using the SSH protocol
+To enable remote dumps using the SSH protocol, the /etc/default/kdump−tools must be modified in the
+following manner :
+# −−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+# Remote dump f a c i l i t i e s :
+# SSH −username and hostname
+of
+the remote
+server
+that
+w i l l
+r e c e i v e
+the dump
+#
+and dmesg
+f i l e s .
+18

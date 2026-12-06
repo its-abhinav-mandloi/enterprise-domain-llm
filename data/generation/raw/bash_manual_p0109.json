@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Inside a Bash startup script, how can I tell whether the shell is running interactively?",
+  "response": "Test the special parameter -, which contains the letter i for an interactive shell, for instance with case \"$-\" and a pattern of *i*. Alternatively check PS1, since it is set in interactive shells and unset in non-interactive ones, so [ -z \"$PS1\" ] indicates a non-interactive shell.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "Users on our server report that their interactive Bash session logs out by itself after sitting idle. What setting could cause that?",
+  "response": "The TMOUT variable is the likely culprit, since an interactive shell checks it and exits if no command is read within that many seconds after printing the $PS1 prompt. Looking at where TMOUT is set in the user's environment should reveal the idle timeout.",
+  "question_type": "troubleshooting"
+ }
+]

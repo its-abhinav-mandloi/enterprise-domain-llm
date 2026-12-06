@@ -1,0 +1,144 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 203, 204, 205
+TEXT:
+Chapter 3: GCC Command Options
+191
+-ggdb
+Produce debugging information for use by GDB. This means to use the most
+expressive format available (DWARF, stabs, or the native format if neither of
+those are supported), including GDB extensions if at all possible.
+-gdwarf
+-gdwarf-version
+Produce debugging information in DWARF format (if that is supported). The
+value of version may be either 2, 3, 4 or 5; the default version for most targets
+is 5 (with the exception of VxWorks, TPF and Darwin / macOS, which default
+to version 2, and AIX, which defaults to version 4).
+Note that with DWARF Version 2, some ports require and always use some
+non-conflicting DWARF 3 extensions in the unwind tables.
+Version 4 may require GDB 7.0 and -fvar-tracking-assignments for maxi-
+mum benefit. Version 5 requires GDB 8.0 or higher.
+GCC no longer supports DWARF Version 1, which is substantially different
+than Version 2 and later. For historical reasons, some other DWARF-related
+options such as -fno-dwarf2-cfi-asm) retain a reference to DWARF Version
+2 in their names, but apply to all currently-supported versions of DWARF.
+-gbtf
+Request BTF debug information. BTF is the default debugging format for the
+eBPF target. On other targets, like x86, BTF debug information can be gen-
+erated along with DWARF debug information when both of the debug formats
+are enabled explicitly via their respective command-line options.
+-gprune-btf
+-gno-prune-btf
+Prune BTF information before emission. When pruning, only type information
+for types used by global variables and file-scope functions will be emitted. If
+compiling for the BPF target with BPF CO-RE enabled, type information will
+also be emitted for types used in BPF CO-RE relocations. In addition, struct
+and union types which are only referred to via pointers from members of other
+struct or union types shall be pruned and replaced with BTF KIND FWD, as
+though those types were only present in the input as forward declarations.
+This option substantially reduces the size of produced BTF information, but
+at significant loss in the amount of detailed type information. It is primarily
+useful when compiling for the BPF target, to minimize the size of the resulting
+object, and to eliminate BTF information which is not immediately relevant to
+the BPF program loading process.
+This option is enabled by default for the BPF target when generating BTF
+information.
+-gctf
+-gctflevel
+Request CTF debug information and use level to specify how much CTF debug
+information should be produced. If -gctf is specified without a value for level,
+the default level of CTF debug information is 2.
+
+192
+Using the GNU Compiler Collection (GCC)
+CTF debug information can be generated along with DWARF debug informa-
+tion when both of the debug formats are enabled explicitly via their respective
+command line options.
+Level 0 produces no CTF debug information at all.
+Thus, -gctf0 negates
+-gctf.
+Level 1 produces CTF information for tracebacks only. This includes callsite
+information, but does not include type information.
+Level 2 produces type information for entities (functions, data objects etc.) at
+file-scope or global-scope only.
+-gvms
+Produce debugging information in Alpha/VMS debug format (if that is sup-
+ported). This is the format used by DEBUG on Alpha/VMS systems.
+-gcodeview
+Produce debugging information in CodeView debug format (if that is sup-
+ported). This is the format used by Microsoft Visual C++ on Windows.
+-glevel
+-ggdblevel
+-gvmslevel
+Request debugging information and also use level to specify how much infor-
+mation. The default level is 2.
+Level 0 produces no debug information at all. Thus, -g0 negates -g.
+Level 1 produces minimal information, enough for making backtraces in parts
+of the program that you don’t plan to debug. This includes descriptions of
+functions and external variables, and line number tables, but no information
+about local variables.
+Level 2 is the normal setting to produce debuggable code. The debug output
+includes all the information from level 1, plus information about local variables
+and typedefs to allow stepping through code and examining its state. For C++
+code, additional information is also emitted to assist in debugging namespace,
+class, and template functions.
+Level 3 includes extra information, such as all the macro definitions present in
+the program. Some debuggers support macro expansion when you use -g3.
+If you use multiple -g options, with or without level numbers, the last such
+option is the one that is effective.
+-gdwarf does not accept a concatenated debug level, to avoid confusion with
+-gdwarf-level. Instead use an additional -glevel option to change the debug
+level for DWARF.
+-fno-eliminate-unused-debug-symbols
+By default, no debug information is produced for symbols that are not actually
+used. Use this option if you want debug information for all symbols.
+-femit-class-debug-always
+Instead of emitting debugging information for a C++ class in only one object file,
+emit it in all object files using the class. This option should be used only with
+debuggers that are unable to handle the way GCC normally emits debugging
+
+Chapter 3: GCC Command Options
+193
+information for classes because using this option increases the size of debugging
+information by as much as a factor of two.
+-fno-merge-debug-strings
+Direct the linker to not merge together strings in the debugging information
+that are identical in different object files.
+Merging is not supported by all
+assemblers or linkers. Merging decreases the size of the debug information in
+the output file at the cost of increasing link processing time. Merging is enabled
+by default.
+-fdebug-prefix-map=old=new
+When compiling files residing in directory old, record debugging information
+describing them as if the files resided in directory new instead. This can be
+used to replace a build-time path with an install-time path in the debug info.
+It can also be used to change an absolute path to a relative path by using . for
+new. This can give more reproducible builds, which are location independent,
+but may require an extra command to tell GDB where to find the source files.
+See also -ffile-prefix-map and -fcanon-prefix-map.
+-fvar-tracking
+Run variable tracking pass. It computes where variables are stored at each posi-
+tion in code. Better debugging information is then generated (if the debugging
+information format supports this information).
+It is enabled by default when compiling with optimization (-Os, -O, -O2, . . .),
+debugging information (-g) and the debug info format supports it.
+-fvar-tracking-assignments
+Annotate assignments to user variables early in the compilation and attempt to
+carry the annotations over throughout the compilation all the way to the end, in
+an attempt to improve debug information while optimizing. Use of -gdwarf-4
+is recommended along with it.
+It can be enabled even if var-tracking is disabled, in which case annotations
+are created and maintained, but discarded at the end. By defau

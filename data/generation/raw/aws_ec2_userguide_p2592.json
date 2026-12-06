@@ -1,0 +1,4 @@
+[
+{"instruction":"Can you list the console steps to configure a target tracking scaling policy for a Spot Fleet?","response":"Open Spot Requests, select the Spot Fleet request, go to its Auto Scaling tab and choose Configure. Set the minimum and maximum capacity under Scale capacity between, give the policy a name, pick a Target metric, enter the Target value, adjust the Cooldown period if desired, and choose Save.","question_type":"procedural"},
+{"instruction":"I can't get automatic scaling to work on my Spot Fleet request. Which prerequisites should I check?","response":"The Spot Fleet request must be of type maintain, since automatic scaling isn't supported for requests of type request. You also need the IAM permissions for Spot Fleet scaling in place, and CloudWatch metrics collection turned on for any AWS metrics your policies use.","question_type":"troubleshooting"}
+]

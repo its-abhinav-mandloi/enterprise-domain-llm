@@ -1,0 +1,222 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 53, 54, 55
+TEXT:
+network :
+version :
+2
+renderer :
+networkd
+ethernets :
+eth0 :
+addresses :
+−10.10.10.2/24
+gateway4 :
+1 0 . 1 0 . 1 0 . 1
+nameservers :
+search :
+[ mydomain ,
+otherdomain ]
+addresses :
+[ 1 0 . 1 0 . 1 0 . 1 ,
+1 . 1 . 1 . 1 ]
+The configuration can then be applied using the netplan command.
+sudo netplan
+apply
+Loopback Interface
+The loopback interface is identified by the system as lo and has a default IP address of 127.0.0.1. It can be
+viewed using the ip command.
+ip
+address show lo
+1:
+lo : <LOOPBACK,UP,LOWER_UP> mtu 65536
+qdisc
+noqueue
+state UNKNOWN group
+default
+qlen 1000
+l i n k / loopback
+0 0 : 0 0 : 0 0 : 0 0 : 0 0 : 0 0
+brd
+0 0 : 0 0 : 0 0 : 0 0 : 0 0 : 0 0
+inet
+127.0.0.1/8
+scope
+host
+lo
+v a l i d _ l f t
+fore ver
+p r e f e r r e d _ l f t
+for ever
+inet6
+::1/128
+scope
+host
+v a l i d _ l f t
+fore ver
+p r e f e r r e d _ l f t
+for ever
+Name Resolution
+Name resolution as it relates to IP networking is the process of mapping IP addresses to hostnames, making
+it easier to identify resources on a network. The following section will explain how to properly configure
+your system for name resolution using DNS and static hostname records.
+DNS Client Configuration
+Traditionally, the file /etc/resolv.conf was a static configuration file that rarely needed to be changed or
+automatically changed via DCHP client hooks. Systemd-resolved handles name server configuration, and it
+should be interacted with through the systemd−resolve command. Netplan configures systemd-resolved to
+generate a list of nameservers and domains to put in /etc/resolv.conf, which is a symlink:
+/ etc / r e s o l v . conf −> . . / run/systemd/ r e s o l v e /stub−r e s o l v . conf
+To configure the resolver, add the IP addresses of the nameservers that are appropriate for your network to
+the netplan configuration file. You can also add an optional DNS suffix search-lists to match your network
+domain names. The resulting file might look like the following:
+network :
+version :
+2
+renderer :
+networkd
+ethernets :
+enp0s25 :
+addresses :
+54
+
+−192.168.0.100/24
+gateway4 :
+192.168.0.1
+nameservers :
+search :
+[ mydomain ,
+otherdomain ]
+addresses :
+[ 1 . 1 . 1 . 1 ,
+8 . 8 . 8 . 8 ,
+4 . 4 . 4 . 4 ]
+The search option can also be used with multiple domain names so that DNS queries will be appended in
+the order in which they are entered. For example, your network may have multiple sub-domains to search;
+a parent domain of example.com, and two sub-domains, sales .example.com and dev.example.com.
+If you have multiple domains you wish to search, your configuration might look like the following:
+network :
+version :
+2
+renderer :
+networkd
+ethernets :
+enp0s25 :
+addresses :
+−192.168.0.100/24
+gateway4 :
+192.168.0.1
+nameservers :
+search :
+[ example . com ,
+s a l e s . example . com ,
+dev . example . com ]
+addresses :
+[ 1 . 1 . 1 . 1 ,
+8 . 8 . 8 . 8 ,
+4 . 4 . 4 . 4 ]
+If you try to ping a host with the name of server1, your system will automatically query DNS for its Fully
+Qualified Domain Name (FQDN) in the following order:
+1. server1.example.com
+2. server1. sales .example.com
+3. server1.dev.example.com
+If no matches are found, the DNS server will provide a result of notfound and the DNS query will fail.
+Static Hostnames
+Static hostnames are locally defined hostname-to-IP mappings located in the file /etc/hosts.
+Entries in
+the hosts file will have precedence over DNS by default. This means that if your system tries to resolve
+a hostname and it matches an entry in /etc/hosts, it will not attempt to look up the record in DNS. In
+some configurations, especially when Internet access is not required, servers that communicate with a limited
+number of resources can be conveniently set to use static hostnames instead of DNS.
+The following is an example of a hosts file where a number of local servers have been identified by simple
+hostnames, aliases and their equivalent Fully Qualified Domain Names (FQDN’s).
+1 2 7 . 0 . 0 . 1
+l o c a l h o s t
+1 2 7 . 0 . 1 . 1
+ubuntu−server
+1 0 . 0 . 0 . 1 1
+server1
+server1 . example . com vpn
+1 0 . 0 . 0 . 1 2
+server2
+server2 . example . com mail
+1 0 . 0 . 0 . 1 3
+server3
+server3 . example . com www
+1 0 . 0 . 0 . 1 4
+server4
+server4 . example . com
+f i l e
+Note
+In the above example, notice that each of the servers have been given aliases in addition to their
+proper names and FQDN’s. Server1 has been mapped to the name vpn, server2 is referred to as
+mail, server3 as www, and server4 as file.
+55
+
+Name Service Switch Configuration
+The order in which your system selects a method of resolving hostnames to IP addresses is controlled by
+the Name Service Switch (NSS) configuration file /etc/nsswitch.conf. As mentioned in the previous section,
+typically static hostnames defined in the systems /etc/hosts file have precedence over names resolved from
+DNS. The following is an example of the line responsible for this order of hostname lookups in the file
+/etc/nsswitch.conf.
+hosts :
+f i l e s
+mdns4_minimal
+[NOTFOUND=return ]
+dns mdns4
+• files first tries to resolve static hostnames located in /etc/hosts.
+• mdns4_minimal attempts to resolve the name using Multicast DNS.
+• [NOTFOUND=return] means that any response of notfound by the preceding mdns4_minimal
+process should be treated as authoritative and that the system should not try to continue hunting for
+an answer.
+• dns represents a legacy unicast DNS query.
+• mdns4 represents a Multicast DNS query.
+To modify the order of the above mentioned name resolution methods, you can simply change the hosts:
+string to the value of your choosing. For example, if you prefer to use legacy Unicast DNS versus Multicast
+DNS, you can change the string in /etc/nsswitch.conf as shown below.
+hosts :
+f i l e s
+dns
+[NOTFOUND=return ]
+mdns4_minimal mdns4
+Bridging
+Bridging multiple interfaces is a more advanced configuration, but is very useful in multiple scenarios. One
+scenario is setting up a bridge with multiple network interfaces, then using a firewall to filter traffic between
+two network segments. Another scenario is using bridge on a system with one interface to allow virtual
+machines direct access to the outside network. The following example covers the latter scenario.
+Configure the bridge by editing your netplan configuration found in /etc/netplan/:
+network :
+version :
+2
+renderer :
+networkd
+ethernets :
+enp3s0 :
+dhcp4 :
+no
+bridges :
+br0 :
+dhcp4 :
+yes
+i n t e r f a c e s :
+−enp3s0
+Note
+Enter the appropriate values for your physical interface and network.
+Now apply the configuration to enable the bridge:
+sudo netplan
+apply
+The new bridge interface should now be up and running. The brctl provides useful information about the
+state of the bridge, controls which interfaces are part of the bridge, etc. See man brctl for more information.
+56

@@ -1,0 +1,128 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 74, 75, 76
+TEXT:
+Replace octal_value with an octal value and replace username with the name of the user. See
+User file-creation mode mask for more details.
+9.3.7. Setting default permissions for newly created home directories
+You can change the permission modes for home directories of newly created users by modifying the 
+/etc/login.defs file.
+Procedure
+1. As root, open the /etc/login.defs file in the editor.
+2. Modify the following section to set a new default HOME_MODE:
+# HOME_MODE is used by useradd(8) and newusers(8) to set the mode for new
+# home directories.
+# If HOME_MODE is not set, the value of UMASK is used to create the mode.
+HOME_MODE 0700
+Replace the default octal value (0700) with another octal value. The selected mode will be used
+to create the permissions for the home directory.
+3. If HOME_MODE is set, save the changes and exit the editor.
+4. If HOME_MODE is not set, modify the UMASK to set the mode for the newly created home
+directories:
+# Default initial "umask" value used by login(1) on non-PAM enabled systems.
+# Default "umask" value for pam_umask(8) on PAM enabled systems.
+# UMASK is also used by useradd(8) and newusers(8) to set the mode for new
+# home directories if HOME_MODE is not set.
+# 022 is the default value, but 027, or even 077, could be considered
+# for increased privacy. There is no One True Answer here: each sysadmin
+# must make up their mind.
+UMASK 022
+Replace the default octal value (022) with another octal value. See User file-creation mode
+mask for more details.
+5. Save the changes and exit the editor.
+CHAPTER 9. MANAGING FILE SYSTEM PERMISSIONS
+73
+
+CHAPTER 10. MANAGING SYSTEMD
+To manage critical aspects of your system, use systemd. Systemd is a system and service manager for
+Red Hat Enterprise Linux. It provides tools and services for controlling, reporting, and system
+initialization.
+The basic object that systemd manages is a systemd unit, a representation of system resources and
+services. A systemd unit consists of a name, type and a configuration file that defines and manages a
+particular task. You can use unit files to configure system behavior. You can find unit files in several
+directories. The systemd.unit(5) man page on your system lists these directories and their load order.
+Key features of systemd are:
+Parallel start of system services during boot
+On-demand activation of daemons
+Dependency-based service control logic
+The systemd manager supports several unit types, including the following types:
+Service
+Controls and manages individual system services.
+Target
+Represents a group of units that define system states.
+Device
+Manages hardware devices and their availability.
+Mount
+Handles file system mounting.
+Timer
+Schedules tasks to run at specific intervals.
+10.1. MANAGING SYSTEM SERVICES WITH SYSTEMCTL
+As a system administrator, you can manage system services by using the systemctl utility. You can
+perform various tasks, such as starting, stopping, restarting running services, enabling and disabling
+services to start at boot, listing available services, and displaying system services statuses.
+10.1.1. Listing system services
+You can list all currently loaded service units and display the status of all available service units.
+Procedure
+Use the systemctl command to perform any of the following tasks:
+List all currently loaded service units:
+$ systemctl list-units --type service
+UNIT LOAD ACTIVE SUB DESCRIPTION
+abrt-ccpp.service loaded active exited Install ABRT coredump hook
+abrt-oops.service loaded active running ABRT kernel log watcher
+abrtd.service loaded active running ABRT Automated Bug Reporting Tool
+Red Hat Enterprise Linux 9 Configuring basic system settings
+74
+
+...
+systemd-vconsole-setup.service loaded active exited Setup Virtual Console
+tog-pegasus.service loaded active running OpenPegasus CIM Server
+LOAD = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, or a generalization of SUB.
+SUB = The low-level unit activation state, values depend on unit type.
+46 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'
+By default, the systemctl list-units command displays only active units. For each service unit
+file, the command provides an overview of the following parameters:
+UNIT
+The full name of the service unit
+LOAD
+The load state of the configuration file
+ACTIVE or SUB
+The current high-level and low-level unit file activation state
+DESCRIPTION
+A short description of the unit’s purpose and functionality
+List all loaded units regardless of their state, by using the following command with the --all or 
+-a command line option:
+$ systemctl list-units --type service --all
+List the status (enabled or disabled) of all available service units:
+$ systemctl list-unit-files --type service
+UNIT FILE STATE
+abrt-ccpp.service enabled
+abrt-oops.service enabled
+abrtd.service enabled
+...
+wpa_supplicant.service disabled
+ypbind.service disabled
+208 unit files listed.
+For each service unit, this command displays:
+UNIT FILE
+The full name of the service unit
+STATE
+The information whether the service unit is enabled or disabled to start automatically during
+boot
+Additional resources
+CHAPTER 10. MANAGING SYSTEMD
+75

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How does Bash differ from the SVR4.2 shell when you give it several invocation options, such as -x -v, and when a builtin fails in a script?",
+  "response": "Bash accepts multiple separate option arguments like -x -v, while the SVR4.2 shell allows just one such as -xv, and some versions even dump core. Also, the SVR4.2 shell exits a script when any builtin fails, but Bash exits only when a posix special builtin fails in certain ways listed by the posix standard.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "In Bash, when does the last command of a pipeline run in the current shell instead of a subshell?",
+  "response": "That happens when the lastpipe option is enabled and job control is not active, in which case Bash runs the final element of the pipeline in the current shell execution environment.",
+  "question_type": "factual"
+ }
+]

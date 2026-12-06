@@ -1,0 +1,4 @@
+[
+{"instruction":"What separates an instance-reboot scheduled event from a system-reboot event in Amazon EC2?","response":"With an instance-reboot, the instance stays on its current host, which gets maintained, and it usually finishes within seconds. A system-reboot migrates the instance to a new host and typically takes minutes, and afterward it keeps its IP address and DNS name with local instance store data preserved.","question_type":"comparative"},
+{"instruction":"We received a scheduled retirement notice for an EC2 instance with an instance store root volume and need to keep our data. What should we do?","response":"Start a replacement instance using your latest AMI, move all the data you need onto it before the scheduled termination time, and then terminate the original or let it end as scheduled. Remember that instance store data is lost once the instance is stopped, hibernated or terminated.","question_type":"procedural"}
+]

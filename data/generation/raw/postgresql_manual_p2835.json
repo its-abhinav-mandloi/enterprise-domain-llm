@@ -1,0 +1,4 @@
+[
+{"instruction":"What are the differences between the <->, <#> and <=> distance operators of the PostgreSQL cube extension?","response":"All three return a float8 distance between two cubes but use different metrics: <-> gives the Euclidean distance, <#> the taxicab (L-1 metric) distance, and <=> the Chebyshev (L-inf metric) distance. A cube GiST index can use any of them in ORDER BY for nearest-neighbor searches.","question_type":"comparative"},
+{"instruction":"Using the cube extension, how do I quickly fetch the first few cubes sorted by a chosen coordinate?","response":"Use the ~> operator in ORDER BY with a GiST index, for example ORDER BY c ~> 1 with LIMIT 5 on a table's cube column returns rows by first coordinate ascending. For 2-D cubes ordered by the upper-right first coordinate descending, use ORDER BY c ~> 3 DESC LIMIT 5.","question_type":"procedural"}
+]

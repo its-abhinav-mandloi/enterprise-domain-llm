@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Readline just rings the bell when my Bash completion has several matches, and I would rather see the list at once. Which setting should I change, and how does it differ from the unmodified variant?",
+  "response": "Set show-all-if-ambiguous to on, so words with more than one completion list the matches right away instead of ringing the bell. The related show-all-if-unmodified does the same only when the candidates share no common prefix to complete partially; both default to off.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "How can I get Bash to show whether I'm in vi insert or command mode in my prompt?",
+  "response": "Turn on the Readline variable show-mode-in-prompt in the init file, which prefixes the prompt with a string for the current editing mode. In vi mode the defaults are (ins) for insertion and (cmd) for command mode, and you can change them with vi-ins-mode-string and vi-cmd-mode-string.",
+  "question_type": "procedural"
+ }
+]

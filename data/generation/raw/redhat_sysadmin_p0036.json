@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "In the RHEL 9 web console, how do I look at only the cockpit.service messages from the previous boot that mention error or fail?",
+  "response": "Open Logs, click Toggle filters and enter service:cockpit boot:-1 error|fail in the Filters field, then press the right-pointing arrow button to apply it. The free-text part accepts regular expressions, so error|fail matches either word.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What priority does the RHEL 9 web console log filter use when I don't choose one?",
+  "response": "The Priority quantifier must always carry a value, so when you leave it unset the console automatically filters for Error and above. This drop-down corresponds to the journalctl --priority option.",
+  "question_type": "factual"
+ }
+]

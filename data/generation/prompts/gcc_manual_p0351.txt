@@ -1,0 +1,192 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 351, 352, 353
+TEXT:
+Chapter 3: GCC Command Options
+339
+‘fpuda_div’
+Enables
+support
+for
+double-precision
+floating-point
+hardware
+extensions
+using
+double-precision
+assist
+instructions.
+The
+single-precision floating-point, square-root, and divide extensions
+are also enabled. This option is only available for ARC EM.
+‘fpuda_fma’
+Enables
+support
+for
+double-precision
+floating-point
+hardware
+extensions
+using
+double-precision
+assist
+instructions.
+The
+single-precision
+floating-point
+and
+fused
+multiply
+and
+add
+hardware extensions are also enabled. This option is only available
+for ARC EM.
+‘fpuda_all’
+Enables support for double-precision floating-point hardware exten-
+sions using double-precision assist instructions. All single-precision
+floating-point hardware extensions are also enabled. This option is
+only available for ARC EM.
+‘fpus_div’
+Enables support for single-precision floating-point, square-root and
+divide hardware extensions.
+‘fpud_div’
+Enables support for double-precision floating-point, square-root
+and divide hardware extensions.
+This option includes option
+‘fpus_div’. Not available for ARC EM.
+‘fpus_fma’
+Enables support for single-precision floating-point and fused mul-
+tiply and add hardware extensions.
+‘fpud_fma’
+Enables support for double-precision floating-point and fused mul-
+tiply and add hardware extensions.
+This option includes option
+‘fpus_fma’. Not available for ARC EM.
+‘fpus_all’
+Enables support for all single-precision floating-point hardware ex-
+tensions.
+‘fpud_all’
+Enables support for all single- and double-precision floating-point
+hardware extensions. Not available for ARC EM.
+-mirq-ctrl-saved=register-range, blink, lp_count
+Specifies
+general-purposes
+registers
+that
+the
+processor
+automatically
+saves/restores on interrupt entry and exit. register-range is specified as two
+registers separated by a dash. The register range always starts with r0, the
+upper limit is fp register. blink and lp count are optional. This option is only
+valid for ARC EM and ARC HS cores.
+
+340
+Using the GNU Compiler Collection (GCC)
+-mrgf-banked-regs=number
+Specifies the number of registers replicated in second register bank on entry
+to fast interrupt. Fast interrupts are interrupts with the highest priority level
+P0. These interrupts save only PC and STATUS32 registers to avoid memory
+transactions during interrupt entry and exit sequences. Use this option when
+you are using fast interrupts in an ARC V2 family processor. Permitted values
+are 4, 8, 16, and 32.
+-mlpc-width=width
+Specify the width of the lp_count register. Valid values for width are 8, 16, 20,
+24, 28 and 32 bits. The default width is fixed to 32 bits. If the width is less than
+32, the compiler does not attempt to transform loops in your program to use
+the zero-delay loop mechanism unless it is known that the lp_count register
+can hold the required loop-counter value. Depending on the width specified,
+the compiler and run-time library might continue to use the loop mechanism for
+various needs. This option defines macro __ARC_LPC_WIDTH__ with the value
+of width.
+-mrf16
+This option instructs the compiler to generate code for a 16-entry register file.
+This option defines the __ARC_RF16__ preprocessor macro.
+-mbranch-index
+Enable use of bi or bih instructions to implement jump tables.
+The following options are passed through to the assembler, and also define preprocessor
+macro symbols.
+-mlock
+Passed down to the assembler to enable the locked load/store conditional ex-
+tension. Also sets the preprocessor symbol __Xlock.
+-mswape
+Passed down to the assembler to enable the swap byte ordering extension in-
+struction. Also sets the preprocessor symbol __Xswape.
+-mxy
+Passed down to the assembler to enable the XY memory extension. Also sets
+the preprocessor symbol __Xxy.
+The following options control how the assembly code is annotated:
+-misize
+Annotate assembler instructions with estimated addresses.
+The following options are passed through to the linker:
+-marclinux
+-mno-arclinux
+Passed through to the linker, to specify use of the arclinux emulation. This
+option is enabled by default in tool chains built for arc-linux-uclibc and
+arceb-linux-uclibc targets when profiling is not requested.
+-marclinux_prof
+-mno-arclinux_prof
+Passed through to the linker, to specify use of the arclinux_prof emulation.
+This option is enabled by default in tool chains built for arc-linux-uclibc
+and arceb-linux-uclibc targets when profiling is requested.
+
+Chapter 3: GCC Command Options
+341
+The following options control the semantics of generated code:
+-mlong-calls
+Generate calls as register indirect calls, thus providing access to the full 32-bit
+address range.
+-mmedium-calls
+-mno-medium-calls
+Don’t use less than 25-bit addressing range for calls, which is the offset avail-
+able for an unconditional branch-and-link instruction. Conditional execution
+of function calls is suppressed, to allow use of the 25-bit range, rather than
+the 21-bit range with conditional branch-and-link. This is the default for tool
+chains built for arc-linux-uclibc and arceb-linux-uclibc targets.
+-G num
+Put definitions of externally-visible data in a small data section if that data
+is no bigger than num bytes.
+The default value of num is 4 for any ARC
+configuration, or 8 when we have double load/store operations.
+-mno-sdata
+Do not generate sdata references. This is the default for tool chains built for
+arc-linux-uclibc and arceb-linux-uclibc targets.
+-mvolatile-cache
+-mno-volatile-cache
+Control how volatile references are accessed. The default is -mvolatile-cache,
+which uses ordinary cached memory accesses for volatile references. Use -mno-
+volatile-cache to enable cache bypass for volatile references.
+The following options fine tune code generation:
+-mauto-modify-reg
+Enable the use of pre/post modify with register displacement.
+-mno-brcc
+-mbrcc
+This option controls a target-specific pass in arc_reorg to generate compare-
+and-branch (brcc) instructions, which is enabled by default. It has no effect
+on generation of these instructions driven by the combiner pass.
+-mcase-vector-pcrel
+Use PC-relative switch case tables to enable case table shortening. This is the
+default for -Os.
+-mno-cond-exec
+Disable the ARCompact-specific pass to generate conditional execution instruc-
+tions.
+Due to delay slot scheduling and interactions between operand numbers, literal
+sizes, instruction lengths, and the support for conditional execution, the target-
+independent pass to generate conditional execution is often lacking, so the ARC
+port has kept a special pass around that tries to find more conditional execution
+generation opportunities after register allocation, branch shortening, and delay
+slot scheduling have been done. This pass generally, but not always, improves
+performance and code size, at the cost of extra compilation time, which is why

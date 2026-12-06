@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "In OpenLDAP replication on Ubuntu, what does the contextCSN value tell me about the consumer?",
+  "response": "Query the contextCSN attribute of the dc=example,dc=com base entry with ldapsearch on both provider and consumer. When the two values are identical the trees are in sync, and on a slow link or large database the consumer's value should still keep rising while it catches up.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "The consumer's contextCSN is missing or differs from the provider's after setting up OpenLDAP replication on Ubuntu. Where do I look?",
+  "response": "Stop and find the cause before continuing: read the slapd entries in /var/log/syslog on the provider to see whether the consumer's authentication succeeded and its data requests returned without errors. Also confirm the consumer can bind to the provider as the replicator DN over START_TLS using ldapwhoami with -ZZ.",
+  "question_type": "troubleshooting"
+ }
+]

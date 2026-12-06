@@ -1,0 +1,4 @@
+[
+{"instruction":"After I ran ALTER TABLE ... ENABLE ROW LEVEL SECURITY in PostgreSQL 17, regular users see no rows at all. What is going on?","response":"With row security enabled and no policy defined on the table, a default-deny policy applies, so no rows can be seen or modified by ordinary users. You must add policies with CREATE POLICY; the table owner, superusers and roles with BYPASSRLS normally skip row security.","question_type":"troubleshooting"},
+{"instruction":"In psql's \\dp output for PostgreSQL 17, what is the difference between an empty Access privileges column and one showing (none)?","response":"An empty column means the object still has its built-in default privileges, because its catalog privilege entry is null. The text (none) appears when that entry is non-null but empty, meaning nobody holds any privileges at all, not even the owner, which is a rare situation.","question_type":"factual"}
+]

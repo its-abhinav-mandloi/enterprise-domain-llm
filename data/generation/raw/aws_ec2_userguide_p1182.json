@@ -1,0 +1,4 @@
+[
+{"instruction":"Walk me through calculating a Spot placement score in the EC2 console by specifying instance attributes.","response":"Go to Spot Requests, open the arrow beside Request Spot Instances, pick Calculate Spot Placement Score, and choose Enter requirements. Enter the Target capacity, select Specify instance attributes that match your compute requirements, fill in vCPUs, Memory and CPU architecture, then choose Load placement scores to see the results.","question_type":"procedural"},
+{"instruction":"When would I want Spot placement scores per Availability Zone, and which option do I tick in the console to get them?","response":"Tick the Provide placement scores per Availability Zone checkbox on the placement score page. The resulting list of scored zones helps when you intend to put all of your Spot capacity into one Availability Zone rather than spreading it.","question_type":"conceptual"}
+]

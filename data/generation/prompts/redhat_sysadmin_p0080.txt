@@ -1,0 +1,119 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 80, 81, 82
+TEXT:
+Replace <name> with the name of the service unit you want to stop (for example, bluetooth).
+Additional resources
+systemctl(1) man page on your system
+Disabling a system service to start at boot
+Displaying system service status
+10.1.5. Restarting and Reload a system service
+You can restart system service in the current session using the restart command to perform the
+following actions:
+Stop the selected service unit in the current session and immediately start it again.
+Restart a service unit only if the corresponding service is already running.
+Reload configuration of a system service without interrupting its execution.
+Prerequisites
+You have the Root access.
+Procedure
+Restart a system service:
+# systemctl restart <name>.service
+Replace <name> with the name of the service unit you want to restart (for example, httpd).
+If the selected service unit is not running, this command starts it.
+Restart a service unit only if the corresponding service is already running:
+# systemctl try-restart <name>.service
+Reload the configuration without interrupting service execution:
+# systemctl reload <name>.service
+NOTE
+System services that do not support this feature, ignore this command. To restart
+such services, use the reload-or-restart and reload-or-try-restart commands
+instead.
+Additional resources
+systemctl man page on your system
+CHAPTER 10. MANAGING SYSTEMD
+79
+
+Displaying system service status
+10.1.6. Enabling a system service to start at boot
+You can enable a service to start automatically at boot, these changes apply with the next reboot.
+Prerequisites
+You have Root access.
+Procedure
+Verify whether the unit is masked:
+# systemctl status <systemd_unit>
+If the unit is masked, unmask it first:
+# systemctl unmask <systemd_unit>
+Enable a service to start at boot time:
+# systemctl enable <systemd_unit>
+Replace <systemd_unit> with the name of the service unit you want to enable (for example, 
+httpd).
+Optionally, pass the --now option to the command to also start the unit right now.
+Additional resources
+systemctl (1) man page on your system
+Displaying system service status
+Starting a system service
+10.1.7. Disabling a system service to start at boot
+You can prevent a service unit from starting automatically at boot time. If you disable a service, it will not
+start at boot, but you can start it manually. You can also mask a service, so that it cannot be started
+manually. Masking is a way of disabling a service that makes the service permanently unusable until it is
+unmasked again.
+Prerequisites
+You have Root access.
+Procedure
+Disable a service to start at boot:
+# systemctl disable <name>.service
+Red Hat Enterprise Linux 9 Configuring basic system settings
+80
+
+Replace <name> with the name of the service unit you want to disable (for example, 
+bluetooth). Optionally, pass the --now command to also stop the service if it is currently
+running.
+Optional: To prevent that the unit can be accidentally started by an administrator or as a
+dependency of other units, mask the service:
+# systemctl mask <name>.service
+Additional resources
+systemctl (1) man page on your system
+Displaying system service status
+Stopping a system service
+10.2. BOOTING INTO A TARGET SYSTEM STATE
+As a system administrator, you can control the boot process of your system, and define the state you
+want your system to boot into. This is called a systemd target, and it is a set of systemd units that your
+system starts to reach a certain level of functionality. While working with systemd targets, you can view
+the default target, select a target at runtime, change the default boot target, boot into emergency or
+rescue target.
+10.2.1. Target unit files
+Targets in systemd are groups of related units that act as synchronization points during the start of your
+system. Target unit files, which end with the .target file extension, represent the systemd targets. The
+purpose of target units is to group together various systemd units through a chain of dependencies.
+Consider the following example:
+Similarly, the multi-user.target unit starts other essential system services such as
+NetworkManager (NetworkManager.service) or D-Bus (dbus.service) and activates another
+target unit named basic.target.
+You can set the following systemd targets as default or current targets:
+Table 10.2. Common systemd targets
+rescue
+unit target that pulls in the base system and
+spawns a rescue shell
+multi-user
+unit target for setting up a multi-user system
+graphical
+unit target for setting up a graphical login screen
+emergency
+unit target that starts an emergency shell on the
+main console
+Additional resources
+CHAPTER 10. MANAGING SYSTEMD
+81

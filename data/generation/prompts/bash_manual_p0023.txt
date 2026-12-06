@@ -1,0 +1,134 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 23, 24, 25
+TEXT:
+Chapter 3: Basic Shell Features
+18
+3.2.5.3 Grouping Commands
+Bash provides two ways to group a list of commands to be executed as a unit. When com-
+mands are grouped, redirections may be applied to the entire command list. For example,
+the output of all the commands in the list may be redirected to a single stream.
+()
+( list )
+Placing a list of commands between parentheses forces the shell to create a
+subshell (see Section 3.7.3 [Command Execution Environment], page 46), and
+each of the commands in list is executed in that subshell environment. Since
+the list is executed in a subshell, variable assignments do not remain in effect
+after the subshell completes.
+{}
+{ list; }
+Placing a list of commands between curly braces causes the list to be executed
+in the current shell environment. No subshell is created. The semicolon (or
+newline) following list is required.
+In addition to the creation of a subshell, there is a subtle difference between these
+two constructs due to historical reasons.
+The braces are reserved words, so they must
+be separated from the list by blanks or other shell metacharacters. The parentheses are
+operators, and are recognized as separate tokens by the shell even if they are not separated
+from the list by whitespace.
+The exit status of both of these constructs is the exit status of list.
+3.2.6 Coprocesses
+A coprocess is a shell command preceded by the coproc reserved word. A coprocess is
+executed asynchronously in a subshell, as if the command had been terminated with the
+‘&’ control operator, with a two-way pipe established between the executing shell and the
+coprocess.
+The syntax for a coprocess is:
+coproc [NAME] command [redirections]
+This creates a coprocess named NAME. command may be either a simple command (see
+Section 3.2.2 [Simple Commands], page 9) or a compound command (see Section 3.2.5
+[Compound Commands], page 11).
+NAME is a shell variable name.
+If NAME is not
+supplied, the default name is COPROC.
+The recommended form to use for a coprocess is
+coproc NAME { command; }
+This form is preferred because simple commands result in the coprocess always being named
+COPROC, and it is simpler to use and more complete than the other compound commands.
+There are other forms of coprocesses:
+coproc NAME compound-command
+coproc compound-command
+coproc simple-command
+
+Chapter 3: Basic Shell Features
+19
+If command is a compound command, NAME is optional.
+The word following coproc
+determines whether that word is interpreted as a variable name: it is interpreted as NAME
+if it is not a reserved word that introduces a compound command. If command is a simple
+command, NAME is not allowed; this is to avoid confusion between NAME and the first
+word of the simple command.
+When the coprocess is executed, the shell creates an array variable (see Section 6.7
+[Arrays], page 110) named NAME in the context of the executing shell.
+The standard
+output of command is connected via a pipe to a file descriptor in the executing shell, and
+that file descriptor is assigned to NAME[0]. The standard input of command is connected
+via a pipe to a file descriptor in the executing shell, and that file descriptor is assigned
+to NAME[1]. This pipe is established before any redirections specified by the command
+(see Section 3.6 [Redirections], page 41). The file descriptors can be utilized as arguments
+to shell commands and redirections using standard word expansions.
+Other than those
+created to execute command and process substitutions, the file descriptors are not available
+in subshells.
+The process ID of the shell spawned to execute the coprocess is available as the value of
+the variable NAME_PID. The wait builtin may be used to wait for the coprocess to terminate.
+Since the coprocess is created as an asynchronous command, the coproc command always
+returns success. The return status of a coprocess is the exit status of command.
+3.2.7 GNU Parallel
+There are ways to run commands in parallel that are not built into Bash. GNU Parallel is
+a tool to do just that.
+GNU Parallel, as its name suggests, can be used to build and run commands in parallel.
+You may run the same command with different arguments, whether they are filenames,
+usernames, hostnames, or lines read from files. GNU Parallel provides shorthand references
+to many of the most common operations (input lines, various portions of the input line,
+different ways to specify the input source, and so on). Parallel can replace xargs or feed
+commands from its input sources to several different instances of Bash.
+For a complete description, refer to the GNU Parallel documentation, which is available
+at https://www.gnu.org/software/parallel/parallel_tutorial.html.
+3.3 Shell Functions
+Shell functions are a way to group commands for later execution using a single name for
+the group. They are executed just like a "regular" simple command. When the name of a
+shell function is used as a simple command name, the shell executes the list of commands
+associated with that function name. Shell functions are executed in the current shell context;
+there is no new process created to interpret them.
+Functions are declared using this syntax:
+fname () compound-command [ redirections ]
+or
+function fname [()] compound-command [ redirections ]
+This defines a shell function named fname. The reserved word function is optional.
+If the function reserved word is supplied, the parentheses are optional. The body of the
+
+Chapter 3: Basic Shell Features
+20
+function is the compound command compound-command (see Section 3.2.5 [Compound
+Commands], page 11). That command is usually a list enclosed between { and }, but may
+be any compound command listed above. If the function reserved word is used, but the
+parentheses are not supplied, the braces are recommended. When the shell is in posix
+mode (see Section 6.11 [Bash POSIX Mode], page 116), fname must be a valid shell name
+and may not be the same as one of the special builtins (see Section 4.4 [Special Builtins],
+page 85). When not in posix mode, a function name can be any unquoted shell word that
+does not contain ‘$’.
+Any redirections (see Section 3.6 [Redirections], page 41) associated with the shell func-
+tion are performed when the function is executed. Function definitions are deleted using
+the -f option to the unset builtin (see Section 4.1 [Bourne Shell Builtins], page 52).
+The exit status of a function definition is zero unless a syntax error occurs or a readonly
+function with the same name already exists. When executed, the exit status of a function
+is the exit status of the last command executed in the body.
+Note that for historical reasons, in the most common usage the curly braces that surround
+the body of the function must be separated from the body by blanks or newlines. This
+is because the braces are reserved words and are only recognized as such when they are
+separated from the command list by whitespace or another shell metacharacter.
+When
+using the braces, the list must be terminated by a semicolon, a ‘

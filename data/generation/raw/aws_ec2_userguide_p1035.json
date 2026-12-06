@@ -1,0 +1,4 @@
+[
+{"instruction":"We may need to swap instance attributes later on; should we buy Standard or Convertible Reserved Instances for Amazon EC2?","response":"Standard Reserved Instances give the largest discount but can only be modified, never exchanged. Convertible ones give a smaller discount, yet they can be swapped for a different Convertible Reserved Instance that has other attributes, and they can also be modified, so they suit changing needs better.","question_type":"comparative"},
+{"instruction":"We bought an Amazon EC2 Reserved Instance by mistake and can't find any way to cancel it. What are our options?","response":"A Reserved Instance purchase can't be cancelled once it is made. Depending on your needs you may still be able to modify it, exchange it (only possible for the Convertible class), or sell it, for example through the Reserved Instance Marketplace.","question_type":"troubleshooting"}
+]

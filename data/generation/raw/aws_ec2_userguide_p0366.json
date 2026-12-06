@@ -1,0 +1,4 @@
+[
+{"instruction":"When resizing an Amazon EC2 instance, how do I decide between simply changing the instance type and migrating to a new instance?","response":"If the root volume is EBS and the new type is compatible with the instance's current configuration, you can just change the instance type in place. If the type is incompatible, or the instance uses an instance store root volume, you have to follow the migration procedure to a new instance instead.","question_type":"comparative"},
+{"instruction":"How much usage history does AWS Compute Optimizer look at for EC2 recommendations, and does it predict future demand?","response":"Recommendations rely on the most recent 14 days of historical usage and make no forecast of what you will need later, so you should choose an instance type that you expect will also cover your future resource demands.","question_type":"factual"}
+]

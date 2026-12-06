@@ -1,0 +1,160 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 112, 113, 114
+TEXT:
+Warning: please be aware that this is a full clone, therefore any sorts of secrets, keys and for
+example /etc/machine-id will be shared causing e.g. issues to security and anything that needs to
+identify the machine like DHCP. You most likely want to edit those afterwards and de-duplicate
+them as needed.
+Resources
+• See the KVM home page for more details.
+• For more information on libvirt see the libvirt home page
+• The Virtual Machine Manager site has more information on virt-manager development.
+LXD
+LXD (pronounced lex-dee) is the lightervisor, or lightweight container hypervisor. LXC (lex-see) is a program
+which creates and administers “containers” on a local system. It also provides an API to allow higher level
+managers, such as LXD, to administer containers. In a sense, one could compare LXC to QEMU, while
+comparing LXD to libvirt.
+The LXC API deals with a ‘container’. The LXD API deals with ‘remotes’, which serve images and containers.
+This extends the LXC functionality over the network, and allows concise management of tasks like container
+migration and container image publishing.
+LXD uses LXC under the covers for some container management tasks. However, it keeps its own container
+configuration information and has its own conventions, so that it is best not to use classic LXC commands by
+hand with LXD containers. This document will focus on how to configure and administer LXD on Ubuntu
+systems.
+Online Resources
+There is excellent documentation for getting started with LXD and an online server allowing you to try
+out LXD remotely. Stephane Graber also has an excellent blog series on LXD 2.0. Finally, there is great
+documentation on how to drive lxd using juju.
+This document will offer an Ubuntu Server-specific view of LXD, focusing on administration.
+Installation
+LXD is pre-installed on Ubuntu Server cloud images. On other systems, the lxd package can be installed
+using:
+sudo snap
+i n s t a l l
+lxd
+This will install the self-contained LXD snap package.
+Kernel preparation
+In general, Ubuntu should have all the desired features enabled by default. One exception to this is that
+in order to enable swap accounting the boot argument swapaccount=1 must be set. This can be done by
+appending it to the GRUB_CMDLINE_LINUX_DEFAULT=variable in /etc/default/grub, then running
+‘update-grub’ as root and rebooting.
+113
+
+Configuration
+In order to use LXD, some basic settings need to be configured first. This is done by running lxd init, which
+will allow you to choose:
+• Directory or ZFS container backend. If you choose ZFS, you can choose which block devices to use, or
+the size of a file to use as backing store.
+• Availability over the network.
+• A ‘trust password’ used by remote clients to vouch for their client certificate.
+You must run ‘lxd init’ as root. ‘lxc’ commands can be run as any user who is a member of group lxd. If
+user joe is not a member of group ‘lxd’, you may run:
+adduser
+joe
+lxd
+as root to change it. The new membership will take effect on the next login, or after running newgrp lxd
+from an existing login.
+For more information on server, container, profile, and device configuration, please refer to the definitive
+configuration provided with the source code, which can be found online.
+Creating your first container
+This section will describe the simplest container tasks.
+Creating a container
+Every new container is created based on either an image, an existing container, or a container snapshot. At
+install time, LXD is configured with the following image servers:
+• ubuntu: this serves official Ubuntu server cloud image releases.
+• ubuntu−daily: this serves official Ubuntu server cloud images of the daily development releases.
+• images: this is a default-installed alias for images.linuxcontainers.org.
+This is serves classical lxc
+images built using the same images which the LXC ‘download’ template uses. This includes various
+distributions and minimal custom-made Ubuntu images.
+This is not the recommended server for
+Ubuntu images.
+The command to create and start a container is
+lxc
+launch remote : image containername
+Images are identified by their hash, but are also aliased. The ubuntu remote knows many aliases such as
+18.04 and bionic. A list of all images available from the Ubuntu Server can be seen using:
+lxc
+image
+l i s t
+ubuntu :
+To see more information about a particular image, including all the aliases it is known by, you can use:
+lxc
+image
+i n f o
+ubuntu : bionic
+You can generally refer to an Ubuntu image using the release name (bionic) or the release number (18.04).
+In addition, lts is an alias for the latest supported LTS release. To choose a different architecture, you can
+specify the desired architecture:
+lxc
+image
+i n f o
+ubuntu : l t s /arm64
+114
+
+Now, let’s start our first container:
+lxc
+launch ubuntu : bionic b1
+This will download the official current Bionic cloud image for your current architecture, then create a
+container named b1 using that image, and finally start it. Once the command returns, you can see it using:
+lxc
+l i s t
+lxc
+i n f o b1
+and open a shell in it using:
+lxc
+exec b1 −−bash
+The try-it page mentioned above gives a full synopsis of the commands you can use to administer containers.
+Now that the xenial image has been downloaded, it will be kept in sync until no new containers have been
+created based on it for (by default) 10 days. After that, it will be deleted.
+LXD Server Configuration
+By default, LXD is socket activated and configured to listen only on a local UNIX socket. While LXD may
+not be running when you first look at the process listing, any LXC command will start it up. For instance:
+lxc
+l i s t
+This will create your client certificate and contact the LXD server for a list of containers. To make the server
+accessible over the network you can set the http port using:
+lxc
+config
+set
+core . https_address
+:8443
+This will tell LXD to listen to port 8843 on all addresses.
+Authentication
+By default, LXD will allow all members of group lxd to talk to it over the UNIX socket. Communication
+over the network is authorized using server and client certificates.
+Before client c1 wishes to use remote r1, r1 must be registered using:
+lxc
+remote add r1
+r1 . example . com:8443
+The fingerprint of r1’s certificate will be shown, to allow the user at c1 to reject a false certificate. The server
+in turn will verify that c1 may be trusted in one of two ways. The first is to register it in advance from any
+already-registered client, using:
+lxc
+config
+trust add r1
+c e r t f i l e . crt
+Now when the client adds r1 as a known remote, it will not need to provide a password as it is already
+trusted by the server.
+The other step is to configure a ‘trust password’ with r1, either at initial configuration using lxd init, or
+after the fact using:
+lxc
+config
+set
+core . trust_password PASSWORD
+The password can then be provided when the client registers r1 as a known remote.
+115

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Which section of Ubuntu's multipath.conf wins over all other settings, and how are its entries identified?",
+  "response": "The multipaths section has the highest precedence, so attributes set there take priority over everything else, and its topologies are indexed by the device's World Wide Identifier (WWID). By contrast, the overrides section only overrides the device-specific settings, applying its values to all devices.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "My multipath blacklist and filters seem ignored after I edited /etc/multipath.conf on Ubuntu Server. What should I do?",
+  "response": "After every change to /etc/multipath.conf (or /etc/lvm.conf) the initrd should be rebuilt so the change is reflected at boot, which matters most when blacklists and filters are needed for stable storage. Also remember that overriding the defaults requires restarting the multipathd service after you edit the file.",
+  "question_type": "troubleshooting"
+ }
+]

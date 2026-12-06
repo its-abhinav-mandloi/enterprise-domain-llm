@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What ufw command lets only the host 192.168.0.2 reach SSH on my Ubuntu Server?",
+  "response": "Use a ufw allow rule specifying the tcp protocol, source 192.168.0.2 and destination any port 22 (run via sudo), and swap in 192.168.0.0/24 if the whole subnet should be allowed. Keep in mind that ufw is disabled by default, so it has to be switched on first with sudo ufw enable.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What does adding --dry-run to a ufw command do on Ubuntu Server?",
+  "response": "It prints the rules that would result from the command without actually applying them. For example, sudo ufw --dry-run allow http shows the generated iptables output, including the tuple for tcp port 80 and the ufw-user-input ACCEPT line, so you can review a change before committing it.",
+  "question_type": "factual"
+ }
+]

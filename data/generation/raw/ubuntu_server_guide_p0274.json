@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How can I show local weather in the login message on Ubuntu Server via pam_motd?",
+  "response": "Create a small shell script such as /usr/local/bin/local-weather that runs the weather utility with your local ICAO station code (the example uses KINT), and make it executable with chmod 755. Then symlink it into /etc/update-motd.d/98-local-weather with ln -s and log in again to see the new message.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "My Puppet clients on Ubuntu can't reach the Puppet master. What name do they look for by default, and what if I don't have DNS?",
+  "response": "By default Puppet clients ask DNS for puppet.example.com as the master's name, so you can add a CNAME record for it. Without DNS, put matching entries in /etc/hosts on both the server and each client, and look through /var/log/syslog on both machines for configuration errors, using puppet agent --test to debug.",
+  "question_type": "troubleshooting"
+ }
+]

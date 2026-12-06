@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What should the first line of my script look like so that it is interpreted by Bash even when launched from a different shell, and what is the portable alternative?",
+  "response": "Start the script with #! /bin/bash, assuming Bash lives in /bin, so Bash interprets it whatever shell launched it. Where the location varies, #!/usr/bin/env bash makes env pick the first bash found in $PATH; avoid multiple interpreter arguments, as some old Unix systems limit that line.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What is the difference between cd -P and cd -L in Bash when the target path contains symbolic links and ..?",
+  "response": "With -P, symbolic links are resolved while cd walks the path, before any .. is handled. By default, or with -L, links are resolved only after cd processes each .. component, which can matter when the directory is reached through a symlink.",
+  "question_type": "comparative"
+ }
+]

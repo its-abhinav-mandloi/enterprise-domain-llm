@@ -1,0 +1,118 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 857, 858, 859
+TEXT:
+High Availability, Load
+Balancing, and Replication
+WAL file control commands will not work during recovery, e.g., pg_backup_start,
+pg_switch_wal etc.
+Dynamically loadable modules work, including pg_stat_statements.
+Advisory locks work normally in recovery, including deadlock detection. Note that advisory locks
+are never WAL logged, so it is impossible for an advisory lock on either the primary or the standby
+to conflict with WAL replay. Nor is it possible to acquire an advisory lock on the primary and have
+it initiate a similar advisory lock on the standby. Advisory locks relate only to the server on which
+they are acquired.
+Trigger-based replication systems such as Slony, Londiste and Bucardo won't run on the standby at
+all, though they will run happily on the primary server as long as the changes are not sent to standby
+servers to be applied. WAL replay is not trigger-based so you cannot relay from the standby to any
+system that requires additional database writes or relies on the use of triggers.
+New OIDs cannot be assigned, though some UUID generators may still work as long as they do not
+rely on writing new status to the database.
+Currently, temporary table creation is not allowed during read-only transactions, so in some cases
+existing scripts will not run correctly. This restriction might be relaxed in a later release. This is both
+an SQL standard compliance issue and a technical issue.
+DROP TABLESPACE can only succeed if the tablespace is empty. Some standby users may be actively
+using the tablespace via their temp_tablespaces parameter. If there are temporary files in the
+tablespace, all active queries are canceled to ensure that temporary files are removed, so the tablespace
+can be removed and WAL replay can continue.
+Running DROP DATABASE or ALTER DATABASE ... SET TABLESPACE on the
+primary will generate a WAL entry that will cause all users connected to that database on the
+standby to be forcibly disconnected. This action occurs immediately, whatever the setting of
+max_standby_streaming_delay. Note that ALTER DATABASE ... RENAME does not
+disconnect users, which in most cases will go unnoticed, though might in some cases cause a program
+confusion if it depends in some way upon database name.
+In normal (non-recovery) mode, if you issue DROP USER or DROP ROLE for a role with login
+capability while that user is still connected then nothing happens to the connected user — they remain
+connected. The user cannot reconnect however. This behavior applies in recovery also, so a DROP
+USER on the primary does not disconnect that user on the standby.
+The cumulative statistics system is active during recovery. All scans, reads, blocks, index usage,
+etc., will be recorded normally on the standby. However, WAL replay will not increment relation
+and database specific counters. I.e. replay will not increment pg_stat_all_tables columns
+(like n_tup_ins), nor will reads or writes performed by the startup process be tracked in the
+pg_statio_ views, nor will associated pg_stat_database columns be incremented.
+Autovacuum is not active during recovery. It will start normally at the end of recovery.
+The checkpointer process and the background writer process are active during recovery. The
+checkpointer process will perform restartpoints (similar to checkpoints on the primary) and the
+background writer process will perform normal block cleaning activities. This can include updates of
+the hint bit information stored on the standby server. The CHECKPOINT command is accepted during
+recovery, though it performs a restartpoint rather than a new checkpoint.
+26.4.4. Hot Standby Parameter Reference
+Various parameters have been mentioned above in Section 26.4.2 and Section 26.4.3.
+On the primary, the wal_level parameter can be used. max_standby_archive_delay and
+max_standby_streaming_delay have no effect if set on the primary.
+821
+
+High Availability, Load
+Balancing, and Replication
+On 
+the 
+standby, 
+parameters 
+hot_standby, 
+max_standby_archive_delay 
+and
+max_standby_streaming_delay can be used.
+26.4.5. Caveats
+There are several limitations of hot standby. These can and probably will be fixed in future releases:
+• Full knowledge of running transactions is required before snapshots can be taken. Transactions that
+use large numbers of subtransactions (currently greater than 64) will delay the start of read-only
+connections until the completion of the longest running write transaction. If this situation occurs,
+explanatory messages will be sent to the server log.
+• Valid starting points for standby queries are generated at each checkpoint on the primary. If the
+standby is shut down while the primary is in a shutdown state, it might not be possible to re-enter
+hot standby until the primary is started up, so that it generates further starting points in the WAL
+logs. This situation isn't a problem in the most common situations where it might happen. Generally,
+if the primary is shut down and not available anymore, that's likely due to a serious failure that
+requires the standby being converted to operate as the new primary anyway. And in situations where
+the primary is being intentionally taken down, coordinating to make sure the standby becomes the
+new primary smoothly is also standard procedure.
+• At the end of recovery, AccessExclusiveLocks held by prepared transactions will require
+twice the normal number of lock table entries. If you plan on running either a large number of
+concurrent prepared transactions that normally take AccessExclusiveLocks, or you plan
+on having one large transaction that takes many AccessExclusiveLocks, you are advised
+to select a larger value of max_locks_per_transaction, perhaps as much as twice the
+value of the parameter on the primary server. You need not consider this at all if your setting of
+max_prepared_transactions is 0.
+• The Serializable transaction isolation level is not yet available in hot standby. (See Section 13.2.3
+and Section 13.4.1 for details.) An attempt to set a transaction to the serializable isolation level in
+hot standby mode will generate an error.
+822
+
+Chapter 27. Monitoring Database
+Activity
+A database administrator frequently wonders, “What is the system doing right now?” This chapter
+discusses how to find that out.
+Several tools are available for monitoring database activity and analyzing performance. Most of
+this chapter is devoted to describing PostgreSQL's cumulative statistics system, but one should not
+neglect regular Unix monitoring programs such as ps, top, iostat, and vmstat. Also, once one
+has identified a poorly-performing query, further investigation might be needed using PostgreSQL's
+EXPLAIN command. Section 14.1 discusses EXPLAIN and other methods for understanding the
+behavior of an individual query.
+27.1. Standard Unix Tools
+On most Unix platforms, PostgreSQL modifies its command title as reported by ps, so that individual
+server processes can readily be identified. A sample display is
+$ ps auxww | grep ^postgres
+postgres 155

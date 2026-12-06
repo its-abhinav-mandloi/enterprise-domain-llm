@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Bacula on Ubuntu says my tape has no label. How do I label it?",
+  "response": "Every tape needs a label, and Bacula sends an email when the loaded one lacks it. Start bconsole, type label at its prompt, choose the TapeDrive Storage resource, give the new Volume a name such as Sunday, and finally pick a Pool from the list.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "In the Bacula localhost tape backup example for Ubuntu, what does the FileSet include and what options does it apply?",
+  "response": "The LocalhostFiles FileSet covers the /etc and /home directories. Its Options block tells Bacula to record an MD5 signature for each file saved and to compress the backed-up files with GZIP, and the job then runs a Full backup daily at 00:01.",
+  "question_type": "factual"
+ }
+]

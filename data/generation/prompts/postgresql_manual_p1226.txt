@@ -1,0 +1,161 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 1226, 1227, 1228
+TEXT:
+The Information Schema
+Column Type
+Description
+result_cast_collation_name sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_numeric_precision cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_numeric_precision_radix cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_numeric_scale cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_datetime_precision cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_interval_type character_data
+Applies to a feature not available in PostgreSQL
+result_cast_interval_precision cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_type_udt_catalog sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_type_udt_schema sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_type_udt_name sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_scope_catalog sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_scope_schema sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_scope_name sql_identifier
+Applies to a feature not available in PostgreSQL
+result_cast_maximum_cardinality cardinal_number
+Applies to a feature not available in PostgreSQL
+result_cast_dtd_identifier sql_identifier
+Applies to a feature not available in PostgreSQL
+35.46. schemata
+The view schemata contains all schemas in the current database that the current user has access to
+(by way of being the owner or having some privilege).
+Table 35.44. schemata Columns
+Column Type
+Description
+catalog_name sql_identifier
+Name of the database that the schema is contained in (always the current database)
+schema_name sql_identifier
+Name of the schema
+schema_owner sql_identifier
+Name of the owner of the schema
+default_character_set_catalog sql_identifier
+Applies to a feature not available in PostgreSQL
+1192
+
+The Information Schema
+Column Type
+Description
+default_character_set_schema sql_identifier
+Applies to a feature not available in PostgreSQL
+default_character_set_name sql_identifier
+Applies to a feature not available in PostgreSQL
+sql_path character_data
+Applies to a feature not available in PostgreSQL
+35.47. sequences
+The view sequences contains all sequences defined in the current database. Only those sequences
+are shown that the current user has access to (by way of being the owner or having some privilege).
+Table 35.45. sequences Columns
+Column Type
+Description
+sequence_catalog sql_identifier
+Name of the database that contains the sequence (always the current database)
+sequence_schema sql_identifier
+Name of the schema that contains the sequence
+sequence_name sql_identifier
+Name of the sequence
+data_type character_data
+The data type of the sequence.
+numeric_precision cardinal_number
+This column contains the (declared or implicit) precision of the sequence data
+type (see above). The precision indicates the number of significant digits. It can be
+expressed in decimal (base 10) or binary (base 2) terms, as specified in the column
+numeric_precision_radix.
+numeric_precision_radix cardinal_number
+This column indicates in which base the values in the columns numeric_precision
+and numeric_scale are expressed. The value is either 2 or 10.
+numeric_scale cardinal_number
+This column contains the (declared or implicit) scale of the sequence data type (see
+above). The scale indicates the number of significant digits to the right of the decimal
+point. It can be expressed in decimal (base 10) or binary (base 2) terms, as specified in
+the column numeric_precision_radix.
+start_value character_data
+The start value of the sequence
+minimum_value character_data
+The minimum value of the sequence
+maximum_value character_data
+The maximum value of the sequence
+increment character_data
+The increment of the sequence
+cycle_option yes_or_no
+YES if the sequence cycles, else NO
+Note that in accordance with the SQL standard, the start, minimum, maximum, and increment values
+are returned as character strings.
+1193
+
+The Information Schema
+35.48. sql_features
+The table sql_features contains information about which formal features defined in the SQL
+standard are supported by PostgreSQL. This is the same information that is presented in Appendix D.
+There you can also find some additional background information.
+Table 35.46. sql_features Columns
+Column Type
+Description
+feature_id character_data
+Identifier string of the feature
+feature_name character_data
+Descriptive name of the feature
+sub_feature_id character_data
+Identifier string of the subfeature, or a zero-length string if not a subfeature
+sub_feature_name character_data
+Descriptive name of the subfeature, or a zero-length string if not a subfeature
+is_supported yes_or_no
+YES if the feature is fully supported by the current version of PostgreSQL, NO if not
+is_verified_by character_data
+Always null, since the PostgreSQL development group does not perform formal testing
+of feature conformance
+comments character_data
+Possibly a comment about the supported status of the feature
+35.49. sql_implementation_info
+The table sql_implementation_info contains information about various aspects that are left
+implementation-defined by the SQL standard. This information is primarily intended for use in the
+context of the ODBC interface; users of other interfaces will probably find this information to be of
+little use. For this reason, the individual implementation information items are not described here; you
+will find them in the description of the ODBC interface.
+Table 35.47. sql_implementation_info Columns
+Column Type
+Description
+implementation_info_id character_data
+Identifier string of the implementation information item
+implementation_info_name character_data
+Descriptive name of the implementation information item
+integer_value cardinal_number
+Value of the implementation information item, or null if the value is contained in the
+column character_value
+character_value character_data
+Value of the implementation information item, or null if the value is contained in the
+column integer_value
+comments character_data
+Possibly a comment pertaining to the implementation information item
+1194

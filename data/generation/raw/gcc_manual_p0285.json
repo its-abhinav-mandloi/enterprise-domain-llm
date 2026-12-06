@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Which character sets does GCC use by default for source input and for string constants, and what values can I give?",
+  "response": "Both -finput-charset and -fexec-charset default to UTF-8, and either can be set to any encoding that the system's iconv routine supports. The wide execution set from -fwide-exec-charset instead defaults to a UTF-16 or UTF-32 variant chosen to match the width of wchar_t and the byte order in use.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "How do I see every macro that GCC's preprocessor predefines on my machine?",
+  "response": "Run the preprocessor with -dM on an empty header, for example creating foo.h with touch and then running cpp -dM foo.h, which prints a #define line for each macro including predefined ones. Note that if you pass -dM without -E, it is treated as a synonym for -fdump-rtl-mach rather than doing this.",
+  "question_type": "procedural"
+ }
+]

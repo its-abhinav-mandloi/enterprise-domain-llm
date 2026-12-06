@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What command lists my current Readline key bindings in Bash, and is there a format I can paste into an inputrc file?",
+  "response": "Run bind -P to list the bindings in a readable form, or bind -p for a terser format that is suitable for placing directly in an inputrc file. Commands shown without a key sequence are unbound by default.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "In Readline, how do forward-word and shell-forward-word differ when I move along a command line?",
+  "response": "forward-word, bound to M-f, treats words as runs of letters and digits, whereas shell-forward-word, bound to M-C-f, treats non-quoted shell metacharacters as the word delimiters. The same split exists between backward-word and shell-backward-word.",
+  "question_type": "comparative"
+ }
+]

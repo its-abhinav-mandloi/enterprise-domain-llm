@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Mail to and from one particular domain keeps failing on my Ubuntu Postfix server. How do I get more delivery logging for just that domain?",
+  "response": "Add the troublesome domain to the debug_peer_list parameter by running postconf -e with debug_peer_list set to that domain, then reload Postfix with sudo systemctl reload postfix.service. Since extra logging can swell the log files a lot, set it back to normal after the problem is fixed and reload again.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "Which TCP port does Squid use by default on Ubuntu, and how do I make it listen on 8888 instead?",
+  "response": "Squid listens on TCP port 3128 by default. To use 8888, edit /etc/squid/squid.conf and set the http_port directive to 8888, ideally after copying the original file to squid.conf.original and removing write permission with chmod a-w so you keep a reference.",
+  "question_type": "factual"
+ }
+]

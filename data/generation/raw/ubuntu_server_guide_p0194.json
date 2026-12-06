@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "An OpenLDAP server on Ubuntu is logging at stats level and rsyslogd says it lost 228 messages due to rate-limiting. What do I change?",
+  "response": "Verbose slapd logging produces enough output that rsyslog's rate limiter starts discarding lines. Put $SystemLogRateLimitInterval 0 in /etc/rsyslog.conf to switch the limiting off (the default allows 200 messages per 5 seconds), restart with systemctl restart syslog.service, and lower the log level again once in production.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "Should I use standard or delta replication for OpenLDAP on Ubuntu?",
+  "response": "With standard replication the whole changed entry goes to the consumer, whereas delta replication transmits only the actual change, saving network traffic but being more complex to configure. Both approaches require TLS to be enabled already and use a dedicated replication user with read access and no search limits.",
+  "question_type": "comparative"
+ }
+]

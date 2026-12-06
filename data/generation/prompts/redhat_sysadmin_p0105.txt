@@ -1,0 +1,108 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 105, 106, 107
+TEXT:
+Additional resources
+chrony.conf(5) man page on your system
+11.5.2. Enabling Network Time Security (NTS) on a time server
+If you run your own Network Time Protocol (NTP) server, you can enable the server Network Time
+Security (NTS) support to facilitate its clients to synchronize securely.
+If the NTP server is a client of other servers, that is, it is not a Stratum 1 server, it should use NTS or
+symmetric key for its synchronization.
+Prerequisites
+Server private key in PEM format
+Server certificate with required intermediate certificates in PEM format
+Procedure
+1. Edit the /etc/chrony.conf file, and make the following changes:
+ntsserverkey /etc/pki/tls/private/<ntp-server.example.net>.key
+ntsservercert /etc/pki/tls/certs/<ntp-server.example.net>.crt
+2. Set permissions on both the private key and the certificate file that allow the chrony user to
+read the files, for example
+# chown root:chrony /etc/pki/tls/private/<ntp-server.example.net>.key 
+/etc/pki/tls/certs/<ntp-server.example.net>.crt
+# chmod 644 /etc/pki/tls/private/<ntp-server.example.net>.key /etc/pki/tls/certs/<ntp-
+server.example.net>.crt
+3. Ensure that the ntsdumpdir /var/lib/chrony setting is present.
+4. Open the required ports in firewalld:
+# firewall-cmd --permanent --add-port={323/udp,4460/tcp}
+# firewall-cmd --reload
+5. Restart the chronyd service:
+# systemctl restart chronyd
+Verification
+1. Perform a test from a client machine:
+$ chronyd -Q -t 3 'server
+ntp-server.example.net iburst nts maxsamples 1'
+2021-09-15T13:45:26Z chronyd version 4.1 starting (+CMDMON +NTP +REFCLOCK +RTC 
+Red Hat Enterprise Linux 9 Configuring basic system settings
+104
+
++PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 +DEBUG)
+2021-09-15T13:45:26Z Disabled control of system clock
+2021-09-15T13:45:28Z System clock wrong by 0.002205 seconds (ignored)
+2021-09-15T13:45:28Z chronyd exiting
+The System clock wrong message indicates the NTP server is accepting NTS-KE connections
+and responding with NTS-protected NTP messages.
+2. Verify the NTS-KE connections and authenticated NTP packets observed on the server:
+# chronyc serverstats
+NTP packets received : 7
+NTP packets dropped : 0
+Command packets received : 22
+Command packets dropped : 0
+Client log records dropped : 0
+NTS-KE connections accepted: 1
+NTS-KE connections dropped : 0
+Authenticated NTP packets: 7
+If the value of the NTS-KE connections accepted and Authenticated NTP packets field is a
+non-zero value, it means that at least one client was able to connect to the NTS-KE port and
+send an authenticated NTP request.
+CHAPTER 11. CONFIGURING TIME SYNCHRONIZATION
+105
+
+CHAPTER 12. RECOVERING AND RESTORING A SYSTEM
+To back up and restore your system, Red Hat Enterprise Linux provides the Relax-and-Recover (ReaR)
+utility.
+You can use ReaR as a disaster recovery solution and also for system migration.
+By using ReaR, you can perform the following tasks:
+Produce a system backup and a bootable image, and use the image to restore the system from
+an existing backup.
+Replicate the original storage layout.
+Restore user and system files.
+Restore the system to different hardware.
+Additionally, for disaster recovery, you can also integrate certain backup software with ReaR.
+12.1. SETTING UP REAR AND MANUALLY CREATING A BACKUP
+To create a rescue system, first install the packages for the Relax-and-Recover (ReaR) utility, adjust
+ReaR settings, and manually generate a system backup. This prepares your system for potential disaster
+recovery operations.
+Prerequisites
+The necessary configurations based on your backup restore plan are ready.
+NOTE
+The following steps use the NETFS backup method in example configurations.
+This method is fully-integrated and built-in with ReaR, and produces a backup in a
+location specified by the BACKUP_URL configuration setting. By default it uses
+the system tar utility to create a backup archive named backup.tar.gz.
+You are using the Intel 64 or AMD64 (x86-64) hardware architecture, or the IBM POWER little-
+endian (ppc64le) architecture.
+If you are using the IBM Z architecture, see Using a ReaR rescue image on the 64-bit IBM Z
+architecture.
+On the 64-bit ARM architecture, ReaR is currently provided only as a Technology Preview in
+RHEL 9.7 and later.
+Procedure
+1. Install the ReaR utility:
+# dnf install rear
+2. Modify the ReaR configuration file in an editor of your choice, for example:
+# vi /etc/rear/local.conf
+Red Hat Enterprise Linux 9 Configuring basic system settings
+106

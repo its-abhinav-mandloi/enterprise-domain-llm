@@ -1,0 +1,4 @@
+[
+{"instruction":"When can a GiST operator class leave out the fetch support function, and when must it not define one?","response":"fetch turns the compressed leaf representation back into the exact original value so index-only scans work. When compress loses information for leaf entries, index-only scans are impossible and fetch must not be defined, whereas with no compress function fetch can simply be omitted since it would do nothing.","question_type":"conceptual"},
+{"instruction":"What rules must a GiST distance support function follow when its result is only an approximation?","response":"The value it returns may never exceed the entry's real distance, and for an internal tree node it must not exceed the distance to any child. When the result is inexact the function has to set *recheck to true so the executor recalculates the true distance and reorders tuples if needed.","question_type":"factual"}
+]

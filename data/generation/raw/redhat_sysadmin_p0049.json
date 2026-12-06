@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How are primary and supplementary groups different on RHEL, and how many of each can a user have?",
+  "response": "Each user has exactly one primary group at all times, which can be changed, whereas supplementary groups are optional extra memberships used to give users shared access privileges. A user can belong to zero, one or many supplementary groups.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "After running usermod -g to change a user's primary group on RHEL 9, what happens to file ownership?",
+  "response": "The command automatically switches the group ownership of every file in that user's home directory to the new primary group. Files located elsewhere are not touched, so an administrator has to correct their group ownership manually; you can confirm the change with groups <username>.",
+  "question_type": "procedural"
+ }
+]

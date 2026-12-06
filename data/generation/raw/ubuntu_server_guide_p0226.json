@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What file mode and ownership does /etc/sssd/sssd.conf need on Ubuntu, and what happens otherwise?",
+  "response": "The file must be mode 0600 and owned by root:root; if not, the sssd service refuses to start. The same file turns on cache_credentials, which lets users still log in when the Active Directory server cannot be reached.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "How can AD users on an Ubuntu SSSD client get a home directory created at first login?",
+  "response": "The realm tool does not configure pam_mkhomedir, so run sudo pam-auth-update --enable mkhomedir afterwards. After that, a first login creates a directory of the form /home/<user>@<domain>, such as /home/john@ad1.example.com, automatically.",
+  "question_type": "procedural"
+ }
+]

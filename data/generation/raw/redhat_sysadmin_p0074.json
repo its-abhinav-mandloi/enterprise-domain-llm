@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Where do I change the permissions that RHEL 9 gives to newly created users' home directories?",
+  "response": "As root, edit /etc/login.defs and set HOME_MODE (default 0700) to the octal mode you want. If HOME_MODE is not set, the UMASK value in the same file, 022 by default, is used for new home directories instead.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What is the difference between systemctl list-units --type service and systemctl list-unit-files --type service on RHEL?",
+  "response": "list-units shows only currently loaded, active service units with their LOAD, ACTIVE and SUB states, unless you add --all to include inactive ones. list-unit-files instead reports every installed service unit file together with whether it is enabled or disabled for boot.",
+  "question_type": "comparative"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What separates FTPS from SFTP when I want to secure file transfers on an Ubuntu Server running vsftpd?",
+  "response": "FTPS is plain FTP wrapped in SSL and is enabled in /etc/vsftpd.conf with ssl_enable=YES, while SFTP is an FTP-like session carried over an encrypted SSH connection. SFTP users need a real shell account rather than a nologin shell, though such accounts can be restricted to SFTP only with shell interaction disabled.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "Users whose shell is /usr/sbin/nologin get refused when they try vsftpd on Ubuntu. What's blocking them?",
+  "response": "vsftpd authenticates through PAM, and its /etc/pam.d/vsftpd file requires pam_shells.so, which only accepts shells listed in /etc/shells. Adding /usr/sbin/nologin to /etc/shells lets those users use FTP while still having no shell access.",
+  "question_type": "troubleshooting"
+ }
+]

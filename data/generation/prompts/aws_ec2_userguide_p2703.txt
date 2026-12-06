@@ -1,0 +1,117 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 2703, 2704, 2705
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Public IPv4 address optimization
+AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running 
+instances and Elastic IP addresses. For more information, see the Public IPv4 Address tab on the
+Amazon VPC pricing page.
+The following list contains actions you can take to optimize the number of public IPv4 addresses 
+you use:
+• Use an elastic load balancer to load balance traﬃc to your EC2 instances and disable Auto-assign 
+public IP on the primary ENI assigned to the instances. Load balancers use a single public IPv4 
+address, so this reduces your public IPv4 address count. You may also want consolidate existing 
+load balancers to further reduce the public IPv4 address count.
+• If the only reason for using a NAT gateway is to SSH into an EC2 instance in a private subnet for 
+maintenance or emergencies, consider using EC2 Instance Connect Endpoint instead. With EC2 
+Instance Connect Endpoint, you can connect to an instance from the internet without requiring 
+the instance to have a public IPv4 address.
+• If your EC2 instances are in a public subnet with public IP addresses allocated to them, consider 
+moving the instances to a private subnet, removing the public IP addresses, and using a public 
+NAT gateway to allow access to and from your EC2 instances. There are cost considerations for 
+using NAT gateways. Use this calculation method to decide if NAT gateways are cost eﬀective. 
+You can get the Number of public IPv4 addresses required for this calculation by creating 
+an AWS Billing Cost and Usage Report.
+NAT gateway per hour + NAT gateway public IPs + NAT gateway transfer / Existing 
+ public IP cost
+Where:
+• NAT gateway per hour = $0.045 * 730 hours in a month * Number of 
+Availability Zones the NAT gateways are in
+• NAT gateway public IPs = $0.005 * 730 hours in a month * Number of IPs 
+associated with your NAT gateways
+• NAT gateway transfer = $0.045 * Number of GBs that will go through the 
+NAT gateway in a month
+• Existing public IP cost = $0.005 * 730 hours in a month * Number of 
+public IPv4 addresses
+Public IPv4 address optimization
+2681
+
+Amazon Elastic Compute Cloud
+User Guide
+If the total is less than 1, NAT gateways are cheaper than public IPv4 addresses.
+• Use AWS PrivateLink to connect privately to AWS services or services hosted by other AWS 
+accounts rather than using public IPv4 addresses and internet gateways.
+• Bring your own IP address range (BYOIP) to AWS and use the range for public IPv4 addresses 
+rather than using Amazon-owned public IPv4 addresses.
+• Turn oﬀ auto-assign public IPv4 address for instances launched into subnets. This option is 
+generally disabled by default for VPCs when you create a subnet, but you should check your 
+existing subnets to ensure it’s disabled.
+• If you have EC2 instances that do not need public IPv4 addresses, check that the network 
+interfaces attached to your instances have Auto-assign public IP disabled.
+• Conﬁgure accelerator endpoints in AWS Global Accelerator for EC2 instances in private subnets 
+to enable internet traﬃc to ﬂow directly to the endpoints in your VPCs without requiring public 
+IP addresses. You can also bring your own addresses to AWS Global Accelerator and use your own 
+IPv4 addresses for your accelerator’s static IP addresses.
+IPv6 addresses
+IPv6 addresses are globally unique and can be conﬁgured to remain private or reachable over the 
+Internet. Both public and private IPv6 addressing is available in AWS:
+• Private IPv6: AWS considers private IPv6 addresses those that are not advertised and cannot be 
+advertised on the Internet from AWS.
+• Public IPv6: AWS considers public IPv6 addresses those that are advertised on the Internet from 
+AWS.
+For more information about public and private IPv6 addresses, see IPv6 addresses in the Amazon 
+VPC User Guide.
+All instance types support IPv6 addresses except for the following: C1, M1, M2, M3, and T1.
+Your EC2 instances receive an IPv6 address if an IPv6 CIDR block is associated with your VPC and 
+subnet, and if one of the following is true:
+• Your subnet is conﬁgured to automatically assign an IPv6 address to an instance during launch. 
+For more information, see Modify the IP addressing attributes of your subnet.
+IPv6 addresses
+2682
+
+Amazon Elastic Compute Cloud
+User Guide
+• You assign an IPv6 address to your instance during launch.
+• You assign an IPv6 address to the primary network interface of your instance after launch.
+• You assign an IPv6 address to a network interface in the same subnet, and attach the network 
+interface to your instance after launch.
+When your instance receives an IPv6 address during launch, the address is associated with the 
+primary network interface (index 0) of the instance. You can manage the IPv6 addresses for your 
+instances primary network interface as follows:
+• Assign and unassign IPv6 addresses from the network interface. The number of IPv6 addresses 
+you can assign to a network interface and the number of network interfaces you can attach to an 
+instance varies per instance type. For more information, see Maximum IP addresses per network 
+interface.
+• Enable a primary IPv6 address. A primary IPv6 address enables you to avoid disrupting traﬃc to 
+instances or ENIs. For more information, see Create a network interface for your EC2 instance or
+Manage the IP addresses for your network interface.
+An IPv6 address persists when you stop and start, or hibernate and start, your instance, and is 
+released when you terminate your instance. You cannot reassign an IPv6 address while it's assigned 
+to another network interface—you must ﬁrst unassign it.
+You can control whether instances are reachable through their IPv6 addresses by controlling the 
+routing for your subnet or by using security group and network ACL rules. For more information, 
+see Internetwork traﬃc privacy in the Amazon VPC User Guide.
+For more information about reserved IPv6 address ranges, see IANA IPv6 Special-Purpose Address 
+Registry and RFC4291.
+Multiple IP addresses
+You can specify multiple private IPv4 and IPv6 addresses for your instances. The number of 
+network interfaces and private IPv4 and IPv6 addresses that you can specify for an instance 
+depends on the instance type. For more information, see Maximum IP addresses per network 
+interface.
+Multiple IP addresses
+2683

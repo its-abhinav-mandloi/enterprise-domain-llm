@@ -1,0 +1,4 @@
+[
+{"instruction":"We ran DROP DATABASE on the primary and sessions on the hot standby were cut off instantly despite a large max_standby_streaming_delay. Why?","response":"That command writes a WAL entry which forcibly disconnects every user connected to that database on the standby, immediately, whatever max_standby_streaming_delay is set to. By contrast, ALTER DATABASE ... RENAME does not disconnect anyone.","question_type":"troubleshooting"},
+{"instruction":"Setting a transaction to SERIALIZABLE on my PostgreSQL hot standby throws an error. Is that a bug?","response":"No, it is a documented limitation: Serializable isolation isn't supported yet on a hot standby, so trying to select it there produces an error. Use another isolation level for read-only queries on the standby.","question_type":"troubleshooting"}
+]

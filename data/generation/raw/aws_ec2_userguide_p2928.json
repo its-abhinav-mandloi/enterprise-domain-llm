@@ -1,0 +1,4 @@
+[
+{"instruction":"After enabling enhanced networking with ENA, my EBS-backed instance became unreachable. How do I recover it?","response":"Stop the instance, then run modify-instance-attribute with the --no-ena-support option (or Edit-EC2InstanceAttribute with -EnaSupport $false) so it falls back to the stock network adapter, and start it again. Optionally, connect afterward and retry installing the ena module for your current kernel version.","question_type":"troubleshooting"},
+{"instruction":"What does the ENA driver do when its watchdog stops seeing keep-alive messages from the device?","response":"The device normally posts keep-alive events about once per second, and if the watchdog finds none, the driver assumes the device failed. It then writes its statistics to syslog and resets both the ENA device and the driver state, which can cause brief traffic loss that TCP connections should recover from.","question_type":"conceptual"}
+]

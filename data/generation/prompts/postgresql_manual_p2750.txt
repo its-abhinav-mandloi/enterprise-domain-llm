@@ -1,0 +1,127 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 2750, 2751, 2752
+TEXT:
+Release Notes
+• Fix indexing of oldest-multixact arrays in shared memory (Yura Sokolov)
+This mistake could cause a prepared-but-not-yet-committed transaction's row locks to appear
+invisible to other sessions, or other visibility issues for the results of such a transaction. With a very
+small max_connections setting, memory stomps were also possible.
+• Fix possible server crash when processing extended statistics on expressions of extension data types
+(Michael Paquier)
+NULL pointer dereferences were possible if the data type's typanalyze function does not compute
+any useful statistics. No in-core typanalyze function behaves that way, but extensions could.
+• Fix minor memory leaks in ICU-based string processing (Jeff Davis)
+• If the startup process fails, properly shut down other child processes before exiting the postmaster
+(Ayush Tiwari)
+The handling of this situation relied on a long-obsolete assumption that no other postmaster children
+exist while the startup process is running, so that immediate postmaster exit is acceptable. Orphaned
+children would eventually notice the postmaster's death and exit on their own, but a cleaner
+shutdown procedure is desirable.
+• Fix race condition between WAL replay of checkpoints and multixact ID creations (Heikki
+Linnakangas)
+A standby server following WAL from a primary of an older minor version could get into a crash-
+and-restart loop complaining about “could not access status of transaction”.
+• Prevent indefinite wait in shutdown of a walsender process (Anthonin Bonnefoy)
+At shutdown of a cluster that is publishing logical replication data, the walsender waits for all
+pending WAL to be written out. But it did not correctly request that to happen, so that in some cases
+this could become an indefinite wait.
+• Ensure that changes to tables' free space maps are persisted during recovery (Alexey Makhmutov)
+Previously, while WAL replay did update the free space map while replaying operations that should
+change it, the map page buffer did not get marked dirty if checksums are enabled, so that the changes
+might never get written out. On a standby server, over time this would result in a map wildly
+at variance with the table's actual contents. While the map is only used as a hint, this condition
+could cause significant performance degradation for some period of time after the standby server is
+promoted to be active, until most of the map has been repaired by updates.
+• Fix crashes in some ecpg functions when called without any established connection (Shruthi
+Gowda)
+• Fix assorted bugs in backup decompression and tar-parsing code (Andrew Dunstan, Tom Lane,
+Chao Li)
+The decompression and tar-file reading code used in pg_basebackup and pg_verifybackup
+mishandled tar-file padding data, could corrupt LZ4-compressed data in edge cases, failed to check
+for some unusual error conditions, failed to exit after compression/decompression errors (leading
+to cascading error reports), and leaked memory.
+• In pg_dumpall, don't skip role GRANTs with dangling grantor OIDs (Tom Lane)
+Instead, handle such cases by emitting GRANT without any GRANTED BY clause, as we did before
+v16. This avoids losing the grant in foreseeable cases, since pre-v16 servers didn't prevent dropping
+the grantor role. Continue to emit a warning about the missing grantor, but only if the source server
+is v16 or later.
+2732
+
+Release Notes
+• In pg_upgrade, take care to use the correct protocol version when connecting to older source servers
+(Jacob Champion)
+This could be problematic when attempting to upgrade from a pre-2018 server.
+• In contrib/basic_archive, allow the archive directory to be missing at startup (Nathan
+Bossart)
+Previously, the setting of basic_archive.archive_directory was rejected if it didn't
+point to an existing directory. This is undesirable because archiving will be stuck indefinitely, even
+if the directory appears later.
+• Fix contrib/ltree to cope when case-folding changes a string's byte length (Jeff Davis)
+Previously, lquery patterns specifying case-insensitive matching might fail to match labels they
+should match.
+• In contrib/pg_stat_statements, don't leak memory if an error occurs while parsing the
+pgss_query_texts.stat file (Heikki Linnakangas)
+• In contrib/postgres_fdw, avoid crash due to premature cleanup of a failed connection
+(Etsuro Fujita)
+If a remote connection fails abort cleanup, we can't use it any longer. But delay closing the
+connection object until end of transaction, because there might still be references to it within data
+structures such as open cursors.
+• Update time zone data files to tzdata release 2026b (Tom Lane)
+British Columbia (America/Vancouver) will be on year-round UTC-07 (effectively, permanent
+DST) beginning in November 2026. This release assumes that their TZ abbreviation will be MST
+from that time forward. That seems likely to change, but it's unclear what new abbreviation will
+be used. Also a historical correction for Moldova: they have followed EU DST transition times
+since 2022.
+E.4. Release 17.9
+Release date: 
+2026-02-26
+This release contains a small number of fixes from 17.8. For information about new features in major
+release 17, see Section E.13.
+E.4.1. Migration to Version 17.9
+A dump/restore is not required for those running 17.X.
+However, if you are upgrading from a version earlier than 17.6, see Section E.7.
+E.4.2. Changes
+• Fix failure after replaying a multixid truncation record from WAL that was generated by an older
+minor version (Heikki Linnakangas)
+Erroneous logic for coping with the way that previous versions handled multixid wraparound led
+to replay failure, with messages like “could not access status of transaction”. A typical scenario
+in which this could occur is a standby server of the latest minor version consuming WAL from a
+primary server of an older version.
+2733
+
+Release Notes
+• Avoid incorrect complaint of invalid encoding when substring() is applied to “toasted” data
+(Noah Misch)
+The fix for CVE-2026-2006 was too aggressive and could raise an error about an incomplete
+character in cases that are actually valid.
+• Fix computation of the set of potentially-nulling outer joins for the output of a LATERAL UNION
+ALL subquery (Richard Guo)
+This error could lead to skipping NOT NULL tests in the mistaken belief that they were unnecessary,
+resulting in wrong query output.
+• Fix 
+pg_stat_get_backend_wait_event() 
+and
+pg_stat_get_backend_wait_event_type() to report values for auxiliary processes
+(Heikki Linnakangas)
+Previously these functions returned NULL for auxiliary processes, but that's inconsistent with the
+pg_stat_activity view.
+• Fix casting a composite-type variable to a domain type when returning its value from a PL/pgSQL
+function (Tom Lane)
+If the variable's value is NULL, a “cache lookup failed for type 0” error resulted.
+• Fix potential null pointer dereference in contrib/hstore's binary input function (Michael
+Paquier)
+hstore's receive function crashed on input containing duplicate keys. hst

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "There's a test executable in my PATH that I want to run instead of the shell builtin in Bash. How do I make that work?",
+  "response": "Run enable -n test to disable the builtin version. Once the builtin is disabled, Bash can execute the file with the same name found through $PATH without requiring its full pathname, even though builtins are normally searched before files.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "In Bash I declared a variable with declare -r and now assigning to it or unsetting it fails with a non-zero status. Is that expected?",
+  "response": "Yes, the -r attribute makes the name readonly, so later assignment statements and unset cannot change it, and declare returns non-zero if you attempt to assign to or turn off readonly for such a variable. Even +r will not remove the readonly attribute.",
+  "question_type": "factual"
+ }
+]
