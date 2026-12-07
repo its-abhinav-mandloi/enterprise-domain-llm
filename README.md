@@ -29,19 +29,19 @@ End-to-end enterprise domain-specific LLM adaptation, LoRA/QLoRA fine-tuning, in
 
 ---
 
-## Status (after review, see `REVIEW_CHANGES.md`)
+## Status
+
+Full matrix: [`submission/rubric_compliance.md`](submission/rubric_compliance.md).
 
 - **Part A1 — done.** Page-level cleaning: 9,239 raw pages → 9,197 (length < 100 chars) → 9,008 (TOC pages) →
   8,908 (exact + normalised-text dedup) → 8,692 (langdetect on every page). Stats per step in
   `results/corpus_statistics.json` / `.csv`.
-- **Part B1 — done.** Dataset rebuilt (old extractive version kept in `data/legacy/`): 202 pairs, mean 44-word
-  answers, 0 % lifted text, no template > 20 %, 5 question types (factual / procedural / comparative /
-  troubleshooting / conceptual). Exact LLM prompt: `prompts/instruction_generation_prompt.txt`.
-- **Parts A2, B2, B3, C1, C2, C3 — must be re-run** with `notebooks/assignment_1B_colab_t4.ipynb` on a T4:
-  the dataset changed, true 4-bit QLoRA and the 4-bit C3 rows were never measured, and the previous C1 sampling
-  runs were contaminated by Qwen's default `top_k=20 / top_p=0.8 / repetition_penalty=1.05`.
-  The numbers in `results/` (MPS), `submission/final_report.md` and `submission/assignment_1B.html` are from the
-  previous dataset/run and are superseded once the notebook is executed.
+- **Part B1 — done, spot-check pending.** Dataset rebuilt (old extractive version kept in `data/legacy/`): 202 pairs,
+  161 train / 41 eval (seed 42), all audit gates pass. Manual review sheet: `results/dataset_quality/spot_check_sheet.md`.
+- **Parts A2, B2, B3, C1, C2, C3 — ready, need the T4 run.** The code is in `notebooks/assignment_1B_colab_t4.ipynb`
+  and runs end to end; the real numbers come from running it on a Colab T4.
+- **Legacy:** the old Apple M4 / MPS results are kept only for comparison in `results/legacy_mps/`,
+  `models/legacy_mps_lora_adapter/`, `notebooks/legacy/` and `submission/legacy_mps/` (see `REVIEW_CHANGES.md`).
 
 ---
 
@@ -58,16 +58,16 @@ enterprise-domain-llm/
 │   ├── generation/                 # page windows, filled LLM prompts, raw LLM outputs
 │   └── legacy/                     # previous extractive dataset (for comparison)
 ├── docs/                           # Hardware assessment, model selection, architecture, rubric
-├── models/lora_adapter/            # Saved PEFT Adapter B weights & tokenizer
+├── models/lora_adapter/            # Adapter B written by the T4 run (legacy MPS adapter in models/legacy_mps_lora_adapter/)
 ├── notebooks/
-│   ├── assignment_1B_master.ipynb  # Consolidated master notebook (with embedded outputs/charts)
+│   ├── legacy/                     # old MPS master notebook (superseded)
 │   └── assignment_1B_colab_t4.ipynb# SUBMISSION notebook: A1→C3 end-to-end on Colab T4
 ├── results/                        # Empirical JSON/CSV/MD metrics & 5 PNG charts
 ├── src/                            # Modular Python package (data, models, training, eval, opt, reporting)
 ├── submission/
-│   ├── assignment_1B.html          # Exported HTML report with outputs & 5 charts
-│   ├── final_report.md             # Consolidated technical report
-│   └── rubric_compliance.md        # Rubric audit matrix
+│   ├── assignment_1B.html          # exported report (made by scripts/finalize_submission.py)
+│   ├── rubric_compliance.md        # rubric status matrix
+│   └── legacy_mps/                 # old MPS HTML and report (superseded)
 ├── prompts/                        # exact instruction-generation prompt template
 ├── scripts/                        # window selection, dataset build, quality audit, corpus refinement
 └── tests/                          # Pytest unit tests
@@ -84,15 +84,17 @@ pip install -r requirements.txt
 
 # 2. Run unit tests
 python -m pytest tests/
-
-# 3. Re-execute master notebook & export HTML
-jupyter nbconvert --to notebook --execute --inplace notebooks/assignment_1B_master.ipynb
-jupyter nbconvert --to html notebooks/assignment_1B_master.ipynb --output-dir=submission/ --output=assignment_1B.html
 ```
 
-**Submission run (all parts):** open `notebooks/assignment_1B_colab_t4.ipynb` in Google Colab with a **T4 GPU**
-runtime (it clones this repo — push first, or upload a zip and point `REPO` at it), *Run all*, fill in the ✍️ analysis
-cells, then download the `.ipynb` with outputs and export it to HTML (`jupyter nbconvert --to html`).
+**Submission run (all parts):**
+
+1. Make sure the rebuilt dataset is on the branch the notebook clones (`REPO_BRANCH`, default `main`).
+2. Open `notebooks/assignment_1B_colab_t4.ipynb` in Google Colab with a **T4 GPU** runtime and *Run all*
+   (about 45–60 min). The last cell downloads two zips (results and adapter).
+3. Fill in the ✍️ analysis cells, then download the executed notebook (File > Download > .ipynb).
+4. Run `python scripts/finalize_submission.py <notebook.ipynb> <results.zip> <adapter.zip>`: it checks the run,
+   unpacks `results/` and `models/lora_adapter/`, and exports `submission/assignment_1B.html`.
+5. Update the status column in `submission/rubric_compliance.md`, then commit and push.
 
 **Rebuilding the dataset (Part B1):**
 
