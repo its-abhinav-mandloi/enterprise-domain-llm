@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What exactly is chrony on RHEL 9, and what roles do chronyd and chronyc play?",
+  "response": "chrony is the NTP implementation used on RHEL for syncing the system clock with NTP servers, a reference clock or manual input, and it can also serve time to others. chronyd is the user-space daemon doing the work, while chronyc is the command-line tool for monitoring and adjusting it.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "I tweaked chronyd settings through chronyc on RHEL 9, but they disappeared after the service restarted. How do I keep them?",
+  "response": "Changes made with chronyc are not permanent and are lost whenever the chronyd daemon restarts. To make them survive a restart, put the corresponding settings in the /etc/chrony.conf file instead of only issuing them through the chronyc prompt.",
+  "question_type": "troubleshooting"
+ }
+]

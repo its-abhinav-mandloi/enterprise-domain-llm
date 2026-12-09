@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What do I configure to let my own chrony NTP server on RHEL 9 offer Network Time Security to clients?",
+  "response": "In /etc/chrony.conf set ntsserverkey and ntsservercert to the PEM key and certificate, make them readable by the chrony user, keep the ntsdumpdir /var/lib/chrony setting, and open 323/udp and 4460/tcp in firewalld. Finish by restarting chronyd.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "After enabling NTS on a RHEL 9 chrony server, how can I tell that a client is really using it?",
+  "response": "Run chronyc serverstats on the server and check that NTS-KE connections accepted and Authenticated NTP packets are non-zero, meaning at least one client connected to the NTS-KE port and sent an authenticated request. From a client, chronyd -Q -t 3 with the nts option should print a System clock wrong message.",
+  "question_type": "factual"
+ }
+]

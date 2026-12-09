@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How do I make chrony jump the RHEL 9 system clock to the correct time immediately, and is there anything to watch out for?",
+  "response": "Run chronyc makestep as root, which steps the clock at once rather than waiting for gradual slewing. If the rtcfile directive is in use, avoid manually adjusting the real-time clock, since random changes would disturb chrony's measurement of its drift rate.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "On a RHEL 9 host whose routes are managed outside NetworkManager, chronyd's NTP servers stay offline even after the route comes up. What fixes this?",
+  "response": "The chrony dispatcher script may have set the servers offline while no route existed, and it does not run again later. Disable it by creating a symlink with ln -f -s /dev/null /etc/NetworkManager/dispatcher.d/20-chrony-onoffline so the servers always remain online.",
+  "question_type": "troubleshooting"
+ }
+]

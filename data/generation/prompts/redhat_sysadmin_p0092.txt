@@ -1,0 +1,129 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 92, 93, 94
+TEXT:
+CHAPTER 11. CONFIGURING TIME SYNCHRONIZATION
+Accurate timekeeping in an IT environment is important. A consistent time across all network devices
+improves the traceability of log files and certain protocols rely on synchronized clocks. For example,
+Kerberos uses time stamps to prevent replay attacks. The user space daemon updates the system clock
+running in the kernel. Starting with Red Hat Enterprise Linux 8, the NTP protocol is implemented by the 
+chronyd daemon, available from the repositories in the chrony package.
+11.1. INTRODUCTION TO CHRONY SUITE
+The implementation of the Network Time Protocol (NTP) is chrony. You can use chrony:
+To synchronize the system clock with NTP servers
+To synchronize the system clock with a reference clock, for example a GPS receiver
+To synchronize the system clock with a manual time input
+As an NTPv4(RFC 5905) server or peer to provide a time service to other computers in the
+network
+chrony performs well in a wide range of conditions:
+including intermittent network connections
+heavily congested networks
+changing temperatures (ordinary computer clocks are sensitive to temperature)
+systems that do not run continuously, or run on a virtual machine.
+Typical accuracy between two machines synchronized over the Internet is within a few milliseconds, and
+for machines on a LAN within tens of microseconds. Hardware timestamping or a hardware reference
+clock may improve accuracy between two machines synchronized to a sub-microsecond level.
+chrony consists of chronyd, a daemon that runs in user space, and chronyc, a command line program
+which can be used to monitor the performance of chronyd and to change various operating parameters
+when it is running.
+The chronyd daemon can be monitored and controlled by the command line utility chronyc. This utility
+provides a command prompt which allows entering a number of commands to query the current state of 
+chronyd and make changes to its configuration. By default, chronyd accepts only commands from a
+local instance of chronyc, but it can be configured to accept monitoring commands also from remote
+hosts. The remote access should be restricted.
+11.2. USING CHRONYC TO CONTROL CHRONYD
+You can control chronyd by using the chronyc command line utility.
+Procedure
+1. To make changes to the local instance of chronyd using the command line utility chronyc in
+interactive mode, enter the following command as root:
+CHAPTER 11. CONFIGURING TIME SYNCHRONIZATION
+91
+
+# chronyc
+chronyc must run as root if some of the restricted commands are to be used.
+The chronyc command prompt will be displayed as follows:
+chronyc>
+2. To list all of the commands, type help.
+3. Alternatively, the utility can also be invoked in non-interactive command mode if called together
+with a command as follows:
+chronyc command
+NOTE
+Changes made using chronyc are not permanent, they will be lost after a chronyd
+restart. For permanent changes, modify /etc/chrony.conf.
+11.3. USING CHRONY
+The following sections describe how to start, and stop chronyd, and how to check if chrony is
+synchronized. Sections also describe how to manually adjust System Clock.
+11.3.1. Managing chrony
+You can start, stop, and check the status of chronyd.
+1. The chrony suite is installed by default on Red Hat Enterprise Linux. To ensure that it is, run the
+following command as root:
+# dnf install chrony
+The default location for the chrony daemon is /usr/sbin/chronyd. The command line utility will
+be installed to /usr/bin/chronyc.
+2. To check the status of chronyd, issue the following command:
+$ systemctl status chronyd
+chronyd.service - NTP client/server
+ Loaded: loaded (/usr/lib/systemd/system/chronyd.service; enabled)
+ Active: active (running) since Wed 2013-06-12 22:23:16 CEST; 11h ago
+3. To start chronyd, issue the following command as root:
+# systemctl start chronyd
+To ensure chronyd starts automatically at system start, issue the following command as root:
+# systemctl enable chronyd
+Red Hat Enterprise Linux 9 Configuring basic system settings
+92
+
+4. To stop chronyd, issue the following command as root:
+# systemctl stop chronyd
+To prevent chronyd from starting automatically at system start, issue the following command
+as root:
+# systemctl disable chronyd
+11.3.2. Checking if chrony is synchronized
+You can check if chrony is synchronized with the use of the tracking, sources, and sourcestats
+commands.
+Procedure
+1. To check chrony tracking, enter:
+$ chronyc tracking
+Reference ID : CB00710F (ntp-server.example.net)
+Stratum : 3
+Ref time (UTC) : Fri Jan 27 09:49:17 2017
+System time : 0.000006523 seconds slow of NTP time
+Last offset : -0.000006747 seconds
+RMS offset : 0.000035822 seconds
+Frequency : 3.225 ppm slow
+Residual freq : 0.000 ppm
+Skew : 0.129 ppm
+Root delay : 0.013639022 seconds
+Root dispersion : 0.001100737 seconds
+Update interval : 64.2 seconds
+Leap status : Normal
+2. The chronyc sources command displays information about the current time sources that 
+chronyd is accessing.
+$ chronyc sources
+ 210 Number of sources = 3
+MS Name/IP address Stratum Poll Reach LastRx Last sample
+=========================================================================
+====
+#* GPS0 0 4 377 11 -479ns[ -621ns] /- 134ns
+^? a.b.c 2 6 377 23 -923us[ -924us] +/- 43ms
+^ d.e.f 1 6 377 21 -2629us[-2619us] +/- 86ms
+You can specify the optional -v argument to print more verbose information. In this case, extra
+caption lines are shown as a reminder of the meanings of the columns.
+3. The sourcestats command displays information about the drift rate and offset estimation
+process for each of the sources currently being examined by chronyd. To check chrony source
+statistics, issue the following command:
+$ chronyc sourcestats
+CHAPTER 11. CONFIGURING TIME SYNCHRONIZATION
+93

@@ -1,0 +1,4 @@
+[
+{"instruction":"Our AWS bill shows rising public IPv4 address charges for EC2. What can we do to use fewer of them?","response":"Put the instances behind an elastic load balancer and disable Auto-assign public IP on their primary network interface, since a load balancer needs just one public IPv4 address. You can also use EC2 Instance Connect Endpoint instead of a NAT gateway for SSH-only access, use AWS PrivateLink, or bring your own IP range.","question_type":"procedural"},
+{"instruction":"Which EC2 instance types can't use IPv6, and under what conditions does an instance get an IPv6 address?","response":"Every instance type supports IPv6 except C1, M1, M2, M3 and T1. An instance gets an address when an IPv6 CIDR block is associated with its VPC and subnet and either the subnet auto-assigns one, or you assign one at launch, to the primary interface afterward, or via an interface attached later in the same subnet.","question_type":"factual"}
+]

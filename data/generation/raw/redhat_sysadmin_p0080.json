@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "When should I use systemctl restart, try-restart or reload for a service on RHEL 9?",
+  "response": "restart stops and starts the unit again, starting it even if it was not running, whereas try-restart acts only when the service is already running. reload re-reads the configuration without interrupting the service, but services lacking support ignore it, in which case reload-or-restart is the alternative.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "I ran systemctl enable on a RHEL 9 service but it still won't start, and I think it was masked earlier. What should I do?",
+  "response": "Check with systemctl status <unit>, and if it is masked run systemctl unmask <unit> before systemctl enable <unit>. Masking makes a service unusable, even manually, until unmasked; adding --now to enable also starts it immediately.",
+  "question_type": "troubleshooting"
+ }
+]

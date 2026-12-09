@@ -1,0 +1,222 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 2340, 2341, 2342
+TEXT:
+Chapter 51. System Catalogs
+The system catalogs are the place where a relational database management system stores schema
+metadata, such as information about tables and columns, and internal bookkeeping information.
+PostgreSQL's system catalogs are regular tables. You can drop and recreate the tables, add columns,
+insert and update values, and severely mess up your system that way. Normally, one should not change
+the system catalogs by hand, there are normally SQL commands to do that. (For example, CREATE
+DATABASE inserts a row into the pg_database catalog — and actually creates the database on
+disk.) There are some exceptions for particularly esoteric operations, but many of those have been
+made available as SQL commands over time, and so the need for direct manipulation of the system
+catalogs is ever decreasing.
+51.1. Overview
+Table 51.1 lists the system catalogs. More detailed documentation of each catalog follows below.
+Most system catalogs are copied from the template database during database creation and are thereafter
+database-specific. A few catalogs are physically shared across all databases in a cluster; these are noted
+in the descriptions of the individual catalogs.
+Table 51.1. System Catalogs
+Catalog Name
+Purpose
+pg_aggregate
+aggregate functions
+pg_am
+relation access methods
+pg_amop
+access method operators
+pg_amproc
+access method support functions
+pg_attrdef
+column default values
+pg_attribute
+table columns (“attributes”)
+pg_authid
+authorization identifiers (roles)
+pg_auth_members
+authorization identifier membership
+relationships
+pg_cast
+casts (data type conversions)
+pg_class
+tables, indexes, sequences, views (“relations”)
+pg_collation
+collations (locale information)
+pg_constraint
+check constraints, unique constraints, primary
+key constraints, foreign key constraints
+pg_conversion
+encoding conversion information
+pg_database
+databases within this database cluster
+pg_db_role_setting
+per-role and per-database settings
+pg_default_acl
+default privileges for object types
+pg_depend
+dependencies between database objects
+pg_description
+descriptions or comments on database objects
+pg_enum
+enum label and value definitions
+pg_event_trigger
+event triggers
+pg_extension
+installed extensions
+pg_foreign_data_wrapper
+foreign-data wrapper definitions
+pg_foreign_server
+foreign server definitions
+2321
+
+System Catalogs
+Catalog Name
+Purpose
+pg_foreign_table
+additional foreign table information
+pg_index
+additional index information
+pg_inherits
+table inheritance hierarchy
+pg_init_privs
+object initial privileges
+pg_language
+languages for writing functions
+pg_largeobject
+data pages for large objects
+pg_largeobject_metadata
+metadata for large objects
+pg_namespace
+schemas
+pg_opclass
+access method operator classes
+pg_operator
+operators
+pg_opfamily
+access method operator families
+pg_parameter_acl
+configuration parameters for which privileges
+have been granted
+pg_partitioned_table
+information about partition key of tables
+pg_policy
+row-security policies
+pg_proc
+functions and procedures
+pg_publication
+publications for logical replication
+pg_publication_namespace
+schema to publication mapping
+pg_publication_rel
+relation to publication mapping
+pg_range
+information about range types
+pg_replication_origin
+registered replication origins
+pg_rewrite
+query rewrite rules
+pg_seclabel
+security labels on database objects
+pg_sequence
+information about sequences
+pg_shdepend
+dependencies on shared objects
+pg_shdescription
+comments on shared objects
+pg_shseclabel
+security labels on shared database objects
+pg_statistic
+planner statistics
+pg_statistic_ext
+extended planner statistics (definition)
+pg_statistic_ext_data
+extended planner statistics (built statistics)
+pg_subscription
+logical replication subscriptions
+pg_subscription_rel
+relation state for subscriptions
+pg_tablespace
+tablespaces within this database cluster
+pg_transform
+transforms (data type to procedural language
+conversions)
+pg_trigger
+triggers
+pg_ts_config
+text search configurations
+pg_ts_config_map
+text search configurations' token mappings
+pg_ts_dict
+text search dictionaries
+pg_ts_parser
+text search parsers
+pg_ts_template
+text search templates
+2322
+
+System Catalogs
+Catalog Name
+Purpose
+pg_type
+data types
+pg_user_mapping
+mappings of users to foreign servers
+51.2. pg_aggregate
+The catalog pg_aggregate stores information about aggregate functions. An aggregate function is
+a function that operates on a set of values (typically one column from each row that matches a query
+condition) and returns a single value computed from all these values. Typical aggregate functions are
+sum, count, and max. Each entry in pg_aggregate is an extension of an entry in pg_proc. The
+pg_proc entry carries the aggregate's name, input and output data types, and other information that
+is similar to ordinary functions.
+Table 51.2. pg_aggregate Columns
+Column Type
+Description
+aggfnoid regproc (references pg_proc.oid)
+pg_proc OID of the aggregate function
+aggkind char
+Aggregate kind: n for “normal” aggregates, o for “ordered-set” aggregates, or h for
+“hypothetical-set” aggregates
+aggnumdirectargs int2
+Number of direct (non-aggregated) arguments of an ordered-set or hypothetical-set
+aggregate, counting a variadic array as one argument. If equal to pronargs, the
+aggregate must be variadic and the variadic array describes the aggregated arguments as
+well as the final direct arguments. Always zero for normal aggregates.
+aggtransfn regproc (references pg_proc.oid)
+Transition function
+aggfinalfn regproc (references pg_proc.oid)
+Final function (zero if none)
+aggcombinefn regproc (references pg_proc.oid)
+Combine function (zero if none)
+aggserialfn regproc (references pg_proc.oid)
+Serialization function (zero if none)
+aggdeserialfn regproc (references pg_proc.oid)
+Deserialization function (zero if none)
+aggmtransfn regproc (references pg_proc.oid)
+Forward transition function for moving-aggregate mode (zero if none)
+aggminvtransfn regproc (references pg_proc.oid)
+Inverse transition function for moving-aggregate mode (zero if none)
+aggmfinalfn regproc (references pg_proc.oid)
+Final function for moving-aggregate mode (zero if none)
+aggfinalextra bool
+True to pass extra dummy arguments to aggfinalfn
+aggmfinalextra bool
+True to pass extra dummy arguments to aggmfinalfn
+aggfinalmodify char
+Whether aggfinalfn modifies the transition state value: r if it is read-only, s if the
+aggtransfn cannot be applied after the aggfinalfn, or w if it writes on the value
+aggmfinalmodify char
+2323

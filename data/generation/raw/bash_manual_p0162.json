@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "I'm typing a long, messy command in Bash and want to fix it in a proper editor before running it. Is there a shortcut for that?",
+  "response": "Press C-x C-e, which is the edit-and-execute-command function: it opens the current command line in an editor and then runs the result as shell commands. Bash tries $VISUAL first, then $EDITOR, and finally emacs.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "When I press Tab for a command with a custom completion defined, in what order does Bash look for a compspec?",
+  "response": "Bash first identifies the command name and uses its compspec if one exists, or the -E one for an empty line. For a full pathname it tries the full path and then the part after the last slash, and failing those it falls back to the -D default compspec, and lastly tries alias expansion on the command word.",
+  "question_type": "conceptual"
+ }
+]

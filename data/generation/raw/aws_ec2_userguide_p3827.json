@@ -1,0 +1,4 @@
+[
+{"instruction":"My EC2 instance has been sitting in the shutting-down state for far too long. What might cause this and how can I force it to end?","response":"Delays usually come from shutdown scripts still running or a problem with the underlying host, and after several hours Amazon EC2 forcibly terminates it anyway. You can force terminate sooner using Instance state > Force terminate instance in the console (available when the state is stopping) or the AWS CLI, optionally skipping the OS shutdown.","question_type":"troubleshooting"},
+{"instruction":"Using the AWS CLI, how do I build a replacement for a stuck EC2 instance without rebooting it?","response":"Create an AMI from the stuck instance with create-image and the --no-reboot option, then start a new instance from that AMI using run-instances and verify that it works. Optionally finish by running terminate-instances against the stuck one.","question_type":"procedural"}
+]

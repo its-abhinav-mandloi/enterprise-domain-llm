@@ -1,0 +1,188 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 997, 998, 999
+TEXT:
+Chapter 7: Built-in Functions Provided by GCC
+987
+void __builtin_mma_pmdmxvf16gerx2 (__dmr1024 *, __vector_pair, vec_t, uint8, uint4, uint2);
+void __builtin_mma_pmdmxvf16gerx2pp (__dmr1024 *, __vector_pair, vec_t, uint8, uint4, uint2);
+void __builtin_mma_pmdmxvf16gerx2pn (__dmr1024 *, __vector_pair, vec_t, uint8, uint4, uint2);
+void __builtin_mma_pmdmxvf16gerx2np (__dmr1024 *, __vector_pair, vec_t, uint8, uint4, uint2);
+void __builtin_mma_pmdmxvf16gerx2nn (__dmr1024 *, __vector_pair, vec_t, uint8, uint4, uint2);
+7.13.28 PowerPC Dense Math Facility Built-in Functions
+A future PowerPC processor may provide Dense Math Facility (DMF) instructions. GCC
+provides support for these instructions through the following built-in functions which are
+enabled with the -mdense-math option. The vec t type below is defined to be a normal
+vector unsigned char type. The
+dmr1024 type is a 1024 bit integer type.
+The built-in functions supported are:
+void __builtin_dmsetdmrz (__dmr1024 *);
+void __builtin_dmmr (__dmr1024 *, __dmr1024 *);
+void __builtin_dmxor (__dmr1024 *, __dmr1024 *);
+void __builtin_build_dmr (__dmr1024 *, vec_t, vec_t, vec_t, vec_t, vec_t, vec_t, vec_t, vec_t);
+7.13.29 PRU Built-in Functions
+GCC provides a couple of special builtin functions to aid in utilizing special PRU instruc-
+tions.
+The built-in functions supported are:
+[Built-in Function]
+void __delay_cycles (constant long long cycles)
+This inserts an instruction sequence that takes exactly cycles cycles (between 0 and
+0xffffffff) to complete. The inserted sequence may use jumps, loops, or no-ops, and
+does not interfere with any other instructions. Note that cycles must be a compile-
+time constant integer - that is, you must pass a number, not a variable that may be
+optimized to a constant later. The number of cycles delayed by this builtin is exact.
+[Built-in Function]
+void __halt (void)
+This inserts a HALT instruction to stop processor execution.
+[Built-in Function]
+unsigned int __lmbd (unsigned int wordval, unsigned
+int bitval)
+This inserts LMBD instruction to calculate the left-most bit with value bitval in value
+wordval. Only the least significant bit of bitval is taken into account.
+7.13.30 RISC-V Built-in Functions
+These built-in functions are available for the RISC-V family of processors.
+RISC-V intrinsic headers define macros of the form __riscv_intrinsic_extension with
+the value 1 when GCC supports intrinsics for extension. These macros indicate compiler
+support for the intrinsic API and are independent of whether the corresponding ISA exten-
+sion is enabled for the current compilation unit.
+Include riscv_bitmanip.h for scalar
+bit-manipulation intrinsics, riscv_crypto.h for scalar cryptography intrinsics, riscv_
+vector.h for vector intrinsics, and vendor intrinsic headers for vendor intrinsic extensions.
+[Built-in Function]
+void * __builtin_thread_pointer (void)
+Returns the value that is currently set in the ‘tp’ register.
+
+988
+Using the GNU Compiler Collection (GCC)
+[Built-in Function]
+void __builtin_riscv_pause (void)
+Generates the pause (hint) machine instruction. If the target implements the Zihint-
+pause extension, it indicates that the current hart should be temporarily paused or
+slowed down.
+7.13.31 RISC-V Vector Intrinsics
+GCC supports vector intrinsics as specified in the ratified version 1.0 of the RISC-V
+vector intrinsic specification, which is available from the repository’s release page:
+https://github.com/riscv-non-isa/riscv-rvv-intrinsic-doc/releases/tag/v1.
+0-ratified. All of these functions are declared in the include file riscv_vector.h.
+7.13.32 CORE-V Built-in Functions
+For more information on all CORE-V built-ins, please see https://github.com/
+openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md
+These built-in functions are available for the CORE-V MAC machine architecture.
+For
+more
+information
+on
+CORE-V
+built-ins,
+please
+see
+https://github.com/
+openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.
+md#listing-of-multiply-accumulate-builtins-xcvmac.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_mac (int32_t,
+int32_t, int32_t)
+Generated assembler cv.mac
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_msu (int32_t,
+int32_t, int32_t)
+Generates the cv.msu machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_muluN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.muluN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_mulhhuN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.mulhhuN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_mulsN (int32_t,
+int32_t, uint8_t)
+Generates the cv.mulsN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_mulhhsN (int32_t,
+int32_t, uint8_t)
+Generates the cv.mulhhsN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_muluRN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.muluRN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_mulhhuRN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.mulhhuRN machine instruction.
+
+Chapter 7: Built-in Functions Provided by GCC
+989
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_mulsRN (int32_t,
+int32_t, uint8_t)
+Generates the cv.mulsRN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_mulhhsRN (int32_t,
+int32_t, uint8_t)
+Generates the cv.mulhhsRN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_macuN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.macuN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_machhuN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.machhuN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_macsN (int32_t,
+int32_t, uint8_t)
+Generates the cv.macsN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_machhsN (int32_t,
+int32_t, uint8_t)
+Generates the cv.machhsN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_macuRN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.macuRN machine instruction.
+[Built-in Function]
+uint32_t __builtin_riscv_cv_mac_machhuRN (uint32_t,
+uint32_t, uint8_t)
+Generates the cv.machhuRN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_macsRN (int32_t,
+int32_t, uint8_t)
+Generates the cv.macsRN machine instruction.
+[Built-in Function]
+int32_t __builtin_riscv_cv_mac_machhsRN (int32_t,
+int32_t, uint8_t)
+Generates the cv.machhsRN machine instruction.
+These built-in functions are available for the CORE-V ALU machine architecture.
+For
+more
+information
+on
+CORE-V
+built-ins,
+please
+see
+https://github.com/
+openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.
+md#listing-of-miscellaneous-alu-builtins-xcvalu
+[Built-in Function]
+int __builtin_riscv_cv_alu_slet (int32_t, int32_t)
+Generated assembler cv.slet
+[Built-in Function]
+int __builtin_riscv_cv_alu_sletu (uint32_t,
+uint32_t)
+Generated assembler cv.sletu

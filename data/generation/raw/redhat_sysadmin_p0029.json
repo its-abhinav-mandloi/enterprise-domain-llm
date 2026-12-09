@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "We want our RHEL 9 OpenSSH server to accept only key-based logins. Which changes are needed in sshd_config and afterwards?",
+  "response": "In /etc/ssh/sshd_config set PasswordAuthentication to no and KbdInteractiveAuthentication to no, and confirm PubkeyAuthentication is unset or yes. Test key login first if you are connected remotely, then run systemctl reload sshd to apply the change.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "Users on RHEL 9 are asked for their SSH key passphrase on every single connection. How can the passphrase be cached for the session?",
+  "response": "Use ssh-agent: add eval $(ssh-agent) to ~/.bashrc so the agent starts with each session, and put AddKeysToAgent yes in ~/.ssh/config. The agent then asks for the passphrase only the first time you connect to a host.",
+  "question_type": "troubleshooting"
+ }
+]

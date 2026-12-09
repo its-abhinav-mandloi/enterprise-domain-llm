@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Our Samba PDC on Ubuntu went down and users lost their H: home drive although the BDC still authenticates them. Why?",
+  "response": "If the logon home option points at a directory stored on the PDC, that home drive becomes unreachable whenever the PDC is unavailable, even though the BDC can still log users in. The recommended fix is to keep logon home on a file server separate from both the PDC and the BDC.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "How do I publish a simple guest-accessible Samba share on Ubuntu Server?",
+  "response": "Install samba, edit /etc/samba/smb.conf so [global] has workgroup and security = user, and add a [share] block with path /srv/samba/share, guest ok = yes and read only = no. Then create the folder using mkdir -p, give it to nobody:nogroup with chown, and restart the smbd and nmbd services.",
+  "question_type": "procedural"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What does -fno-keep-inline-dllexport do in GCC for Windows targets?",
+  "response": "By default GCC emits every inline function that carries the dllexport attribute, which can inflate object files. Passing -fno-keep-inline-dllexport makes GCC disregard the attribute on inlined functions, unless -fkeep-inline-functions is in use, in which case they are kept.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "What happens to a global variable marked with the selectany attribute in GCC on Windows?",
+  "response": "It gets link-once semantics, so if the linker meets several definitions of the variable it keeps the first one and drops the rest, and, following Microsoft compiler practice, the linker stays quiet about differing sizes or contents among the copies. Only Microsoft Windows targets provide this attribute.",
+  "question_type": "conceptual"
+ }
+]

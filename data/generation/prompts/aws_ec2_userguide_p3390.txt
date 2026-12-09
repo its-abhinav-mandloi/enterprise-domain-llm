@@ -1,0 +1,125 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 3390, 3391, 3392
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+an entry within ~/.ssh/authorized_keys. When you ﬁrst connect to your Linux instance using 
+SSH, you specify the default user and the private key that corresponds to the public key that is 
+stored on your Linux instance.
+After you connect to your instance, you can change the key pair that is used to access the default 
+system account of your instance by adding a new public key on the instance, or by replacing the 
+public key (deleting the existing public key and adding a new one) on the instance. You can also 
+remove all public keys from an instance.
+You might add or replace a key pair for the following reasons:
+• If a user in your organization requires access to the system user using a separate key pair, you can 
+add the public key to your instance.
+• If someone has a copy of the private key (.pem ﬁle) and you want to prevent them from 
+connecting to your instance (for example, if they've left your organization), you can delete the 
+public key on the instance and replace it with a new one.
+• If you create a Linux AMI from an instance, the public key material is copied from the instance to 
+the AMI. If you launch an instance from the AMI, the new instance includes the public key from 
+the original instance. To prevent someone who has the private key from connecting to the new 
+instance, you can remove the public key from the original instance before creating the AMI.
+Use the following procedures to modify the key pair for the default user, such as ec2-user. For 
+information about adding users to your instance, see the documentation for the operating system 
+on your instance.
+To add or replace a key pair
+1.
+Create a new key pair using the Amazon EC2 console or a third-party tool.
+2.
+Retrieve the public key from your new key pair. For more information, see Retrieve the public 
+key material.
+3.
+Connect to your instance.
+4.
+On the instance, using the text editor of your choice, open the .ssh/authorized_keys ﬁle. 
+Paste the public key information from your new key pair underneath the existing public key 
+information and then save the ﬁle.
+5.
+Disconnect from your instance. Test that you can connect to your instance using the private 
+key ﬁle from the new key pair.
+Add or replace a public key on your Linux instance
+3368
+
+Amazon Elastic Compute Cloud
+User Guide
+6.
+If you're using Auto Scaling, EC2 ﬂeet, or a launch template to launch your instances, check 
+whether the key pair that you're replacing is speciﬁed in your launch template or launch 
+conﬁguration. Otherwise, instance launches will fail.
+7.
+(Optional) If you're replacing an existing key pair, connect to your instance and delete the 
+public key information for the original key pair from the .ssh/authorized_keys ﬁle.
+To remove a public key from an instance
+1.
+Connect to your instance.
+2.
+Using a text editor of your choice, open the .ssh/authorized_keys ﬁle on the instance. 
+Delete the public key information, and then save the ﬁle.
+Warning
+If you remove all the public keys from an instance and disconnect from the instance, you 
+can't connect to the instance again unless you've conﬁgured an alternate way to log in.
+Verify the ﬁngerprint of your key pair
+To verify the ﬁngerprint of your key pair, compare the ﬁngerprint displayed on the Key pairs page 
+in the Amazon EC2 console, or returned by the describe-key-pairs command, with the ﬁngerprint 
+that you generate using the private key on your local computer. These ﬁngerprints should match.
+When Amazon EC2 calculates a ﬁngerprint, Amazon EC2 might append padding to the ﬁngerprint 
+with = characters. Other tools, such as ssh-keygen, might omit this padding.
+If you're trying to verify the ﬁngerprint of your Linux EC2 instance, not the ﬁngerprint of your key 
+pair, see Get the instance ﬁngerprint.
+How the ﬁngerprints are calculated
+Amazon EC2 uses diﬀerent hash functions to calculate the ﬁngerprints for RSA and ED25519 
+key pairs. Furthermore, for RSA key pairs, Amazon EC2 calculates the ﬁngerprints diﬀerently 
+using diﬀerent hash functions depending on whether the key pair was created by Amazon EC2 or 
+imported to Amazon EC2.
+Verify the ﬁngerprint
+3369
+
+Amazon Elastic Compute Cloud
+User Guide
+The following table lists the hash functions that are used to calculate the ﬁngerprints for RSA and 
+ED25519 key pairs that are created by Amazon EC2 and imported to Amazon EC2.
+(Linux instances) Hash functions used to calculate ﬁngerprints
+Key pair source
+RSA key pairs (Windows and 
+Linux)
+ED25519 key pairs (Linux)
+Created by Amazon EC2
+SHA-1
+SHA-256
+Imported to Amazon EC2
+MD5¹
+SHA-256
+¹ If you import a public RSA key to Amazon EC2, the ﬁngerprint is calculated using an MD5 hash 
+function. This is true regardless of how you created the key pair, for example, by using a third-party 
+tool or by generating a new public key from an existing private key created using Amazon EC2.
+When using the same key pair in diﬀerent Regions
+If you plan to use the same key pair to connect to instances in diﬀerent AWS Regions, you must 
+import the public key to all of the Regions in which you'll use it. If you use Amazon EC2 to create 
+the key pair, you can Retrieve the public key material so that you can import the public key to the 
+other Regions.
+Note
+• If you create an RSA key pair using Amazon EC2, and then you generate a public 
+key from the Amazon EC2 private key, the imported public keys will have a diﬀerent 
+ﬁngerprint than the original public key. This is because the ﬁngerprint of the original 
+RSA key created using Amazon EC2 is calculated using a SHA-1 hash function, while the 
+ﬁngerprint of the imported RSA keys is calculated using an MD5 hash function.
+• For ED25519 key pairs, the ﬁngerprints will be same regardless of whether they’re 
+created by Amazon EC2 or imported to Amazon EC2, because the same SHA-256 hash 
+function is used to calculate the ﬁngerprint.
+Verify the ﬁngerprint
+3370

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "On ARC V2 processors, which values does GCC accept for -mrgf-banked-regs and what is it for?",
+  "response": "The option gives the number of registers duplicated in the second register bank when a fast interrupt is entered, and it accepts only 4, 8, 16 or 32. Fast interrupts are those at the highest priority level P0, which save just the PC and STATUS32 registers to avoid memory traffic.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "For ARC targets, how do GCC's -mlong-calls and -mmedium-calls differ?",
+  "response": "-mlong-calls emits register-indirect calls so the entire 32-bit address range is reachable. -mmedium-calls instead keeps calls within at least a 25-bit range by suppressing conditional execution of calls (which would limit it to 21 bits), and it is the default in toolchains targeting arc-linux-uclibc or arceb-linux-uclibc.",
+  "question_type": "comparative"
+ }
+]

@@ -1,0 +1,169 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 274, 275, 276
+TEXT:
+Although the National Weather Service is a United States government agency there are weather stations
+available world wide. However, local weather information for all locations outside the U.S. may not be
+available.
+• Create /usr/local/bin/local−weather, a simple shell script to use weather with your local ICAO indi-
+cator:
+#!/bin /sh
+#
+#
+# Prints
+the
+l o c a l
+weather
+information
+f or
+the MOTD.
+#
+#
+# Replace KINT with your
+l o c a l
+weather
+station .
+# Local
+s t a t i o n s
+can be found
+here :
+http ://www. weather . gov/ tg / s i t e l o c .
+shtml
+echo
+weather KINT
+echo
+• Make the script executable:
+sudo chmod 755 / usr / l o c a l / bin / local −weather
+• Next, create a symlink to /etc/update−motd.d/98−local−weather:
+sudo
+ln −s / usr / l o c a l / bin / local −weather / etc /update−motd . d/98−local −
+weather
+• Finally, exit the server and re-login to view the new MOTD.
+You should now be greeted with some useful information, and some information about the local weather that
+may not be quite so useful. Hopefully the local-weather example demonstrates the flexibility of pam_motd.
+Resources
+• See the update-motd man page for more options available to update-motd.
+• The Debian Package of the Day weather article has more details about using the weatherutility.
+Puppet
+Puppet is a cross platform framework enabling system administrators to perform common tasks using code.
+The code can do a variety of tasks from installing new software, to checking file permissions, or updating
+user accounts. Puppet is great not only during the initial installation of a system, but also throughout the
+system’s entire life cycle. In most circumstances puppet will be used in a client/server configuration.
+This section will cover installing and configuring Puppet in a client/server configuration. This simple example
+will demonstrate how to install Apache using Puppet.
+275
+
+Preconfiguration
+Prior to configuring puppet you may want to add a DNS CNAME record for puppet.example.com, where
+example.com is your domain. By default Puppet clients check DNS for puppet.example.com as the puppet
+server name, or Puppet Master. See Domain Name Server for more details.
+If you do not wish to use DNS, you can add entries to the server and client /etc/hosts file. For example, in
+the Puppet server’s /etc/hosts file add:
+1 2 7 . 0 . 0 . 1
+l o c a l h o s t . localdomain
+l o c a l h o s t
+puppet
+192.168.1.17
+puppetclient . example . com puppetclient
+On each Puppet client, add an entry for the server:
+192.168.1.16
+puppetmaster . example . com puppetmaster puppet
+Note
+Replace the example IP addresses and domain names above with your actual server and client
+addresses and domain names.
+Installation
+To install Puppet, in a terminal on the server enter:
+sudo apt
+i n s t a l l
+puppetmaster
+On the client machine, or machines, enter:
+sudo apt
+i n s t a l l
+puppet
+Configuration
+Create a folder path for the apache2 class:
+sudo mkdir −p / etc /puppet/modules/apache2/ manifests
+Now setup some resources for apache2. Create a file /etc/puppet/modules/apache2/manifests/init.pp con-
+taining the following:
+c l a s s
+apache2 {
+package {
+’ apache2 ’ :
+ensure => i n s t a l l e d ,
+}
+s e r v i c e
+{
+’ apache2 ’ :
+ensure
+=> true ,
+enable
+=> true ,
+require => Package [ ’ apache2 ’ ] ,
+}
+}
+Next, create a node file /etc/puppet/code/environments/production/manifests/site.pp with:
+node
+’ puppetclient . example . com ’
+{
+include
+apache2
+}
+276
+
+Note
+Replace puppetclient .example.com with your actual Puppet client’s host name.
+The final step for this simple Puppet server is to restart the daemon:
+sudo
+systemctl
+r e s t a r t
+puppetmaster . s e r v i c e
+Now everything is configured on the Puppet server, it is time to configure the client.
+First, configure the Puppet agent daemon to start. Edit /etc/default/puppet, changing START to yes:
+START=yes
+Then start the service:
+sudo
+systemctl
+s t a r t
+puppet . s e r v i c e
+View the client cert fingerprint
+sudo puppet agent −−f i n g e r p r i n t
+Back on the Puppet server, view pending certificate signing requests:
+sudo puppet
+cert
+l i s t
+On the Puppet server, verify the fingerprint of the client and sign puppetclient’s cert:
+sudo puppet
+cert
+sign
+puppetclient . example . com
+On the Puppet client, run the puppet agent manually in the foreground. This step isn’t strictly speaking
+necessary, but it is the best way to test and debug the puppet service.
+sudo puppet agent −−t e s t
+Check /var/log/syslog on both hosts for any errors with the configuration. If all goes well the apache2
+package and it’s dependencies will be installed on the Puppet client.
+Note
+This example is very simple, and does not highlight many of Puppet’s features and benefits. For
+more information see Resources.
+Resources
+• See the Official Puppet Documentation web site.
+• See the Puppet forge, online repository of puppet modules.
+• Also see Pro Puppet.
+Monitoring
+Overview
+The monitoring of essential servers and services is an important part of system administration. Most net-
+work services are monitored for performance, availability, or both. This section will cover installation and
+configuration of Nagios for availability monitoring, and Munin for performance monitoring.
+277

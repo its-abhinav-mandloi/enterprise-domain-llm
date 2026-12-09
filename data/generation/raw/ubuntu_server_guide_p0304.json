@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How does the Ubuntu server installer place the bootloader differently for UEFI versus legacy BIOS on amd64?",
+  "response": "In legacy mode grub is written to the start of every disk chosen as a boot device, which needs a small unformatted partition that the installer creates automatically. In UEFI mode the installer creates a 512MiB EFI System Partition on the disk and installs grub there, and one ESP must be mounted at /boot/efi.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "The Ubuntu server installer won't let me split a partition or set custom RAID or LVM parameters. Is there a workaround?",
+  "response": "Right, the installer cannot edit partition tables, and it makes every logical volume linear and every MD RAID device use the default 1.2 metadata. To get around both limits, switch to a shell, use ordinary commands to change the partition table or build the LV or RAID as you want, then select the results as mount points in the installer.",
+  "question_type": "troubleshooting"
+ }
+]

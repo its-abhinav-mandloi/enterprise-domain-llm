@@ -1,0 +1,121 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 721, 722, 723
+TEXT:
+Server Configuration
+transaction unless pg_stat_clear_snapshot() is called. When set to snapshot, the
+first statistics access caches all statistics accessible in the current database, until the end of the
+transaction unless pg_stat_clear_snapshot() is called. Changing this parameter in a
+transaction discards the statistics snapshot. The default is cache.
+Note
+none is most suitable for monitoring systems. If values are only accessed once, it is the
+most efficient. cache ensures repeat accesses yield the same values, which is important
+for queries involving e.g. self-joins. snapshot can be useful when interactively
+inspecting statistics, but has higher overhead, particularly if many database objects exist.
+19.9.2. Statistics Monitoring
+compute_query_id (enum) 
+Enables in-core computation of a query identifier. Query identifiers can be displayed in the
+pg_stat_activity view, using EXPLAIN, or emitted in the log if configured via the
+log_line_prefix parameter. The pg_stat_statements extension also requires a query identifier
+to be computed. Note that an external module can alternatively be used if the in-core query
+identifier computation method is not acceptable. In this case, in-core computation must be always
+disabled. Valid values are off (always disabled), on (always enabled), auto, which lets modules
+such as pg_stat_statements automatically enable it, and regress which has the same effect as
+auto, except that the query identifier is not shown in the EXPLAIN output in order to facilitate
+automated regression testing. The default is auto.
+Note
+To ensure that only one query identifier is calculated and displayed, extensions that
+calculate query identifiers should throw an error if a query identifier has already been
+computed.
+log_statement_stats (boolean) 
+log_parser_stats (boolean) 
+log_planner_stats (boolean) 
+log_executor_stats (boolean) 
+For each query, output performance statistics of the respective module to the server log. This
+is a crude profiling instrument, similar to the Unix getrusage() operating system facility.
+log_statement_stats reports total statement statistics, while the others report per-module
+statistics. log_statement_stats cannot be enabled together with any of the per-module
+options. All of these options are disabled by default. Only superusers and users with the
+appropriate SET privilege can change these settings.
+19.10. Automatic Vacuuming
+These settings control the behavior of the autovacuum feature. Refer to Section 24.1.6 for more
+information. Note that many of these settings can be overridden on a per-table basis; see Storage
+Parameters.
+autovacuum (boolean) 
+Controls whether the server should run the autovacuum launcher daemon. This is on by default;
+however, track_counts must also be enabled for autovacuum to work. This parameter can only
+685
+
+Server Configuration
+be set in the postgresql.conf file or on the server command line; however, autovacuuming
+can be disabled for individual tables by changing table storage parameters.
+Note that even when this parameter is disabled, the system will launch autovacuum processes if
+necessary to prevent transaction ID wraparound. See Section 24.1.5 for more information.
+autovacuum_max_workers (integer) 
+Specifies the maximum number of autovacuum processes (other than the autovacuum launcher)
+that may be running at any one time. The default is three. This parameter can only be set at server
+start.
+autovacuum_naptime (integer) 
+Specifies the minimum delay between autovacuum runs on any given database. In each round
+the daemon examines the database and issues VACUUM and ANALYZE commands as needed for
+tables in that database. If this value is specified without units, it is taken as seconds. The default
+is one minute (1min). This parameter can only be set in the postgresql.conf file or on the
+server command line.
+autovacuum_vacuum_threshold (integer) 
+Specifies the minimum number of updated or deleted tuples needed to trigger a VACUUM in any
+one table. The default is 50 tuples. This parameter can only be set in the postgresql.conf
+file or on the server command line; but the setting can be overridden for individual tables by
+changing table storage parameters.
+autovacuum_vacuum_insert_threshold (integer) 
+Specifies the number of inserted tuples needed to trigger a VACUUM in any one table. The default
+is 1000 tuples. If -1 is specified, autovacuum will not trigger a VACUUM operation on any tables
+based on the number of inserts. This parameter can only be set in the postgresql.conf file
+or on the server command line; but the setting can be overridden for individual tables by changing
+table storage parameters.
+autovacuum_analyze_threshold (integer) 
+Specifies the minimum number of inserted, updated or deleted tuples needed to trigger an
+ANALYZE in any one table. The default is 50 tuples. This parameter can only be set in the
+postgresql.conf file or on the server command line; but the setting can be overridden for
+individual tables by changing table storage parameters.
+autovacuum_vacuum_scale_factor (floating point) 
+Specifies a fraction of the table size to add to autovacuum_vacuum_threshold when
+deciding whether to trigger a VACUUM. The default is 0.2 (20% of table size). This parameter can
+only be set in the postgresql.conf file or on the server command line; but the setting can
+be overridden for individual tables by changing table storage parameters.
+autovacuum_vacuum_insert_scale_factor (floating point) 
+Specifies a fraction of the table size to add to autovacuum_vacuum_insert_threshold
+when deciding whether to trigger a VACUUM. The default is 0.2 (20% of table size). This parameter
+can only be set in the postgresql.conf file or on the server command line; but the setting
+can be overridden for individual tables by changing table storage parameters.
+autovacuum_analyze_scale_factor (floating point) 
+Specifies a fraction of the table size to add to autovacuum_analyze_threshold when
+deciding whether to trigger an ANALYZE. The default is 0.1 (10% of table size). This parameter
+can only be set in the postgresql.conf file or on the server command line; but the setting
+can be overridden for individual tables by changing table storage parameters.
+686
+
+Server Configuration
+autovacuum_freeze_max_age (integer) 
+Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field
+can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the
+table. Note that the system will launch autovacuum processes to prevent wraparound even when
+autovacuum is otherwise disabled.
+Vacuum also allows removal of old files from the pg_xact subdirectory, which is why the
+default is a relatively low 200 million transactions. This parameter can only be set at server start,
+but the setting can be reduced for individual tables by changing table storage parameters. For
+more information see Section 24.1.5.
+autovacuum_multixact_freeze_max_age (integer) 
+Specifies the maximum age (in multixacts) th

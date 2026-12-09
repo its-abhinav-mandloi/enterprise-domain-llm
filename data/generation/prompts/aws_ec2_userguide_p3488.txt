@@ -1,0 +1,115 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 3488, 3489, 3490
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Enable instance store swap volume for M1 and C1 EC2 instances
+Note
+This topic applies to c1.medium and m1.small Linux instances only.
+The c1.medium and m1.small instance types have a limited amount of physical memory. 
+Therefore, they are given a 900 MiB swap volume at launch time to act as virtual memory, or
+swap space, for the Linux system. Swap space in Linux can be used when a system requires more 
+memory than it has been physically allocated. When swap space is enabled, Linux systems can 
+swap infrequently used memory pages from physical memory to swap space (either a dedicated 
+partition or a swap ﬁle in an existing ﬁle system) and free up that space for memory pages that 
+require high-speed access.
+Note
+• Using swap space for memory paging is not as fast or eﬃcient as using RAM. If your 
+workload is regularly paging memory into swap space, you should consider migrating to 
+a larger instance type with more RAM. For more information, see Amazon EC2 instance 
+type changes.
+• Although the Linux kernel sees this swap space as a partition on the root volume, it is 
+actually a separate instance store volume, regardless of your root volume type.
+Amazon Linux automatically enables and uses this swap space, but your AMI may require some 
+additional steps to recognize and use this swap space. To see if your instance is using swap space, 
+you can use the swapon -s command.
+[ec2-user ~]$ swapon -s
+Filename Type Size Used Priority
+/dev/xvda3 partition 917500 0 -1
+The above instance has a 900 MiB swap volume attached and enabled. If you don't see a swap 
+volume listed with this command, you may need to enable swap space for the device. Check your 
+available disks using the lsblk command.
+[ec2-user ~]$ lsblk
+Enable swap volume for M1 and C1 instances
+3466
+
+Amazon Elastic Compute Cloud
+User Guide
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+xvda1 202:1 0 8G 0 disk /
+xvda3 202:3 0 896M 0 disk
+Here, the swap volume xvda3 is available to the instance, but it is not enabled (notice that the
+MOUNTPOINT ﬁeld is empty). You can enable the swap volume with the swapon command.
+Note
+You must prepend /dev/ to the device name listed by lsblk. Your device may be named 
+diﬀerently, such as sda3, sde3, or xvde3. Use the device name for your system in the 
+command below.
+[ec2-user ~]$ sudo swapon /dev/xvda3
+Now the swap space should show up in lsblk and swapon -s output.
+[ec2-user ~]$ lsblk
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+xvda1 202:1 0 8G 0 disk /
+xvda3 202:3 0 896M 0 disk [SWAP]
+[ec2-user ~]$ swapon -s
+Filename Type Size Used Priority
+/dev/xvda3 partition 917500 0 -1
+You also need to edit your /etc/fstab ﬁle so that this swap space is automatically enabled at 
+every system boot.
+[ec2-user ~]$ sudo vim /etc/fstab
+Append the following line to your /etc/fstab ﬁle (using the swap device name for your system):
+/dev/xvda3 none swap sw 0 0
+To use an instance store volume as swap space
+Any instance store volume can be used as swap space. For example, the m3.medium instance type 
+includes a 4 GB SSD instance store volume that is appropriate for swap space. If your instance store 
+Enable swap volume for M1 and C1 instances
+3467
+
+Amazon Elastic Compute Cloud
+User Guide
+volume is much larger (for example, 350 GB), you may consider partitioning the volume with a 
+smaller swap partition of 4-8 GB and the rest for a data volume.
+Note
+This procedure applies only to instance types that support instance storage. For a list of 
+supported instance types, see Instance store volume limits for EC2 instances.
+1.
+List the block devices attached to your instance to get the device name for your instance store 
+volume.
+[ec2-user ~]$ lsblk -p
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+/dev/xvdb 202:16 0 4G 0 disk /media/ephemeral0
+/dev/xvda1 202:1 0 8G 0 disk /
+In this example, the instance store volume is /dev/xvdb. Because this is an Amazon Linux 
+instance, the instance store volume is formatted and mounted at /media/ephemeral0; not 
+all Linux operating systems do this automatically.
+2.
+(Optional) If your instance store volume is mounted (it lists a MOUNTPOINT in the lsblk
+command output), unmount it with the following command.
+[ec2-user ~]$ sudo umount /dev/xvdb
+3.
+Set up a Linux swap area on the device with the mkswap command.
+[ec2-user ~]$ sudo mkswap /dev/xvdb
+mkswap: /dev/xvdb: warning: wiping old ext3 signature.
+Setting up swapspace version 1, size = 4188668 KiB
+no label, UUID=b4f63d28-67ed-46f0-b5e5-6928319e620b
+4.
+Enable the new swap space.
+[ec2-user ~]$ sudo swapon /dev/xvdb
+5.
+Verify that the new swap space is being used.
+[ec2-user ~]$ swapon -s
+Enable swap volume for M1 and C1 instances
+3468

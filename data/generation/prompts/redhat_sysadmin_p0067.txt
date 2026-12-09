@@ -1,0 +1,133 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 67, 68, 69
+TEXT:
+1. Display the current permissions for my-directory:
+$ ls -dl my-directory
+drwxrwx---. 2 username username 4096 Feb 24 18:12 my-directory
+2. Add the read and execute (r-x) access for all users (a):
+$ chmod o+rx my-directory
+3. Verify that the permissions for my-directory and its content were set correctly:
+$ ls -dl my-directory
+drwxrwxr-x. 2 username username 4096 Feb 24 18:12 my-directory
+9.1.5. Changing file permissions using octal values
+You can use the chmod utility with octal values (numbers) to change file permissions for a file or
+directory.
+Procedure
+To change the file permissions for an existing file or directory, use:
+$ chmod octal_value file-name
+Replace file-name with the name of the file or directory. Replace octal_value with an octal value.
+See Base file permissions for more details.
+9.2. MANAGING THE ACCESS CONTROL LIST
+Each file and directory can only have one user owner and one group owner at a time. If you want to grant
+a user permissions to access specific files or directories that belong to a different user or group while
+keeping other files and directories private, you can utilize Linux Access Control Lists (ACLs).
+9.2.1. Setting the Access Control List
+You can use the setfacl utility to set the ACL for a file or directory.
+Prerequisites
+You have the root access.
+Procedure
+To display the current ACL for a particular file or directory, run:
+$ getfacl file-name
+Replace file-name with the name of the file or directory.
+To set the ACL for a file or directory, use:
+Red Hat Enterprise Linux 9 Configuring basic system settings
+66
+
+# setfacl -m u:username:symbolic_value file-name
+Replace username with the name of the user, symbolic_value with a symbolic value, and file-name with
+the name of the file or directory. For more information see the setfacl man page on your system.
+Example 9.7. Modifying permissions for a group project
+The following example describes how to modify permissions for the group-project file owned by the 
+root user that belongs to the root group so that this file is:
+Not executable by anyone.
+The user andrew has the rw- permissions.
+The user susan has the --- permissions.
+Other users have the r-- permissions.
+Procedure
+# setfacl -m u:andrew:rw- group-project
+# setfacl -m u:susan:--- group-project
+Verification
+To verify that the user andrew has the rw- permission, the user susan has the ---
+permission, and other users have the r-- permission, use:
+$ getfacl group-project
+The output returns:
+# file: group-project
+# owner: root
+# group: root
+user:andrew:rw-
+user:susan:---
+group::r--
+mask::rw-
+other::r--
+9.2.2. Interaction between ACLs and standard file permissions
+When you configure an Access Control List (ACL) on a file, the behavior of standard file permission
+tools, such as ls and chmod, changes to accommodate the ACL entries. Understanding this mapping is
+critical to avoid misinterpreting file permissions or unintentionally restricting access.
+9.2.2.1. The ACL mask and the ls command
+When a file has an ACL defined, the ls -l command changes its output in two specific ways:
+1 Th
+l
+i
+() A `` h
+t
+t th
+d
+f th
+i
+i
+t i
+(f
+l
+CHAPTER 9. MANAGING FILE SYSTEM PERMISSIONS
+67
+
+1. The plus sign (): A `` character appears at the end of the permission string (for example, -rw-
+rwxr--+). This indicates that the file has extended security information (an ACL) associated with
+it.
+2. The group permissions mapping: The meaning of the middle triplet of permission bits
+(traditionally the "group" permissions) depends on whether an ACL mask entry exists.
+a. If an ACL mask entry exists, the group bits correspond to the mask permissions.
+b. If no mask entry exists, the group bits correspond to the permissions of the owning group.
+The ACL mask defines the maximum effective permissions for:
+The owning group.
+All named user entries.
+All named group entries.
+This means that when you view a file with ls -l, the "group" column shows the upper limit of permissions
+granted to any user or group other than the file owner and "other".
+9.2.2.2. The behavior of chmod on ACL-enabled files
+The behavior of the chmod command mirrors the mapping used by ls -l:
+If no ACL mask exists: chmod modifies the permissions of the owning group, as it does on
+standard files.
+If an ACL mask exists: chmod modifies the mask permissions, not the owning group
+permissions.
+This has a cascading effect:
+If you lower the permissions of the mask using chmod, you restrict the effective permissions of
+all named users and groups that rely on that mask.
+Even if a specific user is granted rwx in the ACL, if the mask is set to r-- via chmod, that user
+effectively only has read access.
+IMPORTANT
+Do not assume that chmod g-w only affects the owning group of the file. On a file with
+an ACL, this command tightens the mask, potentially blocking write access for specific
+users you previously authorized with setfacl.
+The effect of the ACL mask on permissions
+The following example demonstrates how adding an ACL changes the ls -l output and how chmod
+affects the mask.
+1. Initial state: A file named file1 exists with standard permissions.
+$ ls -l file1
+-rw-rw-r--. 1 root root 0 Jul 3 10:00 file1
+Red Hat Enterprise Linux 9 Configuring basic system settings
+68

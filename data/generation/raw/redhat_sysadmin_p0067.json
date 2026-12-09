@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How can I give one user access to a root-owned file on RHEL 9 without changing its owner or group?",
+  "response": "Use a POSIX ACL as root: setfacl -m u:username:rw- file-name grants that named user specific permissions, and getfacl file-name displays the result. A second setfacl with --- would deny another named user entirely, leaving everyone else on the normal permissions.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "On RHEL 9 I gave a user rwx with setfacl, yet after someone ran chmod g-w the user can only read the file. Why?",
+  "response": "On a file with an ACL, the group bits shown by ls -l and changed by chmod map to the ACL mask rather than to the owning group. Lowering the mask with chmod g-w therefore caps what every named user can effectively do, so the rwx ACL entry is cut down to read access.",
+  "question_type": "conceptual"
+ }
+]

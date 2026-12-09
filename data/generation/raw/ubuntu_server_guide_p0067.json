@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How do I move eth1 over to the igb_uio driver with the DPDK tooling on Ubuntu, and what if the interface is in use?",
+  "response": "Run dpdk-devbind.py --bind=igb_uio eth1, and add --status if you want to view the result. Interfaces that carry routes in the routing table are refused by default, and the --force flag overrides that, but it can cut your network connection so use it with caution.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "For DPDK hugepages on Ubuntu Server, should I choose 1G or 2M pages?",
+  "response": "The /etc/dpdk/dpdk.conf file supports 2M pages, 1G pages or a mix, such as NR_2M_PAGES=1024 with NR_1G_PAGES=4. The 1G pages ease TLB pressure better, but there are reports of them fragmenting inside DPDK memory allocations, and reserving enough free memory for them later in a system's life can be harder.",
+  "question_type": "comparative"
+ }
+]

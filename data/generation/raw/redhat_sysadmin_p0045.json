@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What are the steps on RHEL 9 to set up a shared project directory where every file created automatically belongs to the team's group?",
+  "response": "As root, create the directory with mkdir and the group with groupadd, add members using usermod --append -G, and set the group with chgrp. Then run chmod g+rwxs on the directory so the setgid bit makes new files inherit the directory's group, and check the result with ls -ld.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "I deleted a user on RHEL 9 with userdel and later recreated the same username, but the new account picked up old settings. What did I miss?",
+  "response": "The leftover metadata directory was probably not removed. Besides userdel --remove --selinux-user, you need rm -rf /var/lib/AccountsService/users/user-name, because that directory holds pre-login information and a recreated user otherwise inherits some settings from the removed one.",
+  "question_type": "troubleshooting"
+ }
+]

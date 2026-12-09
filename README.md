@@ -22,23 +22,26 @@ End-to-end enterprise domain-specific LLM adaptation, LoRA/QLoRA fine-tuning, in
 | **Base / Target Model** | `Qwen/Qwen2.5-1.5B-Instruct` (`1,543,714,304` params, 28 layers, 1,536 hidden, 151,936 vocab) |
 | **Speculative Draft Model** | `Qwen/Qwen2.5-0.5B-Instruct` (`494,032,768` params, shared tokenizer) |
 | **Fine-Tuning Adapter** | PEFT Adapter B — Balanced (`r=16, alpha=32, target_modules=["q_proj", "v_proj"], dropout=0.05`) |
-| **Domain Corpus** | 6 official manuals (Ubuntu Server, AWS EC2, RHEL 9, PostgreSQL 17, Bash, GCC) — 9,239 pages, 18,040,053 clean page chars (`18,058,435` on disk) |
-| **Instruction Dataset** | 581 unique, strictly corpus-grounded pairs (`465` train / `116` eval, 80/20 split, `seed=42`) |
+| **Domain Corpus** | 6 official manuals (Ubuntu Server, AWS EC2, RHEL 9, PostgreSQL 17, Bash, GCC) — 9,239 PDF pages extracted → **8,692 clean pages** (16.55M chars) after page-level length/TOC, dedup and language filters |
+| **Instruction Dataset** | **202** LLM-generated, corpus-grounded pairs from **303 distinct corpus pages** (`161` train / `41` eval, stratified 80/20, `seed=42`); all quality gates pass (`results/dataset_quality/new_dataset_audit.md`) |
 | **Local Hardware** | Apple MacBook Air M4 (24 GB Unified Memory, PyTorch MPS) |
-| **CUDA Portability** | Google Colab T4 notebook (`notebooks/assignment_1B_colab_t4.ipynb`) for real `bitsandbytes` 4-bit NF4 QLoRA & Part C3 benchmarks |
+| **Submission notebook** | `notebooks/assignment_1B_colab_t4.ipynb` — runs **every part (A1→C3)** end-to-end on one Colab T4 so all numbers are comparable |
 
 ---
 
-## Verified Empirical Status (Local M4 MPS vs. Pending CUDA T4)
+## Status
 
-- **Part A1 (Corpus Cleaning — Done Locally):** 18,232,885 raw chars → **18,040,053 clean page chars** (`18,058,435` chars on disk with `\n\n` page separators) across 6 `.txt` files in `data/domain_corpus/`; greatest reduction from length filter (`-192,832` chars). *(Note: near-dedup uses 5,000-char prefixes and large-doc `langdetect` samples first 5 pages.)*
-- **Part A2 (Baseline, BF16, Zero System Prompt — Done Locally):** Prompt 1: 19.79 tok/s (7.58s), Prompt 2: 26.69 tok/s (5.62s), Prompt 3: 26.62 tok/s (5.64s); architecture printed from `results/baseline/baseline_outputs.json`.
-- **Part B1 (Instruction Dataset — Done Locally):** 581 clean, deduplicated pairs (~142.7 avg tokens/example), zero truncation or TOC artifacts (`data/instruction_dataset.jsonl`, `train.jsonl`, `eval.jsonl`).
-- **Part B2 (Adapter B Fine-Tuning — BF16 LoRA Done Locally; True 4-bit NF4 QLoRA Pending Colab T4):** Local run trained on MPS in `bfloat16` (`use_4bit_qlora: false`, 2 epochs, 60 steps, `0.141%` trainable params = `2,179,072`). Held-out eval loss dropped **36.8%** (`3.1321` → `2.0723` → `1.9787`). Genuine 4-bit NF4 QLoRA via `bitsandbytes` requires CUDA and is ready in `notebooks/assignment_1B_colab_t4.ipynb`.
-- **Part B3 (Comparative Analysis — Done for Local Adapter; Re-run After Colab QLoRA):** Evidence-backed comparison (`results/evaluation/comparative_analysis.md`) transparently noting raw-prompt baseline vs. chat-template adapter framing and observed command/hallucination differences.
-- **Part C1 (Decoding Strategies, 150 tokens — Done Locally):** 3-prompt empirical means: Greedy (**19.86 tok/s**, 8.01s), Beam Search k=4 (**10.89 tok/s**, 13.84s), Top-K 50 (**15.24 tok/s**, 10.02s), Top-P 0.9 (**18.27 tok/s**, 8.34s), Temp 0.2 (**18.21 tok/s**, 8.31s), Temp 0.7 (**18.87 tok/s**, 8.05s), Temp 1.0 (**17.09 tok/s**, 9.33s).
-- **Part C2 (Speculative Decoding on MPS — Done Locally; CUDA Pending Colab):** `-7.0%` avg throughput delta on MPS (`25.27 → 23.35 tok/s`; Prompt 3 `+5.8%`), 0/3 exact full matches (`54.0` tok avg common prefix), acceptance rate unmeasured locally (`results/speculative/speculative_comparison.md`).
-- **Part C3 (10-Prompt Production Economics — BF16 Measured Locally; 4-bit NF4 Pending Colab T4):** Measured BF16 baseline on MPS: **27.42 tok/s**, **2.90 GB**, **₹35.46 / 1M tokens (T4 @ ₹3.50/hr)**, **₹121.57 / 1M tokens (A100 @ ₹12.00/hr)**. Both 4-bit CUDA configurations are marked `Pending CUDA (Colab T4)` with zero fabricated projections.
+Full matrix: [`submission/rubric_compliance.md`](submission/rubric_compliance.md).
+
+- **Part A1 — done.** Page-level cleaning: 9,239 raw pages → 9,197 (length < 100 chars) → 9,008 (TOC pages) →
+  8,908 (exact + normalised-text dedup) → 8,692 (langdetect on every page). Stats per step in
+  `results/corpus_statistics.json` / `.csv`.
+- **Part B1 — done, spot-check pending.** Dataset rebuilt (old extractive version kept in `data/legacy/`): 202 pairs,
+  161 train / 41 eval (seed 42), all audit gates pass. Manual review sheet: `results/dataset_quality/spot_check_sheet.md`.
+- **Parts A2, B2, B3, C1, C2, C3 — ready, need the T4 run.** The code is in `notebooks/assignment_1B_colab_t4.ipynb`
+  and runs end to end; the real numbers come from running it on a Colab T4.
+- **Legacy:** the old Apple M4 / MPS results are kept only for comparison in `results/legacy_mps/`,
+  `models/legacy_mps_lora_adapter/`, `notebooks/legacy/` and `submission/legacy_mps/` (see `REVIEW_CHANGES.md`).
 
 ---
 
@@ -49,21 +52,25 @@ enterprise-domain-llm/
 ├── configs/                        # YAML configs for model, data, QLoRA, benchmarks
 ├── data/
 │   ├── domain_corpus/              # 6 cleaned domain .txt manuals
-│   ├── instruction_dataset.jsonl   # 581 unique grounded Q&A pairs
-│   ├── train.jsonl                 # 465 training pairs (80%)
-│   └── eval.jsonl                  # 116 evaluation pairs (20%)
+│   ├── instruction_dataset.jsonl   # 202 LLM-generated grounded pairs (303 pages)
+│   ├── train.jsonl                 # 161 training pairs (80%)
+│   ├── eval.jsonl                  # 41 evaluation pairs (20%)
+│   ├── generation/                 # page windows, filled LLM prompts, raw LLM outputs
+│   └── legacy/                     # previous extractive dataset (for comparison)
 ├── docs/                           # Hardware assessment, model selection, architecture, rubric
-├── models/lora_adapter/            # Saved PEFT Adapter B weights & tokenizer
+├── models/lora_adapter/            # Adapter B written by the T4 run (legacy MPS adapter in models/legacy_mps_lora_adapter/)
 ├── notebooks/
-│   ├── assignment_1B_master.ipynb  # Consolidated master notebook (with embedded outputs/charts)
-│   └── assignment_1B_colab_t4.ipynb# Colab T4 CUDA notebook for 4-bit QLoRA & Part C3
+│   ├── legacy/                     # old MPS master notebook (superseded)
+│   └── assignment_1B_colab_t4.ipynb# SUBMISSION notebook: A1→C3 end-to-end on Colab T4
 ├── results/                        # Empirical JSON/CSV/MD metrics & 5 PNG charts
 ├── src/                            # Modular Python package (data, models, training, eval, opt, reporting)
 ├── submission/
-│   ├── assignment_1B.html          # Exported HTML report with outputs & 5 charts
-│   ├── final_report.md             # Consolidated technical report
-│   └── rubric_compliance.md        # Rubric audit matrix
-└── tests/                          # Pytest unit test suite (11/11 passing)
+│   ├── assignment_1B.html          # exported report (made by scripts/finalize_submission.py)
+│   ├── rubric_compliance.md        # rubric status matrix
+│   └── legacy_mps/                 # old MPS HTML and report (superseded)
+├── prompts/                        # exact instruction-generation prompt template
+├── scripts/                        # window selection, dataset build, quality audit, corpus refinement
+└── tests/                          # Pytest unit tests
 ```
 
 ---
@@ -77,10 +84,23 @@ pip install -r requirements.txt
 
 # 2. Run unit tests
 python -m pytest tests/
-
-# 3. Re-execute master notebook & export HTML
-jupyter nbconvert --to notebook --execute --inplace notebooks/assignment_1B_master.ipynb
-jupyter nbconvert --to html notebooks/assignment_1B_master.ipynb --output-dir=submission/ --output=assignment_1B.html
 ```
 
-To run the **CUDA 4-bit `bitsandbytes` QLoRA & Part C3 quantization benchmarks**, upload `notebooks/assignment_1B_colab_t4.ipynb`, `data/train.jsonl`, and `data/eval.jsonl` to Google Colab on a **T4 GPU** runtime, run all cells, and unzip the downloaded archives back into this directory.
+**Submission run (all parts):**
+
+1. Make sure the rebuilt dataset is on the branch the notebook clones (`REPO_BRANCH`, default `main`).
+2. Open `notebooks/assignment_1B_colab_t4.ipynb` in Google Colab with a **T4 GPU** runtime and *Run all*
+   (about 45–60 min). The last cell downloads two zips (results and adapter).
+3. Fill in the ✍️ analysis cells, then download the executed notebook (File > Download > .ipynb).
+4. Run `python scripts/finalize_submission.py <notebook.ipynb> <results.zip> <adapter.zip>`: it checks the run,
+   unpacks `results/` and `models/lora_adapter/`, and exports `submission/assignment_1B.html`.
+5. Update the status column in `submission/rubric_compliance.md`, then commit and push.
+
+**Rebuilding the dataset (Part B1):**
+
+```bash
+python scripts/select_generation_windows.py          # 104 windows x 3 pages, writes filled prompts
+# send each data/generation/prompts/*.txt to the LLM, save the JSON answer to data/generation/raw/<same name>.json
+python scripts/build_instruction_dataset.py          # provenance, filters, stratified 80/20 split (seed 42)
+python scripts/audit_instruction_dataset.py data/instruction_dataset.jsonl --out results/dataset_quality/new_dataset_audit
+```

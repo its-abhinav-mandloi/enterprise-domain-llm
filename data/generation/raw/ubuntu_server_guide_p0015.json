@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "I installed linux-crashdump on Ubuntu Server but kdump doesn't seem to be active yet. What am I missing?",
+  "response": "If the machine has not been rebooted since the linux-crashdump package went in, a reboot is needed so the crashkernel= boot parameter takes effect. If you enabled kdump-tools after a reboot, running kdump-config load is enough, and kdump-config show should report that it is ready to kdump, with dumps landing in /var/crash.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "What steps set up apticron on Ubuntu Server so an admin gets emails about available package updates?",
+  "response": "Install it with sudo apt install apticron, which configures a cron job that mails an administrator the list of packages having updates along with a summary of the changes. Afterwards, edit /etc/apticron/apticron.conf and set the EMAIL value, for example EMAIL=\"root@example.com\".",
+  "question_type": "procedural"
+ }
+]

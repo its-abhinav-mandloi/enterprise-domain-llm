@@ -1,0 +1,4 @@
+[
+{"instruction":"For PostgreSQL full text search, should I index with a separate tsvector column or an expression index?","response":"A separate tsvector column lets queries use the index without naming a text search configuration and is faster, since to_tsvector needn't be recomputed to verify matches. An expression index is simpler to set up and uses less disk space because the tsvector isn't stored explicitly.","question_type":"comparative"},
+{"instruction":"My tsvector built from title, keyword and body columns comes out NULL whenever one field is empty. How should I build it in PostgreSQL?","response":"to_tsvector(NULL) returns NULL, so wrap each possibly-null field in coalesce(field,''). Then label each piece with setweight using A, B, C or D and join the results with the || concatenation operator.","question_type":"troubleshooting"}
+]

@@ -1,0 +1,118 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 84, 85, 86
+TEXT:
+10.2.3. Changing the current target
+On a running system, you can change the target unit in the current boot without reboot. If you switch to
+a different target, systemd starts all services and their dependencies that this target requires, and stops
+all services that the new target does not enable. Manually switching to a different target is only a
+temporary operation. When you reboot the host, systemd boots again into the default target.
+Procedure
+1. Optional: Display the list of targets you can select:
+# systemctl list-units --type target
+NOTE
+You can only isolate targets that have the AllowIsolate=yes option set in the
+unit files.
+2. Change to a different target unit in the current boot:
+# systemctl isolate <name>.target
+Replace <name> with the name of the target unit you want to use in the current boot.
+Example:
+# systemctl isolate multi-user.target
+This command starts the target unit named multi-user and all dependent units, and immediately
+stops all other unit.
+Additional resources
+systemctl(1) man page on your system
+10.2.4. Switching to rescue mode on a running system
+To get a single-user environment for troubleshooting, you can switch a running system to rescue mode.
+In rescue mode, the system mounts local file systems and starts essential services, but it does not
+activate network interfaces.
+Prerequisites
+You have administrative access to the system.
+Procedure
+To enter the rescue mode, change the current target in the current session:
+# systemctl rescue
+CHAPTER 10. MANAGING SYSTEMD
+83
+
+Broadcast message from root@localhost on pts/0 (Fri 2023-03-24 18:23:15 CEST):
+The system is going down to rescue mode NOW!
+NOTE
+To prevent systemd from sending a message, enter the following command with
+the --no-wall command-line option:
+# systemctl --no-wall rescue
+Troubleshooting
+If you cannot enter rescue mode, switch to emergency mode. Emergency mode provides a minimal
+environment. The system mounts the root file system as read-only and starts only a few essential
+services. It does not mount other local file systems or activate network interfaces.
+To enter emergency mode on your running system:
+# systemctl emergency
+10.2.5. Troubleshooting the boot process
+You can select a non-default target at boot time to troubleshoot the boot process. Changing the target
+at boot time affects only a single boot. You can boot to emergency mode, which provides a minimal
+environment for troubleshooting.
+Procedure
+1. Reboot the system, and interrupt the boot loader menu countdown by pressing any key except
+the Enter key, which would initiate a normal boot.
+2. Move the cursor to the kernel entry that you want to start.
+3. Press the E key to edit the current entry.
+4. Move to the end of the line that starts with linux and press Ctrl+E to jump to the end of the line:
+linux ($root)/vmlinuz-5.14.0-70.22.1.e19_0.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet
+5. To select an alternate boot target, append the systemd.unit= parameter to the end of the line
+that starts with linux:
+linux ($root)/vmlinuz-5.14.0-70.22.1.e19_0.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet 
+systemd.unit=<name>.target
+Replace <name> with the name of the target unit you want to use. For example, 
+systemd.unit=rescue.target or systemd.unit=emergency.target.
+6. Press Ctrl+X to boot the system by using these settings.
+Red Hat Enterprise Linux 9 Configuring basic system settings
+84
+
+10.3. SHUTTING DOWN, SUSPENDING, AND HIBERNATING THE
+SYSTEM
+As a system administrator, you can use different power management options to manage power
+consumption, perform a proper shutdown to ensure that all data is saved, or restart the system to apply
+changes and updates.
+10.3.1. System shutdown
+To shut down the system, you can either use the systemctl utility directly, or call this utility through the 
+shutdown command.
+Using the shutdown utility has the following advantages:
+In RHEL 8, you can schedule a shutdown by using the time argument. This also gives users
+warning that a system shutdown has been scheduled.
+10.3.2. Scheduling a system shutdown
+As a system administrator, you can schedule a delayed shutdown to give users time to save their work
+and log off the system. Use the shutdown command to perform the following operations:
+Shut down the system and power off the machine at a certain time:
+# shutdown --poweroff hh:mm
+Where hh:mm is the time in the 24-hour time notation. To prevent new logins, the /run/nologin
+file is created 5 minutes before system shutdown.
+When you use the time argument, you can notify users logged in to the system of the planned
+shutdown by specifying an optional wall message, for example shutdown --poweroff 13:59 
+"Attention. The system will shut down at 13:59".
+Shut down and halt the system after a delay, without powering off the machine:
+# shutdown --halt +m
+Where +m is the delay time in minutes. You can use the now keyword as an alias for +0.
+Cancel a pending shutdown
+# shutdown -c
+Additional resources
+shutdown(8) manual page
+Shutting down the system using the systemctl command
+10.3.3. Shutting down the system using the systemctl command
+As a system administrator, you can shut down the system and power off the machine or shut down and
+halt the system without powering off the machine by using the systemctl command.
+CHAPTER 10. MANAGING SYSTEMD
+85

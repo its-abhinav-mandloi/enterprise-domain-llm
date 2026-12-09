@@ -1,0 +1,4 @@
+[
+{"instruction":"In the Amazon EC2 public certificates listing, which Region codes appear for Israel (Tel Aviv) and Mexico (Central)?","response":"The listing labels Israel (Tel Aviv) with the code il-central-1 and Mexico (Central) with mx-central-1. Each of those Region headings is followed by its own set of certificate blocks, grouped by key type.","question_type":"factual"},
+{"instruction":"What certificate variants are listed under each Region in the Amazon EC2 public certificates section?","response":"Under a Region heading you find separate certificate blocks labelled by key type, such as DSA, RSA and RSA-2048, and each one is wrapped between BEGIN CERTIFICATE and END CERTIFICATE markers.","question_type":"factual"}
+]

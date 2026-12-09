@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "A RHEL 9 server won't boot normally. How can I start it once into rescue or emergency target from the GRUB menu?",
+  "response": "Interrupt the boot loader countdown with any key except Enter, select the kernel entry, press E, and append systemd.unit=rescue.target (or emergency.target) to the end of the line starting with linux. Press Ctrl+X to boot; the change applies to that single boot only.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What is the difference between rescue mode and emergency mode on a running RHEL 9 system?",
+  "response": "Rescue mode (systemctl rescue) mounts local file systems and starts essential services but leaves network interfaces inactive. Emergency mode (systemctl emergency) is more minimal: the root file system is mounted read-only, only a few essential services run, and other local file systems are not mounted.",
+  "question_type": "comparative"
+ }
+]

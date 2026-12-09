@@ -1,0 +1,4 @@
+[
+{"instruction":"What is the procedure for adding a replacement key pair to the default user of a running Linux EC2 instance?","response":"Create the new key pair, retrieve its public key, connect to the instance and paste that public key beneath the existing one in .ssh/authorized_keys, then disconnect and test logging in with the new private key. Check launch templates or configurations for the old key pair, and optionally delete the old public key afterward.","question_type":"procedural"},
+{"instruction":"I deleted every public key from .ssh/authorized_keys on my Linux EC2 instance and now I can't log in again. Why?","response":"With all public keys removed from the instance, no key remains to authenticate you once you disconnect, so you cannot reconnect unless you have set up some other way to log in. Test the new key before removing the old one.","question_type":"troubleshooting"}
+]

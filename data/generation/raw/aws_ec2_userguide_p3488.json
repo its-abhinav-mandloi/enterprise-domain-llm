@@ -1,0 +1,4 @@
+[
+{"instruction":"swapon -s lists nothing on my m1.small Linux instance. How do I turn on the swap volume and make it survive reboots?","response":"Run lsblk to find the unmounted swap device such as xvda3, enable it with sudo swapon /dev/xvda3 (adjusting the device name for your system), and confirm via swapon -s. To keep it active at every boot, append the line /dev/xvda3 none swap sw 0 0 to /etc/fstab.","question_type":"procedural"},
+{"instruction":"Why do c1.medium and m1.small instances come with a swap volume, and is it really part of the root volume?","response":"Those types have limited physical memory, so they get a 900 MiB swap volume at launch to serve as virtual memory. Although the kernel sees it as a partition of the root volume, yet it is a separate instance store volume, and regular heavy paging is a sign you should move to a larger type.","question_type":"conceptual"}
+]

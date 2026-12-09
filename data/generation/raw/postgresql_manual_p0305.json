@@ -1,0 +1,4 @@
+[
+{"instruction":"How do the s and m regex flag letters in PostgreSQL's XQuery-based matching differ from the POSIX ones?","response":"XQuery's s and m flags reproduce what POSIX achieves with its n, p and w flags, yet they differ from POSIX's own s and m flags. In particular, letting the dot match a newline is the default in POSIX but not in XQuery.","question_type":"comparative"},
+{"instruction":"When is it worth using to_date or to_timestamp in PostgreSQL instead of just casting a string?","response":"Those functions exist for input formats that a plain cast cannot convert. For most standard date and time formats, casting the string to the target type works and is far simpler, and the same reasoning applies to to_number with ordinary numeric representations.","question_type":"conceptual"}
+]

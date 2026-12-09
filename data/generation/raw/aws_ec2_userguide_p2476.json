@@ -1,0 +1,4 @@
+[
+{"instruction":"My create-fleet request with InstanceRequirements is rejected when I also include InstanceType and WeightedCapacity. What is wrong?","response":"When InstanceRequirements is part of the fleet configuration, InstanceType and WeightedCapacity have to be left out, because attribute-based selection and explicit instance types or weights cannot both define the fleet. Remember too that EC2 Fleet cannot be created from the console for this.","question_type":"troubleshooting"},
+{"instruction":"How would I set up an EC2 Fleet with the AWS CLI so it picks instance types having 2 to 4 vCPUs and 8 to 16 GiB of memory?","response":"Run aws ec2 create-fleet with --cli-input-json file://file_name.json, where the JSON Overrides hold InstanceRequirements with VCpuCount Min 2 and Max 4, and MemoryMiB Min 8192 and Max 16384. Price protection and the allocation strategy may still exclude some of the matching types.","question_type":"procedural"}
+]

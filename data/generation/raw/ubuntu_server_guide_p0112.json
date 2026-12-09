@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How does LXD relate to LXC on Ubuntu, and why avoid hand-typed classic lxc commands on LXD containers?",
+  "response": "LXC creates and manages containers on one machine and exposes an API, while LXD builds on it to work with remotes that serve images and containers, roughly like QEMU versus libvirt. LXD keeps its own container configuration and conventions, so classic LXC commands should not be used manually on its containers.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "How do I create my first LXD container on Ubuntu Server and get a shell inside it?",
+  "response": "Run lxc launch ubuntu:bionic b1, which downloads the official cloud image, creates a container named b1 and starts it. You can then check it with lxc list or lxc info b1, and open a shell using lxc exec b1 -- bash.",
+  "question_type": "procedural"
+ }
+]

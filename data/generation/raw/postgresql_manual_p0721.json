@@ -1,0 +1,4 @@
+[
+{"instruction":"Which settings and defaults decide when autovacuum fires a VACUUM on a table in PostgreSQL 17?","response":"A VACUUM is triggered once the number of updated or deleted tuples passes autovacuum_vacuum_threshold (default 50 tuples) plus autovacuum_vacuum_scale_factor (default 0.2, meaning 20% of the table size). Both can be overridden for individual tables through storage parameters.","question_type":"factual"},
+{"instruction":"I set autovacuum = off in postgresql.conf, but I still see autovacuum worker processes running. Is that expected?","response":"Yes. Even with autovacuum disabled, PostgreSQL still launches autovacuum processes whenever needed to prevent transaction ID wraparound. Also note that when autovacuum is on, track_counts must be enabled as well or it won't work.","question_type":"troubleshooting"}
+]

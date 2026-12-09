@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "When tracing a script with set -x, how can I keep the trace output apart from the normal error messages?",
+  "response": "Set BASH_XTRACEFD to an integer for an open file descriptor and Bash will write the xtrace output there rather than to standard error. Be careful not to set it to 2 and then unset it, because that closes standard error.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "Which Bash variables tell me what version of the shell I am running?",
+  "response": "BASH_VERSION expands to a string describing the running Bash, for example 5.2.37(3)-release. The readonly array BASH_VERSINFO breaks it down into major version, minor version, patch level, build version, release status such as beta, and the MACHTYPE value.",
+  "question_type": "factual"
+ }
+]

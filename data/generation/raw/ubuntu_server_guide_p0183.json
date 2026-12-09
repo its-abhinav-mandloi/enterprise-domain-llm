@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What is the way to create and password the two Kerberos service accounts in OpenLDAP on Ubuntu?",
+  "response": "Add the uid=kdc-service and uid=kadmin-service entries (objectClass account and simpleSecurityObject) with ldapadd while bound as cn=admin. Then run ldappasswd with the -S option for each DN; it prompts first for the new account password and then for the cn=admin password, and ldapwhoami can confirm the result.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "Why do the Kerberos ACLs on an Ubuntu OpenLDAP server have to be inserted ahead of the final catch-all rule?",
+  "response": "The default rule granting everyone read access to everything sits last, so the new rules covering krbPrincipalKey and the krbContainer subtree must come before it, otherwise they would never limit access. Inserting them shifts the old catch-all rule from {2} to {4}, which you can confirm with sudo slapcat -b cn=config.",
+  "question_type": "conceptual"
+ }
+]

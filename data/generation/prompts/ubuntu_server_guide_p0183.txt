@@ -1,0 +1,260 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 183, 184, 185
+TEXT:
+SASL SSF :
+0
+executing
+’ ldapadd −Y EXTERNAL −H ldapi :/// −f / etc / ldap /schema/ kerberos .
+l d i f ’
+SASL/EXTERNAL authentication
+started
+SASL username :
+gidNumber=0+uidNumber=0,cn=peercred , cn=external , cn=auth
+SASL SSF :
+0
+adding new entry ”cn=kerberos , cn=schema , cn=config ”
+• With the new schema loaded, let’s index an attribute often used in searches:
+$ sudo ldapmodify −Q −Y EXTERNAL −H ldapi :/// <<EOF
+dn :
+olcDatabase={1}mdb, cn=config
+add :
+olcDbIndex
+olcDbIndex :
+krbPrincipalName eq , pres , sub
+EOF
+modifying
+entry ” olcDatabase={1}mdb, cn=config ”
+• Let’s create LDAP entries for the Kerberos administrative entities that will contact the OpenLDAP
+server to perform operations. There are two:
+– ldap_kdc_dn:
+needs to have read rights on the realm container, principal container and
+realm sub-trees.
+If disable_last_success and disable_lockout are not set, however, then
+ldap_kdc_dn needs write access to the kerberos container just like the admin dn below.
+– ldap_kadmind_dn: needs to have read and write rights on the realm container, principal
+container and realm sub-trees
+Here is the command to create these entities:
+$ ldapadd −x −D cn=admin , dc=example , dc=com −W <<EOF
+dn :
+uid=kdc−service , dc=example , dc=com
+uid :
+kdc−s e r v i c e
+objectClass :
+account
+objectClass :
+simpleSecurityObject
+userPassword :
+{CRYPT}x
+d e s c r i p t i o n :
+Account used
+f or
+the
+Kerberos KDC
+dn :
+uid=kadmin−service , dc=example , dc=com
+uid :
+kadmin−s e r v i c e
+objectClass :
+account
+objectClass :
+simpleSecurityObject
+userPassword :
+{CRYPT}x
+d e s c r i p t i o n :
+Account used
+f or
+the
+Kerberos Admin server
+EOF
+Enter LDAP Password :
+adding new entry ” uid=kdc−service , dc=example , dc=com”
+adding new entry ” uid=kadmin−service , dc=example , dc=com”
+Now let’s set a password for them.
+Note that first the tool asks for the password you want for
+the specified user dn, and then for the password of the cn=admin dn:
+$ ldappasswd -x -D
+cn=admin,dc=example,dc=com -W -S uid=kdc-service,dc=example,dc=com New password:
+<–
+password you want for uid-kdc-service Re-enter new password: Enter LDAP Password: <– password
+for the dn specified with the -D option
+Repeat for the uid=kadmin−service dn. These passwords will be needed later.
+You can test these with ldapwhoami:
+184
+
+$ ldapwhoami −x −D uid=kdc−service , dc=example , dc=com −W
+Enter LDAP Password :
+dn : uid=kdc−service , dc=example , dc=com
+• Finally, update the Access Control Lists (ACL). These can be tricky, as it highly depends on what you
+have defined already. By default, the slapd package configures your database with the following ACLs:
+olcAccess :
+{0} to
+a t t r s=userPassword by
+s e l f
+write by anonymous auth by *
+none
+olcAccess :
+{1} to
+a t t r s=shadowLastChange by
+s e l f
+write by * read
+olcAccess :
+{2} to * by * read
+We need to insert new rules before the final to * by * read one, to control access to the Kerberos
+related entries and attributes:
+$ sudo ldapmodify −Q −Y EXTERNAL −H ldapi :/// <<EOF
+dn :
+olcDatabase={1}mdb, cn=config
+add :
+olcAccess
+olcAccess :
+{2} to
+a t t r s=krbPrincipalKey
+by anonymous auth
+by dn . exact=”uid=kdc−service , dc=example , dc=com” read
+by dn . exact=”uid=kadmin−service , dc=example , dc=com” write
+by
+s e l f
+write
+by * none
+−
+add :
+olcAccess
+olcAccess :
+{3} to dn . subtree=”cn=krbContainer , dc=example , dc=com”
+by dn . exact=”uid=kdc−service , dc=example , dc=com” read
+by dn . exact=”uid=kadmin−service , dc=example , dc=com” write
+by * none
+EOF
+modifying
+entry ” olcDatabase={1}mdb, cn=config ”
+This will make the existing {2} rule become {4}. Check with sudo slapcat −b cn=config (the output
+below was reformatted a bit for clarity):
+olcAccess :
+{0} to
+a t t r s=userPassword
+by
+s e l f
+write
+by anonymous auth
+by * none
+olcAccess :
+{1} to
+a t t r s=shadowLastChange
+by
+s e l f
+write
+by * read
+olcAccess :
+{2} to
+a t t r s=krbPrincipalKey by anonymous auth
+by dn . exact=”uid=kdc−service , dc=example , dc=com” read
+by dn . exact=”uid=kadmin−service , dc=example , dc=com” write
+by
+s e l f
+write
+by * none
+olcAccess :
+{3} to dn . subtree=”cn=krbContainer , dc=example , dc=com”
+by dn . exact=”uid=kdc−service , dc=example , dc=com” read
+by dn . exact=”uid=kadmin−service , dc=example , dc=com” write
+by * none
+olcAccess :
+{4} to * by * read
+That’s it, your LDAP directory is now ready to serve as a Kerberos principal database.
+185
+
+Primary KDC Configuration (LDAP)
+With OpenLDAP configured it is time to configure the KDC. In this example we are doing it in the same
+OpenLDAP server to take advantage of local unix socket communication.
+• Reconfigure the krb5−config package if neededd to get a good starting point with /etc/krb5.conf:
+sudo dpkg−reconfigure
+krb5−config
+• Now edit /etc/krb5.conf adding the database_module option to the EXAMPLE.COM realm section:
+[ realms ]
+EXAMPLE.COM = {
+kdc = kdc01 . example . com
+kdc = kdc02 . example . com
+admin_server = kdc01 . example . com
+default_domain = example . com
+database_module = openldap_ldapconf
+}
+Then also add these new sections:
+[ dbdefaults ]
+ldap_kerberos_container_dn = cn=krbContainer , dc=example , dc=com
+[ dbmodules ]
+openldap_ldapconf = {
+db_library = kldap
+# i f
+e i t h e r
+of
+these
+i s
+f a l s e ,
+then the ldap_kdc_dn needs
+to
+# have
+write
+access
+disable_last_success = true
+disable_lockout
+= true
+# t h i s
+object
+needs
+to have read
+r i g h t s
+on
+# the realm
+container ,
+p r i n c i p a l
+container and realm sub−
+t r e e s
+ldap_kdc_dn = ” uid=kdc−service , dc=example , dc=com”
+# t h i s
+object
+needs
+to have read and write
+r i g h t s
+on
+# the realm
+container ,
+p r i n c i p a l
+container and realm sub−
+t r e e s
+ldap_kadmind_dn = ” uid=kadmin−service , dc=example , dc=com”
+ldap_service_password_file = / etc /krb5kdc/ s e r v i c e . k e y f i l e
+ldap_servers = ldapi :///
+ldap_conns_per_server = 5
+}
+• Next, use the kdb5_ldap_util utility to create the realm:
+$ sudo kdb5_ldap_util −D cn=admin , dc=example , dc=com create −subtrees
+dc=
+example , dc=com −r EXAMPLE.COM −s −H ldapi :///
+Password
+f or
+”cn=admin , dc=example , dc=com ”:
+I n i t i a l i z i n g
+database
+f or
+realm
+’EXAMPLE.COM’
+You w i l l
+be prompted
+fo r
+the
+database Master Password .
+186

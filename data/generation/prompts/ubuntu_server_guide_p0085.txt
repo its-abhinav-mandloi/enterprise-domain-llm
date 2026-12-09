@@ -1,0 +1,156 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 85, 86, 87
+TEXT:
+– The files can be found in /etc/apparmor.d/local/ and exist for the packages that are known to
+sometimes need slight tweaks for special setups
+References
+• See the AppArmor Administration Guide for advanced configuration options.
+• For details using AppArmor with other Ubuntu releases see the AppArmor Community Wiki page.
+• The OpenSUSE AppArmor page is another introduction to AppArmor.
+• (https://wiki.debian.org/AppArmor) is another introduction and basic howto for AppArmor.
+• A great place to ask for AppArmor assistance, and get involved with the Ubuntu Server community,
+is the #ubuntu-hardened IRC channel on freenode.
+Firewall
+Introduction
+The Linux kernel includes the Netfilter subsystem, which is used to manipulate or decide the fate of network
+traffic headed into or through your server. All modern Linux firewall solutions use this system for packet
+filtering.
+The kernel’s packet filtering system would be of little use to administrators without a userspace interface
+to manage it. This is the purpose of iptables: When a packet reaches your server, it will be handed off
+to the Netfilter subsystem for acceptance, manipulation, or rejection based on the rules supplied to it from
+userspace via iptables. Thus, iptables is all you need to manage your firewall, if you’re familiar with it, but
+many frontends are available to simplify the task.
+ufw - Uncomplicated Firewall
+The default firewall configuration tool for Ubuntu is ufw. Developed to ease iptables firewall configuration,
+ufw provides a user-friendly way to create an IPv4 or IPv6 host-based firewall.
+ufw by default is initially disabled. From the ufw man page:
+“ufw is not intended to provide complete firewall functionality via its command interface, but instead provides
+an easy way to add or remove simple rules. It is currently mainly used for host-based firewalls.”
+The following are some examples of how to use ufw:
+• First, ufw needs to be enabled. From a terminal prompt enter:
+sudo ufw enable
+• To open a port (SSH in this example):
+sudo ufw allow 22
+• Rules can also be added using a numbered format:
+sudo ufw
+i n s e r t
+1 allow 80
+• Similarly, to close an opened port:
+sudo ufw deny 22
+• To remove a rule, use delete followed by the rule:
+86
+
+sudo ufw
+delete
+deny 22
+• It is also possible to allow access from specific hosts or networks to a port. The following example
+allows SSH access from host 192.168.0.2 to any IP address on this host:
+sudo ufw allow
+proto
+tcp from
+192.168.0.2
+to any port 22
+Replace 192.168.0.2 with 192.168.0.0/24 to allow SSH access from the entire subnet.
+• Adding the –dry-run option to a ufw command will output the resulting rules, but not apply them.
+For example, the following is what would be applied if opening the HTTP port:
+sudo ufw −−dry−run allow
+http
+* f i l t e r
+: ufw−user−input −[ 0 : 0 ]
+: ufw−user−output −[ 0 : 0 ]
+: ufw−user−forward −[ 0 : 0 ]
+: ufw−user−l i m i t −[ 0 : 0 ]
+: ufw−user−limit −accept −[ 0 : 0 ]
+### RULES ###
+### tuple ### allow
+tcp 80
+0 . 0 . 0 . 0 / 0
+any
+0 . 0 . 0 . 0 / 0
+−A ufw−user−input −p tcp −−dport 80 −j ACCEPT
+### END RULES ###
+−A ufw−user−input −j RETURN
+−A ufw−user−output −j RETURN
+−A ufw−user−forward −j RETURN
+−A ufw−user−l i m i t −m l i m i t −−l i m i t
+3/minute −j LOG −−log−p r e f i x
+”[UFW
+LIMIT ] :
+”
+−A ufw−user−l i m i t −j REJECT
+−A ufw−user−limit −accept −j ACCEPT
+COMMIT
+Rules updated
+• ufw can be disabled by:
+sudo ufw
+disabl e
+• To see the firewall status, enter:
+sudo ufw status
+• And for more verbose status information use:
+sudo ufw status
+verbose
+• To view the numbered format:
+sudo ufw status numbered
+Note
+If the port you want to open or close is defined in /etc/services, you can use the port name
+instead of the number. In the above examples, replace 22 with ssh.
+This is a quick introduction to using ufw. Please refer to the ufw man page for more information.
+87
+
+ufw Application Integration
+Applications that open ports can include an ufw profile, which details the ports needed for the application
+to function properly. The profiles are kept in /etc/ufw/applications.d, and can be edited if the default ports
+have been changed.
+• To view which applications have installed a profile, enter the following in a terminal:
+sudo ufw app
+l i s t
+• Similar to allowing traffic to a port, using an application profile is accomplished by entering:
+sudo ufw allow Samba
+• An extended syntax is available as well:
+ufw allow from
+192.168.0.0/24
+to any app Samba
+Replace Samba and 192.168.0.0/24 with the application profile you are using and the IP range for your
+network.
+Note
+There is no need to specify the protocol for the application, because that information is
+detailed in the profile. Also, note that the app name replaces the port number.
+• To view details about which ports, protocols, etc., are defined for an application, enter:
+sudo ufw app i n f o Samba
+Not all applications that require opening a network port come with ufw profiles, but if you have profiled
+an application and want the file to be included with the package, please file a bug against the package in
+Launchpad.
+ubuntu−bug nameofpackage
+IP Masquerading
+The purpose of IP Masquerading is to allow machines with private, non-routable IP addresses on your
+network to access the Internet through the machine doing the masquerading.
+Traffic from your private
+network destined for the Internet must be manipulated for replies to be routable back to the machine that
+made the request. To do this, the kernel must modify the source IP address of each packet so that replies
+will be routed back to it, rather than to the private IP address that made the request, which is impossible
+over the Internet. Linux uses Connection Tracking (conntrack) to keep track of which connections belong
+to which machines and reroute each return packet accordingly. Traffic leaving your private network is thus
+“masqueraded” as having originated from your Ubuntu gateway machine.
+This process is referred to in
+Microsoft documentation as Internet Connection Sharing.
+ufw Masquerading
+IP Masquerading can be achieved using custom ufw rules. This is possible because the current back-end for
+ufw is iptables-restore with the rules files located in /etc/ufw/*.rules. These files are a great place to add
+legacy iptables rules used without ufw, and rules that are more network gateway or bridge related.
+The rules are split into two different files, rules that should be executed before ufw command line rules, and
+rules that are executed after ufw command line rules.
+88

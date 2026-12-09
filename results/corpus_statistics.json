@@ -8,7 +8,7 @@
   "total_chars_after_language_filter": 18040053,
   "docs_removed_duplicates": 0,
   "docs_removed_non_english": 0,
-  "final_corpus_size_chars": 18040053,
+  "final_corpus_size_chars": 16550402,
   "greatest_reduction_stage": "length_filter",
   "sources": [
     {
@@ -57,6 +57,92 @@
   "instruction_pairs_total": 581,
   "instruction_pairs_train": 465,
   "instruction_pairs_eval": 116,
-  "final_corpus_chars_on_disk_with_separators": 18058435,
-  "cleaning_methodology_notes": "Length filter removes pages < 100 chars. Near-dedup checks 5-gram Jaccard on 5,000-char doc prefixes alongside SHA-256 exact page dedup. Language filter runs langdetect on first 5 pages for large manuals (>200 pages) and page-by-page otherwise."
+  "final_corpus_chars_on_disk_with_separators": 17084387,
+  "cleaning_methodology_notes": "Length filter removes pages < 100 chars. Near-dedup checks 5-gram Jaccard on 5,000-char doc prefixes alongside SHA-256 exact page dedup. Language filter runs langdetect on first 5 pages for large manuals (>200 pages) and page-by-page otherwise.",
+  "page_level_cleaning": {
+    "method": "src/data/page_filters.py (length<100 chars, TOC dot-leader pages, exact SHA-256 + normalized-text SHA-256 near-dup, langdetect per page)",
+    "steps": [
+      {
+        "step": "0_raw_extraction",
+        "pdfs": 6,
+        "txt_files": 6,
+        "pages": 9239,
+        "chars": 18232885
+      },
+      {
+        "step": "1a_length_filter_<100_chars",
+        "txt_files": 6,
+        "pages": 9197,
+        "chars": 18040053,
+        "removed_pages": {
+          "short": 42
+        },
+        "pages_removed": 42,
+        "chars_removed": 192832
+      },
+      {
+        "step": "1b_toc_boilerplate_filter",
+        "txt_files": 6,
+        "pages": 9008,
+        "chars": 16894428,
+        "removed_pages": {
+          "short": 0,
+          "toc": 189
+        },
+        "pages_removed": 189,
+        "chars_removed": 1145625
+      },
+      {
+        "step": "2_deduplication",
+        "txt_files": 6,
+        "pages": 8908,
+        "chars": 16835454,
+        "removed_pages": {
+          "exact_duplicate": 0,
+          "near_duplicate": 100
+        },
+        "pages_removed": 100,
+        "chars_removed": 58974
+      },
+      {
+        "step": "3_language_filter",
+        "txt_files": 6,
+        "pages": 8692,
+        "chars": 16550402,
+        "removed_pages": {
+          "non_english": 216
+        },
+        "pages_removed": 216,
+        "chars_removed": 285052
+      }
+    ],
+    "largest_page_reduction_step": "3_language_filter",
+    "per_document": {
+      "aws_ec2_userguide_clean.txt": {
+        "pages_before": 4151,
+        "pages_after": 3886
+      },
+      "bash_manual_clean.txt": {
+        "pages_before": 214,
+        "pages_after": 201
+      },
+      "gcc_manual_clean.txt": {
+        "pages_before": 1242,
+        "pages_after": 1111
+      },
+      "postgresql_manual_clean.txt": {
+        "pages_before": 3099,
+        "pages_after": 3013
+      },
+      "redhat_sysadmin_clean.txt": {
+        "pages_before": 114,
+        "pages_after": 112
+      },
+      "ubuntu_server_guide_clean.txt": {
+        "pages_before": 377,
+        "pages_after": 369
+      }
+    }
+  },
+  "final_corpus_pages": 8692
 }

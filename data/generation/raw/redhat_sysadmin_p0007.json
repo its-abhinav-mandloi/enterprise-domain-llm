@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "On RHEL 9, how do I give an existing Ethernet connection profile a static IPv4 address using nmcli?",
+  "response": "Modify the profile with nmcli connection modify <profile> ipv4.method manual and supply ipv4.addresses (for example 192.0.2.1/24), ipv4.gateway, ipv4.dns and ipv4.dns-search. You can first list profiles with nmcli connection show, and the default method auto means DHCP.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "What naming rules apply when I type a host name in the RHEL 9 graphical installer's Network and Host Name screen?",
+  "response": "Host names may contain only alphanumeric characters, hyphens and dots, must not start or end with a hyphen or dot, and should be 64 characters or fewer. For DNS compliance each FQDN label must be at most 63 characters and the whole FQDN, dots included, no more than 255.",
+  "question_type": "factual"
+ }
+]

@@ -1,0 +1,357 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 67, 68, 69
+TEXT:
+Usage:
+dpdk−devbind . py [ options ] DEVICE1 DEVICE2
+. . . .
+where DEVICE1, DEVICE2 etc ,
+are
+s p e c i f i e d
+via PCI ”domain : bus : s l o t . func ”
+syntax
+or ”bus : s l o t . func ” syntax .
+For
+devices bound to Linux
+kernel
+drivers ,
+they may
+also
+be
+r e f e r r e d
+to by Linux
+i n t e r f a c e name e . g .
+eth0 ,
+eth1 , em0 , em1 ,
+etc .
+Options :
+−−help , −−usage :
+Display
+usage
+information and quit
+−s , −−status :
+Print
+the
+current
+status
+of
+a l l
+known network ,
+crypto ,
+event
+and mempool devices .
+For each
+device ,
+i t
+displays
+the PCI domain ,
+bus ,
+s l o t
+and function ,
+along
+with a text
+d e s c r i p t i o n
+of
+the
+device .
+Depending upon whether the
+device
+i s
+being
+used by a kernel
+driver ,
+the igb_uio
+driver ,
+or no
+driver ,
+other
+relevant
+information
+w i l l
+be displayed :
+* the Linux
+i n t e r f a c e name e . g .
+i f=eth0
+* the
+driver
+being
+used e . g .
+drv=igb_uio
+* any
+s u i t a b l e
+d r i v e r s
+not
+currently
+using
+that
+device
+e . g .
+unused=igb_uio
+NOTE:
+i f
+t h i s
+f l a g
+i s
+passed
+along
+with a bind/unbind option ,
+the
+status
+display
+w i l l
+always
+occur
+a f t e r
+the
+other
+operations
+have taken
+place .
+−−status −dev :
+Print
+the
+status
+of
+given
+device
+group .
+Supported
+device
+groups
+are :
+” net ” , ” crypto ” , ” event ” , ”mempool” and ” compress ”
+−b driver , −−bind=driver :
+Selec t
+the
+driver
+to
+use
+or ”none” to unbind the
+device
+−u , −−unbind :
+Unbind a device
+( Equivalent
+to ”−b none ”)
+−−f o r c e :
+By default ,
+network
+devices
+which are
+used by Linux −as
+indicated by
+having
+routes
+in
+the
+routing
+table −cannot be modified .
+Using the
+−−f o r c e
+f l a g
+overrides
+t h i s
+behavior ,
+allowing
+active
+l i n k s
+to be
+f o r c i b l y
+unbound .
+WARNING:
+This can lead
+to
+l o s s
+of
+network
+connection and should be used
+with
+caution .
+Examples :
+−−−−−−−−−
+To display
+current
+device
+status :
+dpdk−devbind . py −−status
+To display
+current
+network
+device
+status :
+dpdk−devbind . py −−status −dev net
+68
+
+To bind eth1 from the
+current
+driver and move to
+use igb_uio
+dpdk−devbind . py −−bind=igb_uio eth1
+To unbind
+0000:01:00.0
+from using any driver
+dpdk−devbind . py −u 0000:01:00.0
+To bind
+0000:02:00.0 and 0000:02:00.1
+to
+the
+ixgbe
+kernel
+driver
+dpdk−devbind . py −b ixgbe
+02:00.0
+02:00.1
+DPDK Device configuration
+The package dpdk provides init scripts that ease configuration of device assignment and huge pages. It also
+makes them persistent across reboots.
+The following is an example of the file /etc/dpdk/interfaces configuring two ports of a network card. One
+with uio_pci_generic and the other one with vfio−pci.
+# <bus>
+Currently
+only ” pci ”
+i s
+supported
+# <id>
+Device ID on the
+s p e c i f i e d
+bus
+# <driver >
+Driver
+to bind
+against
+( vfio −pci
+or
+uio_pci_generic )
+#
+# Be aware that
+the two DPDK compatible
+d r i v e r s
+uio_pci_generic and vfio −pci
+are
+# part
+of
+linux−image−extra−<VERSION> package .
+# This package
+i s
+not always
+i n s t a l l e d
+by default −for
+example in
+cloud−
+images .
+# So please
+i n s t a l l
+i t
+in
+case you run
+into
+missing module
+i s s u e s .
+#
+# <bus> <id>
+<driver >
+pci
+0000:04:00.0
+uio_pci_generic
+pci
+0000:04:00.1
+vfio −pci
+Cards are identified by their PCI-ID. If you are unsure you might use the tool dpdk_nic_bind.py to show
+the current available devices and the drivers they are assigned to.
+dpdk_nic_bind . py −−status
+Network devices
+using DPDK−compatible
+driver
+============================================
+0000:04:00.0
+’ Ethernet
+Controller 10−Gigabit X540−AT2’
+drv=uio_pci_generic
+unused=ixgbe
+Network devices
+using
+kernel
+driver
+===================================
+0000:02:00.0
+’ NetXtreme BCM5719 Gigabit
+Ethernet PCIe ’
+i f=eth0 drv=tg3 unused=
+uio_pci_generic * Active *
+0000:02:00.1
+’ NetXtreme BCM5719 Gigabit
+Ethernet PCIe ’
+i f=eth1 drv=tg3 unused=
+uio_pci_generic
+0000:02:00.2
+’ NetXtreme BCM5719 Gigabit
+Ethernet PCIe ’
+i f=eth2 drv=tg3 unused=
+uio_pci_generic
+0000:02:00.3
+’ NetXtreme BCM5719 Gigabit
+Ethernet PCIe ’
+i f=eth3 drv=tg3 unused=
+uio_pci_generic
+0000:04:00.1
+’ Ethernet
+Controller 10−Gigabit X540−AT2’
+i f=eth5 drv=ixgbe
+unused=uio_pci_generic
+69
+
+Other network
+devices
+=====================
+<none>
+DPDK HugePage configuration
+DPDK makes heavy use of huge pages to eliminate pressure on the TLB. Therefore hugepages have to be
+configured in your system.
+The dpdk package has a config file and scripts that try to ease hugepage configuration for DPDK in the form
+of /etc/dpdk/dpdk.conf. If you have more consumers of hugepages than just DPDK in your system or very
+special requirements how your hugepages are going to be set up you likely want to allocate/control them by
+yourself. If not this can be a great simplification to get DPDK configured for your needs.
+Here an example configuring 1024 Hugepages of 2M each and 4 1G pages.
+NR_2M_PAGES=1024
+NR_1G_PAGES=4
+As shown this supports configuring 2M and the larger 1G hugepages (or a mix of both). It will make sure
+there are proper hugetlbfs mountpoints for DPDK to find both sizes no matter what your default huge page
+size is. The config file itself holds more details on certain corner cases and a few hints if you want to allocate
+hugepages manually via a kernel parameter.
+It depends on your needs which size you want - 1G pages are certainly more effective regarding TLB pressure.
+But there were reports of them fragmenting inside the DPDK memory allocations. Also it can be harder to
+grab enough free space to set up a certain amount of 1G pages later in the life-cycle of a system.
+Compile DPDK Applications
+Currently there are not a lot consumers of the DPDK library that are stable and released. OpenVswitch-
+DPDK being an exception to that (see below) and more are appearing. But in general it might still happen
+that you might want to compile an app against the library.
+You will often find guides that tell you to fetch the DPDK sources, build them to your needs and eventually
+build your application based on DPDK by setting values RTE_* for the build system. Since Ubuntu provides
+an already compiled DPDK for you can can skip all that.
+DPDK provides a valid pkg-config file to simplify setting the proper variables and options.
+sudo apt−get
+i n s t a l l
+dpdk−dev libdpdk−dev
+gcc
+testdpdkprog . c $ (pkg−config −−l i b s −−c f l a g s
+libdpdk ) −o testdpdkprog
+An example of a complex (autoconfigure) user of pkg-config of DPDK including fallbacks to older non
+pkg-config style can be seen in the OpenVswitch build system.
+Depending on what you build it might be a good addition to install all of DPDK build dependencies before
+the make, which on Ubuntu can be done automatically with.
+sudo apt−get
+i n s t a l l
+build−dep dpdk
+70

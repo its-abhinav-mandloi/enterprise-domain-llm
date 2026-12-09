@@ -1,3 +1,7 @@
+> **⚠️ Superseded (review):** numbers in this file come from the previous 581-pair extractive dataset and the
+> local MPS run. The dataset was rebuilt (202 pairs) and all of A2–C3 must be re-run with
+> `notebooks/assignment_1B_colab_t4.ipynb`; update this file from that run. See `REVIEW_CHANGES.md`.
+
 # Enterprise Domain-Specific LLM — Assignment 1B Final Technical Report
 ## Variant V5: IT Helpdesk & Incident Resolution Assistant
 

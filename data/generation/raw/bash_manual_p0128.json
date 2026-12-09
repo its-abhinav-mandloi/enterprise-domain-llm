@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "How do I suspend a running foreground program in Bash and then decide whether it continues in the background or foreground?",
+  "response": "Press the suspend character, usually Ctrl-Z, which stops the process and returns you to Bash. You can then resume that job in the background with bg, bring it back to the foreground with fg, or terminate it with kill.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "A background job in my Bash terminal gets stopped on its own whenever it tries to read input. Why does that happen?",
+  "response": "Only foreground processes may read from the controlling terminal, so the system sends SIGTTIN to a background process that attempts to read, which suspends it unless it catches the signal. The same applies to writing with SIGTTOU when stty tostop is in effect.",
+  "question_type": "conceptual"
+ }
+]

@@ -1,0 +1,124 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 108, 109, 110
+TEXT:
+Add the backup setting details to /etc/rear/local.conf. For example, in the case of the 
+NETFS backup method, add the following lines:
+BACKUP=NETFS
+OUTPUT=ISO
+BACKUP_URL=<data-backup-location>
+OUTPUT_URL=<rescue-image-location>
+Replace <data-backup-location> with the location for the tar data backup, and <rescue-
+image-location> with the location for the rescue system ISO image. For example:
+BACKUP=NETFS
+OUTPUT=ISO
+# Backup is stored on an external drive
+BACKUP_URL=file:///run/media/user/external_drive/server_backups/
+# The ISO is stored on a dedicated NFS share
+OUTPUT_URL=nfs://backup-server.local/exports/rear/
+For further information on the syntax of the /etc/rear/local.conf file and for supported
+formats of BACKUP_URL and OUTPUT_URL, see the rear(8) man page.
+For a list of configuration variables that you can use in /etc/rear/local.conf, as well as their
+default values, see the /usr/share/rear/conf/default.conf file.
+To configure ReaR to keep the previous backup archive when the new one is created, also
+add the following line to the configuration file:
+NETFS_KEEP_OLD_BACKUP_COPY=y
+To disable retention, leave the variable empty. ReaR treats any non-empty value, including 
+no, as true.
+To make the backups incremental, meaning that only the changed files are backed up on
+each run, add the following line:
+BACKUP_TYPE=incremental
+If you are planning to boot the ReaR rescue system on UEFI firmware, add the following line
+to ensure the boot does not fail:
+SECURE_BOOT_BOOTLOADER=/boot/efi/EFI/redhat/shimx64.efi
+If your system is using the 64-bit ARM architecture (aarch64), use the following line
+instead:
+SECURE_BOOT_BOOTLOADER=/boot/efi/EFI/redhat/shimaa64.efi
+3. Create a rescue system and data backup based on your restore plan. For example, when using
+the NETFS backup method, run the following command:
+CHAPTER 12. RECOVERING AND RESTORING A SYSTEM
+107
+
+# rear mkbackup
+a. If you need to create only the rescue system, use the rear mkrescue command instead
+b. If you need to create only the data backup, use the rear mkbackuponly command instead.
+4. Optional: Schedule regular automatic ReaR backup. You can use a variety of backup methods,
+based on your use case. For example:
+Create a /etc/cron.d/rear crontab file, and add the following line:
+30 1 * * * /usr/sbin/rear mkbackup
+This runs the the rear mkbackup command at 1:30 AM every day, which creates a rescue
+system and a data backup in the location set up in the /etc/rear/local.conf file.
+If you use an external backup method, schedule an external backup. The details depend on
+the backup method that you are using in ReaR.
+Verification
+1. Burn the ISO image of the rescue system to a DVD, and attempt to use the DVD to boot.
+If this displays a Relax-and-Recover interface after booting, the rescue DVD works correctly.
+2. Use the ReaR interface to restore the system, and test that the restored system works.
+Next steps
+Recovering your system by using ReaR
+Modifying the content of the ReaR backup
+12.2. USING A REAR RESCUE IMAGE ON THE 64-BIT IBM Z
+ARCHITECTURE
+To quickly recover and restore systems running on the IBM Z architecture, you can use the Relax-and-
+Recover (ReaR) rescue image.
+ReaR provides basic functionality on the 64-bit IBM Z architecture and is fully supported in RHEL 9.2
+and later. You can create a ReaR rescue image on IBM Z only in the z/VM environment. Backing up and
+recovering logical partitions (LPARs) is not supported.
+IMPORTANT
+ReaR on the 64-bit IBM Z architecture is supported only with the rear package version
+2.6-17.el9 or later. Earlier versions are available as a Technology Preview feature only. For
+more information about the support scope of Red Hat Technology Preview features, see
+https://access.redhat.com/support/offerings/techpreview.
+The only output method currently available is Initial Program Load (IPL). IPL produces a kernel and an
+initial RAM disk (initrd) that can be used with the zIPL boot loader.
+Procedure
+Red Hat Enterprise Linux 9 Configuring basic system settings
+108
+
+1. Install ReaR:
+# dnf install rear
+2. Add the following variables to the /etc/rear/local.conf file to configure ReaR for producing a
+rescue image on the 64-bit IBM Z architecture:
+a. To configure the IPL output method, add the`OUTPUT=IPL` line to the configuration.
+b. To configure the backup method and destination, add BACKUP and BACKUP_URL
+variables. For example:
+BACKUP=NETFS
+BACKUP_URL=nfs://<nfsserver name>/<share path>
+IMPORTANT
+Local backup storage is currently not supported on the 64-bit IBM Z
+architecture.
+c. Optional: You can also configure the OUTPUT_URL variable to save the kernel and initrd
+files. By default, the OUTPUT_URL is aligned with BACKUP_URL.
+3. To perform backup and rescue image creation:
+# rear mkbackup
+This creates the kernel and initrd files at the location specified by the BACKUP_URL or 
+OUTPUT_URL (if set) variable, and a backup using the specified backup method.
+4. To recover the system, use the ReaR kernel and initrd files created in the previous step, and
+boot from a Direct Attached Storage Device (DASD) or a Fibre Channel Protocol (FCP)-
+attached SCSI device prepared with the zipl boot loader, kernel, and initrd. For more
+information, see Booting the RHEL installation by using a prepared DASD .
+5. When the rescue kernel and initrd are booted, the ReaR rescue environment starts. Proceed
+with the system recovery.
+Next steps
+Recovering your system by using ReaR
+Additional resources
+Installing under z/VM
+Using a Prepared DASD .
+12.3. RECOVERING YOUR SYSTEM BY USING REAR
+To recover your RHEL system on new hardware after a failure of the current hardware, use the Relax-
+and-Recover (ReaR) utility.
+CHAPTER 12. RECOVERING AND RESTORING A SYSTEM
+109

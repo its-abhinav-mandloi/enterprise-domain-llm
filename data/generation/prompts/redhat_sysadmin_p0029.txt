@@ -1,0 +1,120 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 29, 30, 31
+TEXT:
+keys in FIPS mode.
+2. Copy the public key to a remote machine:
+$ ssh-copy-id <username>@<ssh-server-example.com>
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are 
+already installed
+<username>@<ssh-server-example.com>'s password:
+…
+Number of key(s) added: 1
+Now try logging into the machine, with: "ssh '<username>@<ssh-server-example.com>'" and 
+check to make sure that only the key(s) you wanted were added.
+Replace <username>@<ssh-server-example.com> with your credentials.
+If you do not use the ssh-agent program in your session, the previous command copies the
+most recently modified ~/.ssh/id*.pub public key if it is not yet installed. To specify another
+public-key file or to prioritize keys in files over keys cached in memory by ssh-agent, use the 
+ssh-copy-id command with the -i option.
+Verification
+Log in to the OpenSSH server by using the key file:
+$ ssh -o PreferredAuthentications=publickey <username>@<ssh-server-example.com>
+Additional resources
+ssh-keygen(1) and ssh-copy-id(1) man pages on your system
+5.2. SETTING KEY-BASED AUTHENTICATION AS THE ONLY METHOD
+ON AN OPENSSH SERVER
+To improve system security, enforce key-based authentication by disabling password authentication on
+your OpenSSH server.
+Prerequisites
+The openssh-server package is installed.
+The sshd daemon is running on the server.
+You can already connect to the OpenSSH server by using a key.
+See the Generating SSH key pairs section for details.
+Procedure
+1. Open the /etc/ssh/sshd_config configuration in a text editor, for example:
+# vi /etc/ssh/sshd_config
+2. Change the PasswordAuthentication option to no:
+Red Hat Enterprise Linux 9 Configuring basic system settings
+28
+
+PasswordAuthentication no
+3. On a system other than a new default installation, check that the PubkeyAuthentication
+parameter is either not set or set to yes.
+4. Set the KbdInteractiveAuthentication directive to no.
+Note that the corresponding entry is commented out in the configuration file and the default
+value is yes.
+5. To use key-based authentication with NFS-mounted home directories, enable the 
+use_nfs_home_dirs SELinux boolean:
+# setsebool -P use_nfs_home_dirs 1
+6. If you are connected remotely, not using console or out-of-band access, test the key-based
+login process before disabling password authentication.
+7. Reload the sshd daemon to apply the changes:
+# systemctl reload sshd
+Additional resources
+sshd_config(5) and setsebool(8) man pages on your system
+5.3. CACHING YOUR SSH CREDENTIALS BY USING SSH-AGENT
+To avoid entering a passphrase each time you initiate an SSH connection, you can use the ssh-agent
+utility to cache the private SSH key for a login session. If the agent is running and your keys are
+unlocked, you can log in to SSH servers by using these keys but without having to enter the key’s
+password again. The private key and the passphrase remain secure.
+Prerequisites
+You have a remote host with the SSH daemon running and reachable through the network.
+You know the IP address or hostname and credentials to log in to the remote host.
+You have generated an SSH key pair with a passphrase and transferred the public key to the
+remote machine.
+See the Generating SSH key pairs section for details.
+Procedure
+1. Add the command for automatically starting ssh-agent in your session to the ~/.bashrc file:
+a. Open ~/.bashrc in a text editor of your choice, for example:
+$ vi ~/.bashrc
+b. Add the following line to the file:
+eval $(ssh-agent)
+CHAPTER 5. USING SECURE COMMUNICATIONS BETWEEN TWO SYSTEMS WITH OPENSSH
+29
+
+c. Save the changes, and quit the editor.
+2. Add the following line to the ~/.ssh/config file:
+AddKeysToAgent yes
+With this option and ssh-agent started in your session, the agent prompts for a password only
+for the first time when you connect to a host.
+Verification
+Log in to a host which uses the corresponding public key of the cached private key in the agent,
+for example:
+$ ssh <example.user>@<ssh-server@example.com>
+Note that you did not have to enter the passphrase.
+5.4. AUTHENTICATING BY SSH KEYS STORED ON A SMART CARD
+You can create and store ECDSA and RSA keys on a smart card and authenticate by the smart card on
+an OpenSSH client. Smart-card authentication replaces the default password authentication.
+Prerequisites
+On the client side, the opensc package is installed and the pcscd service is running.
+Procedure
+1. List all keys provided by the OpenSC PKCS #11 module including their PKCS #11 URIs and save
+the output to the keys.pub file:
+$ ssh-keygen -D pkcs11: > keys.pub
+2. Transfer the public key to the remote server. Use the ssh-copy-id command with the keys.pub
+file created in the previous step:
+$ ssh-copy-id -f -i keys.pub <username@ssh-server-example.com>
+3. Connect to <ssh-server-example.com> by using the ECDSA key. You can use just a subset of the
+URI, which uniquely references your key, for example:
+$ ssh -i "pkcs11:id=%01?module-path=/usr/lib64/pkcs11/opensc-pkcs11.so" <ssh-server-
+example.com>
+Enter PIN for 'SSH key':
+[ssh-server-example.com] $
+Because OpenSSH uses the p11-kit-proxy wrapper and the OpenSC PKCS #11 module is
+registered to the p11-kit tool, you can simplify the previous command:
+Red Hat Enterprise Linux 9 Configuring basic system settings
+30

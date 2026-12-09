@@ -1,0 +1,4 @@
+[
+{"instruction":"How can I follow the progress of a reclamation on my interruptible Capacity Reservation using the CLI?","response":"Describe the source reservation with aws ec2 describe-capacity-reservations --capacity-reservation-id and read the interruptibleCapacityAllocation object. There, instance-count is what is currently allocated, target-instance-count is the requested quantity after reclamation, and status stays updating until it becomes active.","question_type":"procedural"},
+{"instruction":"Our instances don't land in the interruptible Capacity Reservation even though their attributes match. Why isn't it being used automatically?","response":"Interruptible Capacity Reservations are targeted by default, so unlike open reservations they never automatically cover matching instances. You have to name the specific reservation ID explicitly in your launch request for the instances to run inside it.","question_type":"troubleshooting"}
+]

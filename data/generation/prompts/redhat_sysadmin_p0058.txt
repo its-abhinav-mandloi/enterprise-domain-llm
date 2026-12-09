@@ -1,0 +1,121 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 58, 59, 60
+TEXT:
+Prerequisites
+You have root access to the system.
+Procedure
+1. Create a new file in the /etc/sudoers.d directory:
+# visudo -f /etc/sudoers.d/<filename>
+The file opens automatically in an editor.
+2. Add the following line to the /etc/sudoers.d/<filename> file:
+<username> <hostname.example.com> = (<run_as_user>:<run_as_group>) 
+<path/to/command>
+Replace <username> with the name of the user.
+Replace <hostname.example.com> with the URL of the host.
+Replace (<run_as_user>:<run_as_group>) with the user or group as to which the
+command can be executed. If you omit this section, <username> can execute the
+command as root.
+Replace <path/to/command> with the complete absolute path to the command. You can
+also limit the user to only performing a command with specific options and arguments by
+adding those options after the command path. If you do not specify any options, the user
+can use the command with all options.
+To allow two and more commands on the same host on one line, you can list them separated
+by a comma followed by a space.
+For example, to allow user1 to execute the dnf and reboot commands on host1.example.com, enter:
+user1 host1.example.com = /bin/dnf, /sbin/reboot
+1. Optional: To receive email notifications every time a user attempts to use sudo privileges, add
+the following lines to the file:
+Defaults mail_always
+Defaults mailto="<email@example.com>"
+2. Save the changes, and exit the editor.
+Verification
+1. To verify if a user can run a command with sudo privileges, switch the account:
+# su <username> -
+2. As the user, enter the command with the sudo command:
+$ sudo whoami
+CHAPTER 8. MANAGING SUDO ACCESS
+57
+
+[sudo] password for <username>:
+Enter the user’s sudo password.
+3. If the privileges are configured correctly, sudo executes the command as the configured user.
+For example, with the dnf command, it shows the following output:
+...
+usage: dnf [options] COMMAND
+...
+If the system returns the following error message, the user is not allowed to run commands with
+sudo.
+<username> is not in the sudoers file. This incident will be reported.
++ If the system returns the following error message, the configuration was not completed correctly.
+<username> is not allowed to run sudo on <host.example.com>.
++ If the system returns the following error message, the command is not correctly defined in the rule for
+the user.
+`Sorry, user _<username>_ is not allowed to execute '_<path/to/command>_' as root on 
+_<host.example.com>_.`
+Additional resources
+visudo(8), and sudoers(5) man pages
+8.4. APPLYING CUSTOM SUDOERS CONFIGURATION BY USING RHEL
+SYSTEM ROLES
+You can use the sudo RHEL system role to apply custom sudoers configuration on your managed
+nodes. That way, you can define which users can run which commands on which hosts, with better
+configuration efficiency and more granular control.
+Prerequisites
+You have prepared the control node and the managed nodes
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+---
+- name: "Configure sudo"
+ hosts: managed-node-01.example.com
+ tasks:
+ - name: "Apply custom /etc/sudoers configuration"
+Red Hat Enterprise Linux 9 Configuring basic system settings
+58
+
+The settings specified in the playbook include the following:
+users
+The list of users that the rule applies to.
+hosts
+The list of hosts that the rule applies to. You can use ALL for all hosts.
+commands
+The list of commands that the rule applies to. You can use ALL for all commands.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhel-
+system-roles.sudo/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+Verification
+1. On the managed node, verify that the playbook applied the new rules.
+# cat /etc/sudoers | tail -n1
+<user_name> <host_name>= <path_to_command_binary>
+ ansible.builtin.include_role:
+ name: redhat.rhel_system_roles.sudo
+ vars:
+ sudo_sudoers_files:
+ - path: "/etc/sudoers"
+ user_specifications:
+ - users:
+ - <user_name>
+ hosts:
+ - <host_name>
+ commands:
+ - <path_to_command_binary>
+CHAPTER 8. MANAGING SUDO ACCESS
+59

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "When building a PostgreSQL standby on Ubuntu with pg_basebackup, what does the -R flag actually do?",
+  "response": "The -R flag makes pg_basebackup write a standby.signal file and put the connection details for the primary into postgresql.auto.conf, so the copy starts up as a standby. The other flags in that command cover the master host (-h), the data directory (-D), the user (-U), progress output (-P) and verbose mode (-v).",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "How do I turn my Ubuntu PostgreSQL streaming replication from asynchronous into synchronous?",
+  "response": "On the master, edit /etc/postgresql/12/main/postgresql.conf so that synchronous_commit is on and synchronous_standby_names is '*' (an IP address can be used too), then restart with sudo systemctl restart postgresql. Afterwards query pg_stat_replication again and the standby's sync_state should read sync rather than async.",
+  "question_type": "procedural"
+ }
+]

@@ -1,0 +1,136 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 2592, 2593, 2594
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+• Conﬁgure the IAM permissions required for Spot Fleet automatic scaling.
+• Review the Considerations.
+To conﬁgure a target tracking policy
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the navigation pane, choose Spot Requests.
+3.
+Select your Spot Fleet request.
+4.
+Choose the Auto Scaling tab near the bottom of the screen. If you selected the link for your 
+Spot Fleet, there is no tab; instead, scroll down to the Auto Scaling section.
+5.
+If automatic scaling is not conﬁgured, choose Conﬁgure.
+6.
+Use Scale capacity between to set the minimum and maximum capacity for your ﬂeet. 
+Automatic scaling does not scale your ﬂeet below the minimum capacity or above the 
+maximum capacity.
+7.
+For Policy name, enter a name for the policy.
+8.
+Choose a Target metric.
+9.
+Enter a Target value for the metric.
+10. For Cooldown period, specify a new value (in seconds) or keep the default.
+11. (Optional) To omit creating a scale-in policy based on the current conﬁguration, select Disable 
+scale-in. You can create a scale-in policy using a diﬀerent conﬁguration.
+12. Choose Save.
+To conﬁgure a target tracking policy using the AWS CLI
+1.
+Register the Spot Fleet request as a scalable target using the register-scalable-target
+command.
+2.
+Create a scaling policy using the put-scaling-policy command.
+Step scaling: Scale Spot Fleet using step scaling policies
+With step scaling policies, you specify CloudWatch alarms to trigger the scaling process. For 
+example, if you want to scale out when CPU utilization reaches a certain level, create an alarm 
+using the CPUUtilization metric provided by Amazon EC2.
+Automatic scaling for Spot Fleet
+2570
+
+Amazon Elastic Compute Cloud
+User Guide
+When you create a step scaling policy, you must specify one of the following scaling adjustment 
+types:
+• Add – Increase the target capacity of the ﬂeet by a speciﬁed number of capacity units or a 
+speciﬁed percentage of the current capacity.
+• Remove – Decrease the target capacity of the ﬂeet by a speciﬁed number of capacity units or a 
+speciﬁed percentage of the current capacity.
+• Set to – Set the target capacity of the ﬂeet to the speciﬁed number of capacity units.
+When an alarm is triggered, the automatic scaling process calculates the new target capacity using 
+the fulﬁlled capacity and the scaling policy, and then updates the target capacity accordingly. For 
+example, suppose that the target capacity and fulﬁlled capacity are 10 and the scaling policy adds 
+1. When the alarm is triggered, the automatic scaling process adds 1 to 10 to get 11, so Spot Fleet 
+launches 1 instance.
+When a Spot Fleet terminates a Spot Instance because the target capacity was decreased, the 
+instance receives a Spot Instance interruption notice.
+Prerequisites
+• The Spot Fleet request must have a request type of maintain. Automatic scaling is not 
+supported for requests of type request.
+• Conﬁgure the IAM permissions required for Spot Fleet automatic scaling.
+• Consider which CloudWatch metrics are important to your application. You can create 
+CloudWatch alarms based on metrics provided by AWS or your own custom metrics.
+• For the AWS metrics that you will use in your scaling policies, enable CloudWatch metrics 
+collection if the service that provides the metrics does not enable it by default.
+• Review the Considerations.
+To create a CloudWatch alarm
+1.
+Open the CloudWatch console at https://console.aws.amazon.com/cloudwatch/.
+2.
+In the navigation pane, expand Alarms and choose All alarms.
+3.
+Choose Create alarm.
+4.
+On the Specify metric and conditions page, choose Select metric.
+Automatic scaling for Spot Fleet
+2571
+
+Amazon Elastic Compute Cloud
+User Guide
+5.
+Choose EC2 Spot, then Fleet Request Metrics, and then select a metric (for example,
+TargetCapacity), and then choose Select metric.
+The Specify metric and conditions page appears, showing a graph and other information 
+about the metric you selected.
+6.
+For Period, choose the evaluation period for the alarm, for example, 1 minute. When 
+evaluating the alarm, each period is aggregated into one data point.
+Note
+A shorter period creates a more sensitive alarm.
+7.
+For Conditions, deﬁne the alarm by deﬁning the threshold condition. For example, you can 
+deﬁne a threshold to trigger the alarm whenever the value of the metric is greater than or 
+equal to 80 percent.
+8.
+Under Additional conﬁguration, for Datapoints to alarm, specify how many datapoints 
+(evaluation periods) must be in the ALARM state to trigger the alarm, for example, 1 
+evaluation period or 2 out of 3 evaluation periods. This creates an alarm that goes to ALARM 
+state if that many consecutive periods are breaching. For more information, see Evaluating an 
+alarm in the Amazon CloudWatch User Guide.
+9.
+For Missing data treatment, choose one of the options (or leave the default of Treat missing 
+data as missing). For more information, see Conﬁguring how CloudWatch alarms treat missing 
+data in the Amazon CloudWatch User Guide.
+10. Choose Next.
+11. (Optional) To receive notiﬁcation of a scaling event, for Notiﬁcation, you can choose or create 
+the Amazon SNS topic you want to use to receive notiﬁcations. Otherwise, you can delete the 
+notiﬁcation now and add one later as needed.
+12. Choose Next.
+13. Under Add name and description, enter a name and description for the alarm and choose
+Next.
+14. Choose Create alarm.
+To conﬁgure a step scaling policy for your Spot Fleet
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+Automatic scaling for Spot Fleet
+2572

@@ -1,0 +1,111 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 3694, 3695, 3696
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+• If the instance has an Amazon EBS root volume, the instance is scheduled to stop.
+• If the instance has an instance store root volume, the instance is scheduled to terminate.
+For more information, see Instance retirement.
+Important
+Any data stored on instance store volumes is lost when an instance is stopped, hibernated, 
+or terminated. This includes instance store volumes that are attached to an instance that 
+has an EBS root volume. Be sure to save data from your instance store volumes that you 
+might need later before the instance is stopped, hibernated, or terminated.
+Actions you can take
+Actions you can take for instances with an EBS root volume
+When you receive a scheduled instance-stop event notiﬁcation, you can take one of the 
+following actions:
+• Wait for scheduled stop: You can wait for the instance to stop within its scheduled maintenance 
+window.
+• Perform manual stop and start: You can stop and start the instance yourself at a time that suits 
+you, which migrates it to a new host. This is not the same as rebooting the instance. For more 
+information, see Stop and start Amazon EC2 instances.
+• Automate stop and start: You can automate an immediate stop and start in response to a 
+scheduled instance-stop event. For more information, see Running operations on EC2 
+instances automatically in response to events in AWS Health in the AWS Health User Guide.
+Actions you can take for instances with an instance store root volume
+When you receive a scheduled system-retirement event notiﬁcation, and you want to retain 
+your data, you can take the following actions:
+1. Launch a replacement instance from your most recent AMI.
+2. Migrate all necessary data to the replacement instance before the instance is scheduled to 
+terminate.
+Scheduled events
+3672
+
+Amazon Elastic Compute Cloud
+User Guide
+3. Terminate the original instance, or wait for it to terminate as scheduled.
+For more information about the actions you can take, see Instance retirement.
+Manage Amazon EC2 instances scheduled for reboot
+When AWS must perform tasks such as installing updates or maintaining the underlying host, it 
+can schedule an instance reboot. During the scheduled reboot, the instance either stays on the 
+same host, or migrates to a diﬀerent host, depending on the event, as follows:
+• instance-reboot event
+• During the reboot, the instance remains on the host. This is known as an in-place reboot.
+• The current host undergoes maintenance.
+• Typically completes in seconds.
+• system-reboot event
+• During the reboot, the instance is migrated to a new host. This is known as a reboot migration.
+• Typically completes in minutes.
+To check what type of event is scheduled for your instance, see Determine the event type.
+Actions you can take
+When you receive a scheduled instance-reboot or system-reboot event notiﬁcation, you can 
+take one of the following actions:
+• Wait for scheduled reboot: You can wait for the instance reboot to occur within its scheduled 
+maintenance window.
+• Reschedule the reboot: You can reschedule the instance reboot to a date and time that suits 
+you.
+• Perform a user-initiated reboot: You can manually reboot the instance yourself at a time that 
+suits you. However, the outcome depends on the event:
+• instance-reboot event – Your instance remains on the current hardware (in-place reboot), 
+no host maintenance takes place, and the event stays open.
+• system-reboot event
+Scheduled events
+3673
+
+Amazon Elastic Compute Cloud
+User Guide
+• If reboot migration is enabled on your instance, a user-initiated reboot attempts to migrate 
+your instance to new hardware. If successful, the event is cleared. If unsuccessful, an in-place 
+reboot occurs and the event remains scheduled.
+• If reboot migration is disabled on your instance, a user-initiated reboot keeps the instance 
+on the same hardware (in-place reboot), no host maintenance takes place, and the event 
+remains scheduled. When the scheduled event eventually takes place, AWS will move your 
+instance to new hardware (reboot migration).
+After AWS reboots your instance
+The following applies after AWS reboots your instance:
+• The scheduled event is cleared.
+• The event description is updated.
+• For an instance-reboot event:
+• Maintenance of the underlying host is complete.
+• For a system-reboot event:
+• The instance moves to a new host.
+• The instance retains its IP address and DNS name.
+• Any data on local instance store volumes is preserved.
+• You can use your instance after it has fully booted.
+Alternative options
+If you can't reschedule the reboot event or enable reboot migration for a user-initiated reboot, but 
+want to maintain normal operation during the scheduled maintenance window, you can do the 
+following:
+• For an instance with an EBS root volume
+• Manually stop and start the instance to migrate it to a new host. This is not the same as 
+manually rebooting the instance, where the instance stays on the same host.
+• Optionally, automate an immediate instance stop and start in response to the scheduled 
+reboot event. For more information, see Running operations on EC2 instances automatically in 
+response to events in AWS Health in the AWS Health User Guide.
+Scheduled events
+3674

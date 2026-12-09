@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What practical difference is there between grouping commands as ( list ) and { list; } in Bash?",
+  "response": "Parentheses force a subshell, so variable assignments made inside vanish once it finishes, whereas braces run the list in the current shell with no subshell. Braces are reserved words needing blanks around them and a terminating semicolon or newline, while the parentheses are operators needing no spacing.",
+  "question_type": "comparative"
+ },
+ {
+  "instruction": "Could you describe what a Bash coprocess is and how I get at its input and output?",
+  "response": "A coprocess is a command prefixed by coproc that runs asynchronously in a subshell with a two-way pipe to the parent shell. Bash creates an array named NAME (default COPROC) whose element 0 holds the descriptor for the command's output and element 1 the one for its input, and NAME_PID holds its process ID.",
+  "question_type": "conceptual"
+ }
+]

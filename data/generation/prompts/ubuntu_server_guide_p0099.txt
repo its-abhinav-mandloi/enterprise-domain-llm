@@ -1,0 +1,158 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 99, 100, 101
+TEXT:
+As usual with major configuration changes it is wise to back up your guest definition and disk state to be
+able to do a rollback just in case. There is no integrated single command to update the machine type via
+virsh or similar tools. It is a normal part of your machine definition. And therefore updated the same way
+as most others.
+First shutdown your machine and wait until it has reached that state.
+virsh
+shutdown <yourmachine>
+# wait
+virsh
+l i s t −−i n a c t i v e
+# should now
+l i s t
+your machine as ” shut
+o f f ”
+Then edit the machine definition and find the type in the type tag at the machine attribute.
+virsh
+edit <yourmachine>
+<type arch=’x86_64 ’
+machine=’pc−i440fx −bionic ’>hvm</type>
+Change this to the value you want. If you need to check what types are available via “-M ?” Note that while
+providing upstream types as convenience only Ubuntu types are supported. There you can also see what the
+current default would be. In general it is strongly recommended that you change to newer types if possible
+to exploit newer features, but also to benefit of bugfixes that only apply to the newer device virtualization.
+kvm −M ?
+# l i s t s
+machine types ,
+e . g .
+pc−i440fx −xenial
+Ubuntu 16.04 PC ( i440FX + PIIX ,
+1996)
+( default )
+. . .
+pc−i440fx −bionic
+Ubuntu 18.04 PC ( i440FX + PIIX ,
+1996)
+( default )
+. . .
+After this you can start your guest again. You can check the current machine type from guest and host
+depending on your needs.
+virsh
+s t a r t <yourmachine>
+# check from host ,
+via dumping the
+active xml
+d e f i n i t i o n
+virsh dumpxml <yourmachine> |
+xmllint −−xpath ” s t r i n g (// domain/ os /type/
+@machine ) ” −
+# or from the
+guest
+via
+dmidecode ( i f
+supported )
+sudo dmidecode
+|
+grep Product −A 1
+Product Name:
+Standard PC ( i440FX + PIIX ,
+1996)
+Version :
+pc−i440fx −bionic
+If you keep non-live definitions around - like xml files - remember to update those as well.
+Note
+This also is documented along some more constraints and considerations at the Ubuntu Wiki
+QEMU usage for microvms
+QEMU became another use case being used in a container-like style providing an enhanced isolation compared
+to containers but being focused on initialization speed.
+To achieve that several components have been added: - the microvm machine type - alternative simple
+FW that can boot linux called qboot - qemu build with reduced features matching these use cases called
+qemu−system−x86−microvm
+For example if you happen to already have a stripped down workload that has all it would execute in an
+initrd you would run it maybe like the following:
+100
+
+$ sudo qemu−system−x86_64 −M ubuntu−q35 −cpu host −m 1024 −enable−kvm −serial mon:stdio −
+nographic −display curses −append ’console=ttyS0,115200,8n1’ −kernel vmlinuz−5.4.0−21 −initrd /boot/
+initrd.img−5.4.0−21−workload
+To run the same with microvm, qboot and the minimized qemu you would do the following
+1. run it with with type microvm, so change -M to −M microvm
+2. use the qboot bios, add −bios /usr/share/qemu/bios−microvm.bin
+3. install the feature-minimized qemu-system package,
+do $ sudo apt install qemu−system−x86−
+microvm
+An invocation will now look like:
+$ sudo qemu-system-x86_64 -M microvm -bios /usr/share/qemu/bios-microvm.bin -cpu host -m 1024 -enable-
+kvm -serial mon:stdio -nographic -display curses -append ‘console=ttyS0,115200,8n1’ -kernel vmlinuz-5.4.0-21
+-initrd /boot/initrd.img-5.4.0-21-workload
+That will have cut down the qemu, bios and virtual-hw initialization time down a lot. You will now - more
+than you already have before - spend the majority inside the guest which implies that further tuning probably
+has to go into that kernel and userspace initialization time.
+** Note ** For now microvm, the qboot bios and other components of this are rather new
+upstream and not as verified as many other parts of the virtualization stack. Therefore none
+of the above is the default. Further being the default would also mean many upgraders would
+regress finding a qemu that doesn’t have most features they are used to use. Due to that the
+qemu-system-x86-microvm package is intentionally a strong opt-in conflicting with the normal
+qemu-system-x86 package.
+libvirt
+The libvirt library is used to interface with different virtualization technologies. Before getting started with
+libvirt it is best to make sure your hardware supports the necessary virtualization extensions for KVM. Enter
+the following from a terminal prompt:
+kvm−ok
+A message will be printed informing you if your CPU does or does not support hardware virtualization.
+Note
+On many computers with processors supporting hardware assisted virtualization, it is necessary
+to activate an option in the BIOS to enable it.
+Virtual Networking
+There are a few different ways to allow a virtual machine access to the external network. The default virtual
+network configuration includes bridging and iptables rules implementing usermode networking, which uses
+the SLIRP protocol. Traffic is NATed through the host interface to the outside network.
+To enable external hosts to directly access services on virtual machines a different type of bridge than the
+default needs to be configured. This allows the virtual interfaces to connect to the outside network through
+the physical interface, making them appear as normal hosts to the rest of the network.
+There is a great example how to configure an own bridge and combining it with libvirt so that guests will
+use it at the netplan.io.
+101
+
+Installation
+To install the necessary packages, from a terminal prompt enter:
+sudo apt update
+sudo apt
+i n s t a l l qemu−kvm l i b v i r t −daemon−system
+After installing libvirt-daemon-system, the user used to manage virtual machines will need to be added to
+the libvirt group. This is done automatically for members of the sudo group, but needs to be done in additon
+for anyone else that should access system wide libvirt resources. Doing so will grant the user access to the
+advanced networking options.
+In a terminal enter:
+sudo adduser $USER l i b v i r t
+Note
+If the user chosen is the current user, you will need to log out and back in for the new group
+membership to take effect.
+You are now ready to install a Guest operating system. Installing a virtual machine follows the same process
+as installing the operating system directly on the hardware.
+You either need: - a way to automate the installation - a keyboard and monitor will need to be attached to
+the physical machine. - use cloud images which are meant to self-initialize (see Multipass and UVTool)
+In the case of virtual machines a Graphical User Interface (GUI) is analogous to using a physical keyboard
+and mouse on a real computer. Instead of installing a GUI the virt-viewer or virt-manager application can
+be used to connect to a virtual machine’s console using VNC. See Virtual Machine Manager / Viewer for
+more information.
+Virtual Machine Management
+The following section covers the command-line tools around virsh that are part of libvirt itself. But there
+are various

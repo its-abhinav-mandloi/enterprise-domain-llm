@@ -1,0 +1,4 @@
+[
+{"instruction":"ALTER TABLE ... DROP COLUMN errors out in PostgreSQL because other objects depend on the column. What do I need to add?","response":"You must specify CASCADE whenever something outside the table depends on the column, such as foreign key references or views. Indexes and table constraints that involve the column are removed automatically without needing it.","question_type":"troubleshooting"},
+{"instruction":"How do I change a column's data type in PostgreSQL 17 when no implicit or assignment cast exists, and what should I do afterwards?","response":"Use ALTER COLUMN ... SET DATA TYPE with a USING clause that spells out how to compute each new value from the old one, since USING is mandatory without an implicit or assignment cast. Afterwards run ANALYZE on the table because the column's statistics get removed.","question_type":"procedural"}
+]

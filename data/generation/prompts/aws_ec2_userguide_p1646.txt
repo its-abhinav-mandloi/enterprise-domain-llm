@@ -1,0 +1,114 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 1646, 1647, 1648
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+(Get-EC2Instance -InstanceId i-1234567890abcdef0).Instances.LaunchTime
+The following is example output.
+Monday, May 27, 2024 6:24:06 AM
+To ﬁnd the initial launch time
+Use the Get-EC2Instance cmdlet.
+(Get-EC2Instance -
+InstanceId i-1234567890abcdef0).Instances.NetworkInterfaces.Attachment.AttachTime
+The following is example output.
+Friday, April 19, 2024 12:47:08 AM
+Enable stop protection for your EC2 instances
+To prevent an instance from being accidentally stopped, you can enable stop protection for the 
+instance. Stop protection also protects your instance from accidental termination.
+The DisableApiStop attribute of the Amazon EC2 ModifyInstanceAttribute API controls 
+whether the instance can be stopped by using the Amazon EC2 console, the AWS CLI, or the 
+Amazon EC2 API. You can set the value of this attribute when you launch the instance, while the 
+instance is running, or while the instance is stopped.
+Considerations
+• Enabling stop protection does not prevent you from accidentally stopping an instance by 
+initiating a shutdown from the instance using an operating system command such as shutdown
+or poweroﬀ.
+• Enabling stop protection does not prevent AWS from stopping the instance when there is a
+scheduled event to stop the instance.
+• Enabling stop protection does not prevent Amazon EC2 Auto Scaling from terminating an 
+instance when the instance is unhealthy or during scale-in events. You can control whether an 
+Auto Scaling group can terminate a particular instance when scaling in by using instance scale-in 
+protection.
+Stop and start
+1624
+
+Amazon Elastic Compute Cloud
+User Guide
+• Stop protection not only prevents your instance from being accidentally stopped, but 
+also from accidental termination when using the console, AWS CLI, or API. However, it 
+does not automatically set the DisableApiTermination attribute. Note that when the
+DisableApiStop attribute is set to false, the DisableApiTermination attribute setting 
+determines whether the instance can be terminated using the console, AWS CLI, or API. For more 
+information see Terminate Amazon EC2 instances.
+• You can't enable stop protection for an instance with an instance store root volume.
+• You can't enable stop protection for Spot Instances.
+• The Amazon EC2 API follows an eventual consistency model when you enable or disable stop 
+protection. This means that the result of running commands to set the stop protection attribute 
+might not be immediately visible to all subsequent commands you run. For more information, 
+see Eventual consistency in the Amazon EC2 Developer Guide.
+Stop protection tasks
+• Enable stop protection for an instance at launch
+• Enable stop protection for a running or stopped instance
+• Disable stop protection for a running or stopped instance
+Enable stop protection for an instance at launch
+You can enable stop protection for an instance when launching the instance.
+Console
+To enable stop protection for an instance at launch
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+On the dashboard, choose Launch instance.
+3.
+Conﬁgure your instance in the new launch instance wizard.
+4.
+In the wizard, enable stop protection by choosing Enable for Stop protection under
+Advanced details.
+AWS CLI
+To enable stop protection for an instance at launch
+Stop and start
+1625
+
+Amazon Elastic Compute Cloud
+User Guide
+Use the run-instances command to launch the instance. Add the following parameter.
+--disable-api-stop
+PowerShell
+To enable stop protection for an instance at launch
+Use the New-EC2Instance cmdlet to launch the instance. Add the following parameter.
+-DisableApiStop $true
+Enable stop protection for a running or stopped instance
+You can enable stop protection for an instance while the instance is running or stopped.
+Console
+To enable stop protection for an instance
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the left navigation pane, choose Instances.
+3.
+Select the instance, and then choose Actions>Instance settings>Change stop protection.
+4.
+Select the Enable checkbox, and then choose Save.
+AWS CLI
+To enable stop protection for an instance
+Use the modify-instance-attribute command.
+aws ec2 modify-instance-attribute \ 
+ --instance-id i-1234567890abcdef0 \ 
+ --disable-api-stop
+PowerShell
+To enable stop protection for an instance
+Stop and start
+1626

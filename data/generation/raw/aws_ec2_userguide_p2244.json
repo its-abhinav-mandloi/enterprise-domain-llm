@@ -1,0 +1,4 @@
+[
+{"instruction":"My Windows user data script keeps running again after a reboot on an instance using EC2Launch v2. Why, and how do I stop it?","response":"EC2Launch v2 tracks the run state of user data, so if the script restarts the computer or is interrupted, the state remains pending and it runs again at the next boot. To avoid repeat runs, write the script so it is idempotent and only changes what is not already configured.","question_type":"troubleshooting"},
+{"instruction":"EC2Launch v2 initialized an EBS volume that I had formatted on Linux and our data is gone. Why did that happen?","response":"Before initializing, EC2Launch v2 treats a volume as empty if its first 4 KiB are blank or it lacks a Windows-recognizable layout such as MBR or GPT, which is the case for Linux-formatted disks. To protect data, list the volumes to initialize in the settings dialog box or agent-config.yml instead of relying on detection.","question_type":"troubleshooting"}
+]

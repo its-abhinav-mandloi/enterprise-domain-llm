@@ -1,0 +1,4 @@
+[
+{"instruction":"Which data type should I choose when creating a Systems Manager parameter that stores an AMI ID for Amazon EC2 launches?","response":"Set the parameter's data type to aws:ec2:image when you create it in Parameter Store. That choice makes Systems Manager check, whenever the parameter is created or changed, that the stored value really is a valid AMI ID, so bad values get rejected.","question_type":"factual"},
+{"instruction":"Users in our account get denied when they try to pick a Systems Manager parameter in the Amazon EC2 launch instance wizard instead of an AMI ID. Which IAM permissions are we missing?","response":"The IAM policy needs ssm:DescribeParameters so users can view and select parameters, and ssm:GetParameters so the wizard can retrieve the parameter values. You can also narrow the policy so that only specific parameters are accessible instead of all of them.","question_type":"troubleshooting"}
+]

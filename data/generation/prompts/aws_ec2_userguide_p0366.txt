@@ -1,0 +1,130 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 366, 367, 368
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+• None – There are no recommendations for this instance. This might occur if you've been opted 
+in to Compute Optimizer for less than 12 hours, or when the instance has been running for less 
+than 30 hours, or when the instance type is not supported by Compute Optimizer.
+View recommendations
+After you opt in to Compute Optimizer, you can view the ﬁndings that Compute Optimizer 
+generates for your EC2 instances in the Amazon EC2 console. You can then access the Compute 
+Optimizer console to view the recommendations. If you recently opted in, ﬁndings might not be 
+reﬂected in the EC2 console for up to 12 hours.
+To view recommendations for an instance using the Amazon EC2 console
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the navigation pane, choose Instances.
+3.
+Choose the instance ID to open the instance detail page.
+4.
+On the instance detail page, in the top summary section, locate AWS Compute Optimizer 
+ﬁnding. If there is a ﬁnding, we display the ﬁnding classiﬁcation and a link to view the details. 
+Otherwise, we display No recommendations available for this instance.
+5.
+If there is a ﬁnding, choose View detail. This opens the Recommendations for EC2 instances
+page in the Compute Optimizer console. The current instance type is labeled Current. There 
+are also up to three instance type recommendations, labeled Option 1, Option 2, and Option 
+3. This page also shows recent CloudWatch metric data for the instance.
+To view recommendations for all instances in all Regions
+You can view recommendations for all of your Amazon EC2 instances in all Regions using the 
+Compute Optimizer console. For more information, see Viewing EC2 instances recommendations
+and Viewing EC2 instance details in the AWS Compute Optimizer User Guide.
+Considerations for evaluating recommendations
+When you receive a recommendation, you must decide whether to act on it. Before changing an 
+instance type, consider the following:
+• The recommendations don’t forecast your usage. Recommendations are based on your historical 
+usage over the most recent 14-day time period. Be sure to choose an instance type that is 
+expected to meet your future resource needs.
+Compute Optimizer recommendations
+344
+
+Amazon Elastic Compute Cloud
+User Guide
+• Focus on the graphed metrics to determine whether actual usage is lower than instance capacity. 
+You can also view metric data (average, peak, percentile) in CloudWatch to further evaluate your 
+EC2 instance recommendations. For example, notice how CPU percentage metrics change during 
+the day and whether there are peaks that need to be accommodated. For more information, see
+Viewing Available Metrics in the Amazon CloudWatch User Guide.
+• Compute Optimizer might supply recommendations for burstable performance instances, which 
+are T3, T3a, and T2 instances. If you periodically burst above the baseline, make sure that you 
+can continue to do so based on the vCPUs of the new instance type. For more information, see
+Key concepts for burstable performance instances.
+• If you’ve purchased a Reserved Instance, your On-Demand Instance might be billed as a Reserved 
+Instance. Before you change your current instance type, ﬁrst evaluate the impact on Reserved 
+Instance utilization and coverage.
+• Consider conversions to newer generation instances, where possible.
+• When migrating to a diﬀerent instance family, make sure the current instance type and the new 
+instance type are compatible, for example, in terms of virtualization, architecture, or network 
+type. For more information, see Compatibility for changing the instance type.
+• Finally, consider the performance risk rating that's provided for each recommendation. 
+Performance risk indicates the amount of eﬀort you might need to spend to validate whether 
+the recommended instance type meets the performance requirements of your workload. We also 
+recommend rigorous load and performance testing before and after making any changes.
+Amazon EC2 instance type changes
+As your needs change, you might ﬁnd that your Amazon EC2 instance is too big or too small for 
+its workload. If this is the case, you can resize your instance by changing its instance type. For 
+example, if your t2.micro instance is too small for its workload, you can increase its size by 
+changing it to a bigger T2 instance type, such as t2.large. Or you can change it to another 
+instance type, such as m5.large. You might also want to change from a previous generation to a 
+current generation instance type to take advantage of some features, such as support for IPv6.
+If you want a recommendation for an instance type that is best able to handle your existing 
+workload, you can use AWS Compute Optimizer. For more information, see Get EC2 instance 
+recommendations from Compute Optimizer.
+When you change the instance type, you'll start paying the rate of the new instance type. For the 
+on-demand rates of all instance types, see Amazon EC2 On-Demand Pricing.
+Instance type changes
+345
+
+Amazon Elastic Compute Cloud
+User Guide
+To add additional storage to your instance without changing the instance type, add an EBS volume 
+to the instance. For more information, see Attach an Amazon EBS volume to an instance in the
+Amazon EBS User Guide.
+Which instructions to follow?
+There are diﬀerent instructions for changing the instance type. The instructions to use depend 
+on the instance's root volume, and whether the instance type is compatible with the instance's 
+current conﬁguration. For information about how compatibility is determined, see Compatibility 
+for changing the instance type.
+Use the following table to determine which instructions to follow.
+Root volume
+Compatibility
+Use these instructions
+EBS
+Compatible
+Change the instance type
+EBS
+Not compatible
+Migrate to a new instance type
+Instance store
+Not applicable
+Migrate to a new instance type
+Compatibility for changing the instance type
+You can change the instance type only if the instance's current conﬁguration is compatible with 
+the instance type that you want. If the instance type that you want is not compatible with the 
+instance's current conﬁguration, you must launch a new instance with a conﬁguration that is 
+compatible with the instance type, and then migrate your application to the new instance.
+Compatibility is determined through the following:
+Virtualization type
+Linux AMIs use one of two types of virtualization: paravirtual (PV) or hardware virtual machine 
+(HVM). If an instance was launched from a PV AMI, you can't change to an instance type that 
+is HVM only. For more information, see Virtualization types. To check the virtualization type of 
+your instance, check the Virtualization value on the details pane of the Instances screen in the 
+Amazon EC2 console.
+Instance type changes
+346

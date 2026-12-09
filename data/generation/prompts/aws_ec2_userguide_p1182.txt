@@ -1,0 +1,133 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 1182, 1183, 1184
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Create a role for identity federation. Follow the instructions in Create a role for a third-party 
+identity provider (federation) in the IAM User Guide.
+• IAM users:
+• Create a role that your user can assume. Follow the instructions in Create a role for an IAM user
+in the IAM User Guide.
+• (Not recommended) Attach a policy directly to a user or add a user to a user group. Follow the 
+instructions in Adding permissions to a user (console) in the IAM User Guide.
+Calculate the Spot placement score
+You can calculate a Spot placement score based on target capacity and compute requirements. For 
+more information, see the section called “How Spot placement score works”.
+Required permissions
+Ensure that you have the required permissions. For more information, see the section called 
+“Required permissions”.
+Options
+• Calculate using instance attributes
+• Calculate using instance types
+• Calculate using the AWS CLI
+Looking for an automated solution? Instead of following the manual steps in this user guide, you 
+can build a Spot placement score tracker dashboard that automatically captures and stores the 
+scores in Amazon CloudWatch. For more information, see Guidance for Building a Spot Placement 
+Score Tracker Dashboard on AWS.
+Local Zones
+To include Local Zones when using the Amazon EC2 console, your account must have at least one 
+Local Zone enabled. For more information, see Getting started with AWS Local Zones in the AWS 
+Local Zones User Guide.
+Spot Instances
+1160
+
+Amazon Elastic Compute Cloud
+User Guide
+Calculate using instance attributes
+To calculate a Spot placement score by specifying instance attributes
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the navigation pane, choose Spot Requests.
+3.
+Choose the down arrow next to Request Spot Instances and choose Calculate Spot Placement 
+Score.
+4.
+Choose Enter requirements.
+5.
+For Target capacity, enter your desired capacity in terms of the number of instances or vCPUs, 
+or the amount of memory (MiB).
+6.
+For Instance type requirements, to specify your compute requirements and let Amazon 
+EC2 identify the optimal instance types with these requirements, choose Specify instance 
+attributes that match your compute requirements.
+7.
+For vCPUs, enter the desired minimum and maximum number of vCPUs. To specify no limit, 
+select No minimum, No maximum, or both.
+8.
+For Memory (GiB), enter the desired minimum and maximum amount of memory. To specify 
+no limit, select No minimum, No maximum, or both.
+9.
+For CPU architecture, select the required instance architecture.
+10. (Optional) For Additional instance attributes, you can optionally specify one or more 
+attributes to express your compute requirements in more detail. Each additional attribute adds 
+a further constraint to your request. You can omit the additional attributes; when omitted, the 
+default values are used. For a description of each attribute and their default values, see get-
+spot-placement-scores.
+11. (Optional) To view the instance types with your speciﬁed attributes, expand Preview matching 
+instance types. To exclude instance types from being used in the placement evaluation, select 
+the instances and then choose Exclude selected instance types.
+12. Choose Load placement scores, and review the results.
+13. (Optional) To display the Spot placement score for speciﬁc Regions, for Regions to evaluate, 
+select the Regions to evaluate, and then choose Calculate placement scores.
+14. (Optional) Under Score options, select Include Local Zones.
+15. (Optional) To display the Spot placement score for the Availability Zones in the displayed
+Regions, select the Provide placement scores per Availability Zone checkbox. A list of 
+Spot Instances
+1161
+
+Amazon Elastic Compute Cloud
+User Guide
+scored Availability Zones is useful if you want to launch all of your Spot capacity into a single 
+Availability Zone.
+16. (Optional) To edit your compute requirements and get a new placement score, choose Edit, 
+make the necessary adjustments, and then choose Calculate placement scores.
+Calculate using instance types
+To calculate a Spot placement score by specifying instance types
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+2.
+In the navigation pane, choose Spot Requests.
+3.
+Choose the down arrow next to Request Spot Instances and choose Calculate Spot Placement 
+Score.
+4.
+Choose Enter requirements.
+5.
+For Target capacity, enter your desired capacity in terms of the number of instances or vCPUs, 
+or the amount of memory (MiB).
+6.
+For Instance type requirements, to specify the instance types to use, choose Manually select 
+instance types.
+7.
+Choose Select instance types, select the instance types to use, and then choose Select. To 
+quickly ﬁnd instance types, you can use the ﬁlter bar to ﬁlter the instance types by diﬀerent 
+properties.
+8.
+Choose Load placement scores, and review the results.
+9.
+(Optional) To display the Spot placement score for speciﬁc Regions, for Regions to evaluate, 
+select the Regions to evaluate, and then choose Calculate placement scores.
+10. (Optional) Under Score options, select Include Local Zones.
+11. (Optional) To display the Spot placement score for the Availability Zones in the displayed
+Regions, select the Provide placement scores per Availability Zone checkbox. A list of 
+scored Availability Zones is useful if you want to launch all of your Spot capacity into a single 
+Availability Zone.
+12. (Optional) To edit the list of instance types and get a new placement score, choose Edit, make 
+the necessary adjustments, and then choose Calculate placement scores.
+Spot Instances
+1162

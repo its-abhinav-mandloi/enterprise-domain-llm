@@ -1,0 +1,4 @@
+[
+{"instruction":"By default, will an extra EBS data volume survive when I terminate the EC2 instance, or does it depend on how it was attached?","response":"It depends on the method. A data volume attached at launch is preserved when added through the console but deleted when added through the CLI, and any data volume attached after launch is preserved; a root volume present at launch is deleted by default.","question_type":"comparative"},
+{"instruction":"What do I change in the console so the root EBS volume survives termination when launching a new EC2 instance?","response":"While configuring the launch, open Advanced in the Configure storage pane, expand the root volume under EBS volumes, and set Delete on termination to No, then review the Summary and launch. Keep in mind that preserved volumes continue to incur charges until you delete them.","question_type":"procedural"}
+]

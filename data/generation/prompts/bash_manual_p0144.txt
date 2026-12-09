@@ -1,0 +1,171 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GNU Bash Reference Manual (bash_manual_clean.txt), corpus pages 144, 145, 146
+TEXT:
+Chapter 8: Command Line Editing
+139
+sequence using the input read so far, or can take additional input
+to complete a longer key sequence). If Readline doesn’t receive any
+input within the timeout, it uses the shorter but complete key se-
+quence. Readline uses this value to determine whether or not input
+is available on the current input source (rl_instream by default).
+The value is specified in milliseconds, so a value of 1000 means that
+Readline will wait one second for additional input. If this variable
+is set to a value less than or equal to zero, or to a non-numeric
+value, Readline waits until another key is pressed to decide which
+key sequence to complete. The default value is 500.
+mark-directories
+If set to ‘on’, completed directory names have a slash appended.
+The default is ‘on’.
+mark-modified-lines
+When this variable is set to ‘on’, Readline displays an asterisk (‘*’)
+at the start of history lines which have been modified. This variable
+is ‘off’ by default.
+mark-symlinked-directories
+If set to ‘on’, completed names which are symbolic links to
+directories have a slash appended,
+subject to the value of
+mark-directories. The default is ‘off’.
+match-hidden-files
+This variable, when set to ‘on’, forces Readline to match files whose
+names begin with a ‘.’ (hidden files) when performing filename
+completion. If set to ‘off’, the user must include the leading ‘.’ in
+the filename to be completed. This variable is ‘on’ by default.
+menu-complete-display-prefix
+If set to ‘on’, menu completion displays the common prefix of the
+list of possible completions (which may be empty) before cycling
+through the list. The default is ‘off’.
+output-meta
+If set to ‘on’, Readline displays characters with the eighth bit set di-
+rectly rather than as a meta-prefixed escape sequence. The default
+is ‘off’, but Readline sets it to ‘on’ if the locale contains characters
+whose encodings may include bytes with the eighth bit set. This
+variable is dependent on the LC_CTYPE locale category, and its value
+may change if the locale changes.
+page-completions
+If set to ‘on’, Readline uses an internal pager resembling more(1) to
+display a screenful of possible completions at a time. This variable
+is ‘on’ by default.
+prefer-visible-bell
+See bell-style.
+
+Chapter 8: Command Line Editing
+140
+print-completions-horizontally
+If set to ‘on’, Readline displays completions with matches sorted
+horizontally in alphabetical order, rather than down the screen.
+The default is ‘off’.
+revert-all-at-newline
+If set to ‘on’, Readline will undo all changes to history lines before
+returning when executing accept-line. By default, history lines
+may be modified and retain individual undo lists across calls to
+readline(). The default is ‘off’.
+search-ignore-case
+If set to ‘on’, Readline performs incremental and non-incremental
+history list searches in a case-insensitive fashion. The default value
+is ‘off’.
+show-all-if-ambiguous
+This alters the default behavior of the completion functions. If set
+to ‘on’, words which have more than one possible completion cause
+the matches to be listed immediately instead of ringing the bell.
+The default value is ‘off’.
+show-all-if-unmodified
+This alters the default behavior of the completion functions in a
+fashion similar to show-all-if-ambiguous. If set to ‘on’, words which
+have more than one possible completion without any possible par-
+tial completion (the possible completions don’t share a common
+prefix) cause the matches to be listed immediately instead of ring-
+ing the bell. The default value is ‘off’.
+show-mode-in-prompt
+If set to ‘on’, add a string to the beginning of the prompt indicating
+the editing mode: emacs, vi command, or vi insertion. The mode
+strings are user-settable (e.g., emacs-mode-string).
+The default
+value is ‘off’.
+skip-completed-text
+If set to ‘on’, this alters the default completion behavior when in-
+serting a single match into the line. It’s only active when perform-
+ing completion in the middle of a word. If enabled, Readline does
+not insert characters from the completion that match characters
+after point in the word being completed, so portions of the word
+following the cursor are not duplicated. For instance, if this is en-
+abled, attempting completion when the cursor is after the first ‘e’
+in ‘Makefile’ will result in ‘Makefile’ rather than ‘Makefilefile’,
+assuming there is a single possible completion. The default value
+is ‘off’.
+vi-cmd-mode-string
+If the show-mode-in-prompt variable is enabled, this string is dis-
+played immediately before the last line of the primary prompt when
+
+Chapter 8: Command Line Editing
+141
+vi editing mode is active and in command mode. The value is ex-
+panded like a key binding, so the standard set of meta- and control-
+prefixes and backslash escape sequences is available. The ‘\1’ and
+‘\2’ escapes begin and end sequences of non-printing characters,
+which can be used to embed a terminal control sequence into the
+mode string. The default is ‘(cmd)’.
+vi-ins-mode-string
+If the show-mode-in-prompt variable is enabled, this string is dis-
+played immediately before the last line of the primary prompt when
+vi editing mode is active and in insertion mode. The value is ex-
+panded like a key binding, so the standard set of meta- and control-
+prefixes and backslash escape sequences is available. The ‘\1’ and
+‘\2’ escapes begin and end sequences of non-printing characters,
+which can be used to embed a terminal control sequence into the
+mode string. The default is ‘(ins)’.
+visible-stats
+If set to ‘on’, a character denoting a file’s type is appended to the
+filename when listing possible completions. The default is ‘off’.
+Key Bindings
+The syntax for controlling key bindings in the init file is simple.
+First you
+need to find the name of the command that you want to change. The following
+sections contain tables of the command name, the default keybinding, if any,
+and a short description of what the command does.
+Once you know the name of the command, simply place on a line in the init
+file the name of the key you wish to bind the command to, a colon, and then
+the name of the command. There can be no space between the key name and
+the colon – that will be interpreted as part of the key name. The name of
+the key can be expressed in different ways, depending on what you find most
+comfortable.
+In addition to command names, Readline allows keys to be bound to a string
+that is inserted when the key is pressed (a macro). The difference between a
+macro and a command is that a macro is enclosed in single or double quotes.
+The bind -p command displays Readline function names and bindings in a
+format that can be put directly into an initialization file. See Section 4.2 [Bash
+Builtins], page 61.
+keyname: function-name or macro
+keyname is the name of a key spelled out in English. For example:
+Control-u: universal-argument
+Meta-Rubout: backward-kill-word
+Control-o: "> output"
+In
+the
+example
+above,
+C-u
+is
+bound
+to
+the
+function
+universal-argument,
+M-DEL
+is
+bound
+to
+t

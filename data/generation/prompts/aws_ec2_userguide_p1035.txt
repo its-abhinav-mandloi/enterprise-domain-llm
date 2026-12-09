@@ -1,0 +1,140 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 1035, 1036, 1037
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Note
+No Upfront Reserved Instances are based on a contractual obligation to pay monthly for 
+the entire term of the reservation. For this reason, a successful billing history is required 
+before you can purchase No Upfront Reserved Instances.
+Generally speaking, you can save more money making a higher upfront payment for Reserved 
+Instances. You can also ﬁnd Reserved Instances oﬀered by third-party sellers at lower prices 
+and shorter term lengths on the Reserved Instance Marketplace. For more information, see Sell 
+Reserved Instances for Amazon EC2 in the Reserved Instance Marketplace.
+Oﬀering class
+If your computing needs change, you might be able to modify or exchange your Reserved Instance, 
+depending on the oﬀering class.
+• Standard: These provide the most signiﬁcant discount, but can only be modiﬁed. Standard 
+Reserved Instances can't be exchanged.
+• Convertible: These provide a lower discount than Standard Reserved Instances, but can be 
+exchanged for another Convertible Reserved Instance with diﬀerent instance attributes. 
+Convertible Reserved Instances can also be modiﬁed.
+For more information, see Types of Reserved Instances (oﬀering classes).
+Important
+After you purchase a Reserved Instance, you cannot cancel your purchase. However, you 
+might be able to modify, exchange, or sell your Reserved Instance if your needs change.
+For more information, see the Amazon EC2 Reserved Instances Pricing page.
+Regional and zonal Reserved Instances (scope)
+When you purchase a Reserved Instance, you determine the scope of the Reserved Instance. The 
+scope is either regional or zonal.
+Reserved Instances
+1013
+
+Amazon Elastic Compute Cloud
+User Guide
+• Regional: When you purchase a Reserved Instance for a Region, it's referred to as a regional
+Reserved Instance.
+• Zonal: When you purchase a Reserved Instance for a speciﬁc Availability Zone, it's referred to as a
+zonal Reserved Instance.
+The scope does not aﬀect the price. You pay the same price for a regional or zonal Reserved 
+Instance. For more information about Reserved Instance pricing, see Key variables that determine 
+Reserved Instance pricing and Amazon EC2 Reserved Instances Pricing.
+For more information about how to specify the scope of a Reserved Instance, see RI Attributes, 
+speciﬁcally the Availability Zone bullet.
+Diﬀerences between regional and zonal Reserved Instances
+The following table highlights some key diﬀerences between regional Reserved Instances and 
+zonal Reserved Instances:
+ 
+Regional Reserved Instances
+Zonal Reserved Instances
+Ability to reserve capacity
+A regional Reserved Instance 
+does not reserve capacity.
+A zonal Reserved Instance 
+reserves capacity in the 
+speciﬁed Availability Zone.
+Availability Zone ﬂexibility
+The Reserved Instance 
+discount applies to instance 
+usage in any Availability Zone 
+in the speciﬁed Region.
+No Availability Zone ﬂexibili 
+ty—the Reserved Instance 
+discount applies to instance 
+usage in the speciﬁed 
+Availability Zone only.
+Instance size ﬂexibility
+The Reserved Instance 
+discount applies to instance 
+usage within the instance 
+family, regardless of size.
+Only supported on Amazon 
+Linux/Unix Reserved 
+No instance size ﬂexibility
+—the Reserved Instance 
+discount applies to instance 
+usage for the speciﬁed 
+instance family and instance 
+size only.
+Reserved Instances
+1014
+
+Amazon Elastic Compute Cloud
+User Guide
+ 
+Regional Reserved Instances
+Zonal Reserved Instances
+Instances with default t 
+enancy. For more informati 
+on, see Instance size ﬂexibility 
+determined by normalization 
+factor.
+Queuing a purchase
+You can queue purchases for 
+regional Reserved Instances.
+You can't queue purchases for 
+zonal Reserved Instances.
+For more information and examples, see How Reserved Instance discounts are applied.
+Types of Reserved Instances (oﬀering classes)
+The oﬀering class of a Reserved Instance is either Standard or Convertible. A Standard Reserved 
+Instance provides a more signiﬁcant discount than a Convertible Reserved Instance, but you can't 
+exchange a Standard Reserved Instance. You can exchange Convertible Reserved Instances. You can 
+modify Standard and Convertible Reserved Instances.
+The conﬁguration of a Reserved Instance comprises a single instance type, platform, scope, and 
+tenancy over a term. If your computing needs change, you might be able to modify or exchange 
+your Reserved Instance.
+Diﬀerences between Standard and Convertible Reserved Instances
+The following are the diﬀerences between Standard and Convertible Reserved Instances.
+ 
+Standard Reserved Instance
+Convertible Reserved 
+Instance
+Modify Reserved Instances
+Some attributes can be 
+modiﬁed. For more informati 
+on, see Modify Reserved 
+Instances.
+Some attributes can be 
+modiﬁed. For more informati 
+on, see Modify Reserved 
+Instances.
+Exchange Reserved Instances
+Can't be exchanged.
+Can be exchanged during the 
+term for another Convertib 
+Reserved Instances
+1015

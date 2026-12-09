@@ -1,0 +1,101 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 49, 50, 51
+TEXT:
+5. In the Password expiration dialog box, select Require password change every …​ days and
+enter a positive whole number representing the number of days after which the password
+expires.
+6. Click Change.
+The web console immediately shows the date of the future password change request on the
+Password line.
+7.5. EDITING USER GROUPS USING THE COMMAND LINE
+A user belongs to a certain set of groups that allow a logical collection of users with a similar access to
+files and folders. You can edit the primary and supplementary user groups from the command line to
+change the user’s permissions.
+7.5.1. Primary and supplementary user groups
+A group is an entity which ties together multiple user accounts for a common purpose, such as granting
+access to particular files.
+On RHEL, user groups can act as primary or supplementary. Primary and supplementary groups have
+the following properties:
+Primary group
+Every user has just one primary group at all times.
+You can change the user’s primary group.
+Supplementary groups
+You can add an existing user to an existing supplementary group to manage users with the
+same security and access privileges within the group.
+Red Hat Enterprise Linux 9 Configuring basic system settings
+48
+
+Users can be members of zero, one, or multiple supplementary groups.
+7.5.2. Listing the primary and supplementary groups of a user
+You can list the groups of users to see which primary and supplementary groups they belong to.
+Procedure
+Display the names of the primary and any supplementary group of a user:
+$ groups user-name
+If you do not provide a user name, the command displays the group membership for the current
+user. The first group is the primary group followed by the optional supplementary groups.
+Example 7.3. Listing of groups for user sarah:
+$ groups sarah
+The output displays:
+sarah : sarah wheel developer
+User sarah has a primary group sarah and is a member of supplementary groups wheel and 
+developer.
+7.5.3. Changing the primary group of a user
+You can change the primary group of an existing user to a new group.
+Prerequisites
+1. root access
+2. The new group must exist
+Procedure
+Change the primary group of a user:
+# usermod -g <group-name> <user-name>
+NOTE
+When you change a user’s primary group, the command also automatically
+changes the group ownership of all files in the user’s home directory to the new
+primary group. You must fix the group ownership of files outside of the user’s
+home directory manually.
+Verify that you changed the primary group of the user:
+CHAPTER 7. MANAGING USERS AND GROUPS
+49
+
+$ groups <username>
+7.5.4. Adding a user to a supplementary group from the command line
+You can add a user to a supplementary group to manage permissions or enable access to certain files or
+devices.
+Prerequisites
+You have root access
+Procedure
+To add a group to the supplementary groups of the user, use:
+# usermod --append -G <group_name> <username>
+Verification
+To verify the new groups is added to the supplementary groups of the user sysadmin, use:
+# groups <username>
+7.5.5. Removing a user from a supplementary group
+You can remove an existing user from a supplementary group to limit their permissions or access to files
+and devices.
+Prerequisites
+You have root access
+Procedure
+Remove a user from a supplementary group:
+# gpasswd -d <user-name> <group-name>
+Verification
+Verify that you removed the user sarah from the secondary group developers:
+$ groups <username>
+7.5.6. Changing all of the supplementary groups of a user
+You can overwrite the list of supplementary groups that you want the user to remain a member of.
+Prerequisites
+You have root access.
+Red Hat Enterprise Linux 9 Configuring basic system settings
+50

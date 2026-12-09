@@ -1,0 +1,124 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 117, 118, 119
+TEXT:
+Data Definition
+GRANT SELECT ON mytable TO PUBLIC;
+GRANT SELECT, UPDATE, INSERT ON mytable TO admin;
+GRANT SELECT (col1), UPDATE (col1) ON mytable TO miriam_rw;
+Then psql's \dp command would show:
+=> \dp mytable
+ Access privileges
+ Schema | Name | Type | Access privileges | Column
+ privileges | Policies
+--------+---------+-------+------------------------
++-----------------------+----------
+ public | mytable | table | miriam=arwdDxtm/miriam+| col1: 
+ +|
+ | | | =r/miriam +| 
+ miriam_rw=rw/miriam |
+ | | | admin=arw/miriam | 
+ |
+(1 row)
+If the “Access privileges” column is empty for a given object, it means the object has default
+privileges (that is, its privileges entry in the relevant system catalog is null). Default privileges always
+include all privileges for the owner, and can include some privileges for PUBLIC depending on
+the object type, as explained above. The first GRANT or REVOKE on an object will instantiate the
+default privileges (producing, for example, miriam=arwdDxt/miriam) and then modify them
+per the specified request. Similarly, entries are shown in “Column privileges” only for columns
+with nondefault privileges. (Note: for this purpose, “default privileges” always means the built-in
+default privileges for the object's type. An object whose privileges have been affected by an ALTER
+DEFAULT PRIVILEGES command will always be shown with an explicit privilege entry that
+includes the effects of the ALTER.)
+Notice that the owner's implicit grant options are not marked in the access privileges display. A * will
+appear only when grant options have been explicitly granted to someone.
+The “Access privileges” column shows (none) when the object's privileges entry is non-null but
+empty. This means that no privileges are granted at all, even to the object's owner — a rare situation.
+(The owner still has implicit grant options in this case, and so could re-grant her own privileges; but
+she has none at the moment.)
+5.9. Row Security Policies
+In addition to the SQL-standard privilege system available through GRANT, tables can have row
+security policies that restrict, on a per-user basis, which rows can be returned by normal queries or
+inserted, updated, or deleted by data modification commands. This feature is also known as Row-Level
+Security. By default, tables do not have any policies, so that if a user has access privileges to a table
+according to the SQL privilege system, all rows within it are equally available for querying or updating.
+When row security is enabled on a table (with ALTER TABLE ... ENABLE ROW LEVEL
+SECURITY), all normal access to the table for selecting rows or modifying rows must be allowed by
+a row security policy. (However, the table's owner is typically not subject to row security policies.) If
+no policy exists for the table, a default-deny policy is used, meaning that no rows are visible or can
+be modified. Operations that apply to the whole table, such as TRUNCATE and REFERENCES, are
+not subject to row security.
+Row security policies can be specific to commands, or to roles, or to both. A policy can be specified
+to apply to ALL commands, or to SELECT, INSERT, UPDATE, or DELETE. Multiple roles can be
+assigned to a given policy, and normal role membership and inheritance rules apply.
+81
+
+Data Definition
+To specify which rows are visible or modifiable according to a policy, an expression is required that
+returns a Boolean result. This expression will be evaluated for each row prior to any conditions or
+functions coming from the user's query. (The only exceptions to this rule are leakproof functions,
+which are guaranteed to not leak information; the optimizer may choose to apply such functions ahead
+of the row-security check.) Rows for which the expression does not return true will not be processed.
+Separate expressions may be specified to provide independent control over the rows which are visible
+and the rows which are allowed to be modified. Policy expressions are run as part of the query and
+with the privileges of the user running the query, although security-definer functions can be used to
+access data not available to the calling user.
+Superusers and roles with the BYPASSRLS attribute always bypass the row security system when
+accessing a table. Table owners normally bypass row security as well, though a table owner can choose
+to be subject to row security with ALTER TABLE ... FORCE ROW LEVEL SECURITY.
+Enabling and disabling row security, as well as adding policies to a table, is always the privilege of
+the table owner only.
+Policies are created using the CREATE POLICY command, altered using the ALTER POLICY
+command, and dropped using the DROP POLICY command. To enable and disable row security for
+a given table, use the ALTER TABLE command.
+Each policy has a name and multiple policies can be defined for a table. As policies are table-specific,
+each policy for a table must have a unique name. Different tables may have policies with the same
+name.
+When multiple policies apply to a given query, they are combined using either OR (for permissive
+policies, which are the default) or using AND (for restrictive policies). This is similar to the rule that a
+given role has the privileges of all roles that they are a member of. Permissive vs. restrictive policies
+are discussed further below.
+As a simple example, here is how to create a policy on the account relation to allow only members
+of the managers role to access rows, and only rows of their accounts:
+CREATE TABLE accounts (manager text, company text, contact_email
+ text);
+ALTER TABLE accounts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY account_managers ON accounts TO managers
+ USING (manager = current_user);
+The policy above implicitly provides a WITH CHECK clause identical to its USING clause, so that
+the constraint applies both to rows selected by a command (so a manager cannot SELECT, UPDATE,
+or DELETE existing rows belonging to a different manager) and to rows modified by a command (so
+rows belonging to a different manager cannot be created via INSERT or UPDATE).
+If no role is specified, or the special user name PUBLIC is used, then the policy applies to all users
+on the system. To allow all users to access only their own row in a users table, a simple policy
+can be used:
+CREATE POLICY user_policy ON users
+ USING (user_name = current_user);
+This works similarly to the previous example.
+To use a different policy for rows that are being added to the table compared to those rows that are
+visible, multiple policies can be combined. This pair of policies would allow all users to view all rows
+in the users table, but only modify their own:
+82
+
+Data Definition
+CREATE POLICY user_sel_policy ON users
+ FOR SELECT
+ USING (true);
+CREATE POLICY user_mod_policy ON users
+ USING (user_name = current_user);
+In a SELECT command, these two policies are combined using OR, with the net effect being that all
+rows can be selected. In other command types, only the second policy applies, so that the effects are
+the same

@@ -1,0 +1,109 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 36, 37, 38
+TEXT:
+You have installed the RHEL 9 web console.
+You have enabled the cockpit service.
+Your user account is allowed to log in to the web console.
+For instructions, see Installing and enabling the web console .
+Procedure
+1. Log in to the RHEL 9 web console.
+For details, see Logging in to the web console .
+2. Click Logs.
+3. Click Toggle filters.
+4. To change the default log filtering, use the Time, Priority, and Identifier drop-down menus.
+5. Optional: By default, the web console shows the latest log entries. To filter by a specific time
+range, click the Expand button.
+6. Click the → button (right pointing arrow) to apply your filters.
+7. View details about a log entry by clicking the selected log entry.
+6.4.3. Text search options for filtering logs in the web console
+The text search option functionality provides a wide variety of options for filtering logs. You can use the
+predefined options in three drop-down menus or directly type the search expression.
+Drop-down menus
+You can use three drop-down menus that you can use to specify the main parameters of your search:
+Time: This drop-down menu contains predefined searches for different time ranges of your
+search.
+i
+i
+h
+d
+d
+d
+f
+d ff
+l
+l
+d
+CHAPTER 6. TROUBLESHOOTING PROBLEMS BY USING LOG FILES
+35
+
+Priority: This drop-down menu provides options for different priority levels. It corresponds to
+the journalctl --priority option. The default priority value is Error and above. It is set every
+time you do not specify any other priority.
+Identifier: In this drop-down menu, you can select an identifier that you want to filter.
+Corresponds to the journalctl --identifier option.
+Quantifiers
+You can specify six quantifiers in your search. See the Options for filtering logs section for more
+information.
+Log fields
+To search for specific log entries, specify both the field name and the value you want to find.
+Free-form text search in logs messages
+You can filter any text string of your choice in the logs messages. The string can also be in the form of a
+regular expressions.
+Example 6.1. Advanced logs filtering I
+Filter all log messages identified by systemd since September 22, 2025 midnight and journal field
+'JOB_TYPE' is either start or restart.
+1. Click Toggle filters.
+2. Type identifier:systemd since:2025-09-22 JOB_TYPE=start,restart to the Filters field.
+3. Click the → button (right pointing arrow) to apply your filters.
+4. Check the results.
+Example 6.2. Advanced logs filtering II
+Red Hat Enterprise Linux 9 Configuring basic system settings
+36
+
+Filter log messages from the cockpit.service systemd unit during the previous boot that contains 
+error or fail.
+1. Click Toggle filters.
+2. Type service:cockpit boot:-1 error|fail to the Filters field.
+3. Click the → button (right pointing arrow) to apply your filters.
+4. Check the results.
+6.4.4. Using a text search box to filter logs in the web console
+You can filter logs according to different parameters by using the text search box in the web console.
+The search combines usage of the filtering drop-down menus, quantifiers, log fields, and free-form
+string search.
+Prerequisites
+You have installed the RHEL 9 web console.
+You have enabled the cockpit service.
+Your user account is allowed to log in to the web console.
+For instructions, see Installing and enabling the web console .
+Procedure
+1. Log in to the RHEL 9 web console.
+For details, see Logging in to the web console .
+2. Click Logs.
+3. Use the drop-down menus to specify the three main quantifiers - time range, priority, and
+identifier(s) - you want to filter.
+The Priority quantifier always has to have a value. If you do not specify it, it automatically filters
+the Error and above priority. Notice that the options you set reflect in the text search box.
+4. Specify the log field you want to filter.
+You can add several log fields.
+5. You can use a free-form string to search for anything else. The search box also accepts regular
+expressions.
+6.4.5. Options for logs filtering
+You can use the web console log filtering capabilities, which are based on journalctl command-line
+options. Many of these filtering options are available through the drop-down menus in the web console
+interface, providing a graphical alternative to command-line log filtering.
+CHAPTER 6. TROUBLESHOOTING PROBLEMS BY USING LOG FILES
+37

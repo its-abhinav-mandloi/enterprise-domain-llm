@@ -1,0 +1,4 @@
+[
+{"instruction":"last_value() over my ordered window in PostgreSQL gives results that aren't the last row of the partition. How do I fix that?","response":"By default the window frame runs from the partition start through the last peer of the current row, which makes last_value (and sometimes nth_value) unhelpful. Redefine the frame by adding a suitable RANGE, ROWS or GROUPS frame specification to the OVER clause.","question_type":"troubleshooting"},
+{"instruction":"Which PostgreSQL function reports whether a MERGE statement inserted, updated or deleted each row, and where is it allowed?","response":"merge_action() returns the command executed for the current row as text, namely INSERT, UPDATE or DELETE. It may only appear in the RETURNING list of a MERGE command, and using it anywhere else in a query raises an error.","question_type":"factual"}
+]

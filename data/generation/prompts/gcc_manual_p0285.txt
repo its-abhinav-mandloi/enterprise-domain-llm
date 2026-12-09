@@ -1,0 +1,175 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 285, 286, 287
+TEXT:
+Chapter 3: GCC Command Options
+273
+option also affects __builtin_FILE() during compilation. See also -ffile-
+prefix-map and -fcanon-prefix-map.
+-fexec-charset=charset
+Set the execution character set, used for string and character constants. The
+default is UTF-8. charset can be any encoding supported by the system’s iconv
+library routine.
+-fwide-exec-charset=charset
+Set the wide execution character set, used for wide string and character con-
+stants. The default is one of UTF-32BE, UTF-32LE, UTF-16BE, or UTF-16LE,
+whichever corresponds to the width of wchar_t and the big-endian or little-
+endian byte order being used for code generation. As with -fexec-charset,
+charset can be any encoding supported by the system’s iconv library rou-
+tine; however, you will have problems with encodings that do not fit exactly in
+wchar_t.
+-finput-charset=charset
+Set the input character set, used for translation from the character set of the
+input file to the source character set used by GCC.
+The default is UTF-8.
+charset can be any encoding supported by the system’s iconv library routine.
+If the input character set is UTF-8, warnings about ill-formed code unit se-
+quences are issued if -Winvalid-utf8 is enabled.
+Otherwise no diagnostics
+are issued when the input character set matches the execution character set.
+If they are different, ill-formed code unit sequences result in an error during
+transcoding to the execution character set.
+-fpch-deps
+When using precompiled headers (see Section 3.22 [Precompiled Headers],
+page 563), this flag causes the dependency-output flags to also list the
+files from the precompiled header’s dependencies.
+If not specified, only the
+precompiled header are listed and not the files that were used to create it,
+because those files are not consulted when a precompiled header is used.
+-fpch-preprocess
+This option allows use of a precompiled header (see Section 3.22 [Precompiled
+Headers], page 563) together with -E. It inserts a special #pragma, #pragma
+GCC pch_preprocess "filename" in the output to mark the place where the
+precompiled header was found, and its filename. When -fpreprocessed is in
+use, GCC recognizes this #pragma and loads the PCH.
+This option is off by default, because the resulting preprocessed output is only
+really suitable as input to GCC. It is switched on by -save-temps.
+You should not write this #pragma in your own code, but it is safe to edit the
+filename if the PCH file is available in a different location. The filename may
+be absolute or it may be relative to GCC’s current directory.
+-fworking-directory
+Enable generation of linemarkers in the preprocessor output that let the com-
+piler know the current working directory at the time of preprocessing. When
+this option is enabled, the preprocessor emits, after the initial linemarker, a
+
+274
+Using the GNU Compiler Collection (GCC)
+second linemarker with the current working directory followed by two slashes.
+GCC uses this directory, when it’s present in the preprocessed input, as the di-
+rectory emitted as the current working directory in some debugging information
+formats. This option is implicitly enabled if debugging information is enabled,
+but this can be inhibited with the negated form -fno-working-directory. If
+the -P flag is present in the command line, this option has no effect, since no
+#line directives are emitted whatsoever.
+-C
+--comments
+Do not discard comments. All comments are passed through to the output file,
+except for comments in processed directives, which are deleted along with the
+directive.
+You should be prepared for side effects when using -C; it causes the preproces-
+sor to treat comments as tokens in their own right. For example, comments
+appearing at the start of what would be a directive line have the effect of turn-
+ing that line into an ordinary source line, since the first token on the line is no
+longer a ‘#’.
+-CC
+--comments-in-macros
+Do not discard comments, including during macro expansion. This is like -C,
+except that comments contained within macros are also passed through to the
+output file where the macro is expanded.
+In addition to the side effects of the -C option, the -CC option causes all C++-
+style comments inside a macro to be converted to C-style comments.
+This
+is to prevent later use of that macro from inadvertently commenting out the
+remainder of the source line.
+The -CC option is generally used to support lint comments.
+-P
+--no-line-commands
+Inhibit generation of linemarkers in the output from the preprocessor. This
+might be useful when running the preprocessor on something that is not C code,
+and will be sent to a program which might be confused by the linemarkers.
+-traditional
+--traditional
+-traditional-cpp
+--traditional-cpp
+Try to imitate the behavior of pre-standard C preprocessors, as opposed to ISO
+C preprocessors. See the GNU CPP manual for details.
+Note that GCC does not otherwise attempt to emulate a pre-standard C com-
+piler, and these options are only supported with the -E switch, or when invoking
+CPP explicitly.
+
+Chapter 3: GCC Command Options
+275
+-trigraphs
+--trigraphs
+Support ISO C trigraphs. These are three-character sequences, all starting with
+‘??’, that are defined by ISO C to stand for single characters. For example, ‘??/’
+stands for ‘\’, so ‘'??/n'’ is a character constant for a newline.
+The nine trigraphs and their replacements are
+Trigraph:
+??(
+??)
+??<
+??>
+??=
+??/
+??'
+??!
+??-
+Replacement:
+[
+]
+{
+}
+#
+\
+^
+|
+~
+By default, GCC ignores trigraphs, but in standard-conforming modes it con-
+verts them. See the -std and -ansi options.
+-remap
+Enable special code to work around file systems which only permit very short
+file names, such as MS-DOS.
+-H
+--trace-includes
+Print the name of each header file used, in addition to other normal activities.
+Each name is indented to show how deep in the ‘#include’ stack it is. Precom-
+piled header files are also printed, even if they are found to be invalid; an invalid
+precompiled header file is printed with ‘...x’ and a valid one with ‘...!’ .
+-dletters
+--dump=letters
+--dump letters
+Says to make debugging dumps during compilation as specified by letters. The
+flags documented here are those relevant to the preprocessor. Other letters
+are interpreted by the compiler proper, or reserved for future versions of GCC,
+and so are silently ignored. If you specify letters whose behavior conflicts, the
+result is undefined. See Section 3.19 [Developer Options], page 298, for more
+information.
+-dM
+--dump=M
+Instead of the normal output, generate a list of ‘#define’ directives
+for all the macros defined during the execution of the preprocessor,
+including predefined macros. This gives you a way of finding out
+what is predefined in your version of the preprocessor. Assuming
+you have no file foo.h, the command
+touch foo.h; cpp -dM foo.h
+shows all the predefined macros.
+If you use -dM without the -E option, -dM is interpreted as a syn-
+onym for -fdump-rtl-mach. See Section “Developer Options” in
+gcc.
+-dD
+--dump=D
+Like -

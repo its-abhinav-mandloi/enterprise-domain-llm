@@ -1,0 +1,4 @@
+[
+{"instruction":"From the AWS CLI, how can I check whether Allowed AMIs is enabled in my account and which image criteria are configured?","response":"Run aws ec2 get-allowed-images-settings, which returns the current State (for example audit-mode) together with the ImageCriteria list and a ManagedBy value. If you work in PowerShell, the Get-EC2AllowedImagesSetting cmdlet gives you the equivalent information.","question_type":"procedural"},
+{"instruction":"While Allowed AMIs is in audit mode, the EC2 console shows Allowed image = No for one of our AMIs. What will that mean for our users after we turn the feature on?","response":"A value of No means the AMI fails the Allowed AMIs criteria, so once the feature is enabled it will not be visible or usable by people in your account. A Yes value means it meets the criteria and stays available; this check only works in audit mode.","question_type":"troubleshooting"}
+]

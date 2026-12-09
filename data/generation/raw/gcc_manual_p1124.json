@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "On AIX with GCC, the library and the assembler seem to disagree about floating-point number formats. What can I do?",
+  "response": "AIX National Language Support lets compilers and assemblers use locale-specific number formats, such as a comma instead of a period for decimal fractions, and the library linked by GCC may not produce what the assembler accepts. Export the LANG environment variable as C or En_US to get around the mismatch.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "Why does -2147483648 turn out positive in C code compiled with GCC?",
+  "response": "Under ISO C rules the literal 2147483648 is too large for int, so it is given the type unsigned long int. Negating that unsigned value just yields 2147483648 again, which is why the expression ends up positive instead of negative.",
+  "question_type": "conceptual"
+ }
+]

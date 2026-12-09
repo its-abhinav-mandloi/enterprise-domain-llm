@@ -1,0 +1,131 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: RHEL 9 - Configuring basic system settings (redhat_sysadmin_clean.txt), corpus pages 7, 8, 9
+TEXT:
+CHAPTER 1. CONFIGURING AND MANAGING BASIC NETWORK
+ACCESS
+NetworkManager creates a connection profile for each Ethernet adapter that is installed in a host. By
+default, this profile uses DHCP for both IPv4 and IPv6 connections. Modify this automatically-created
+profile or add a new one in the following cases:
+The network requires custom settings, such as a static IP address configuration.
+You require multiple profiles because the host roams among different networks.
+Red Hat Enterprise Linux provides administrators different options to configure Ethernet connections.
+For example:
+Use nmcli to configure connections on the command line.
+Use nmtui to configure connections in a text-based user interface.
+Use the GNOME Settings menu or nm-connection-editor application to configure connections
+in a graphical interface.
+Use nmstatectl to configure connections through the Nmstate API.
+Use RHEL system roles to automate the configuration of connections on one or multiple hosts.
+1.1. CONFIGURING THE NETWORK AND HOST NAME IN THE
+GRAPHICAL INSTALLATION MODE
+Follow the steps in this procedure to configure your network and host name.
+Procedure
+1. From the Installation Summary window, click Network and Host Name.
+2. From the list in the left-hand pane, select an interface. The details are displayed in the right-
+hand pane.
+3. Toggle the ON/OFF switch to enable or disable the selected interface.
+You cannot add or remove interfaces manually.
+4. Click + to add a virtual network interface, which can be either: Team (deprecated), Bond, Bridge,
+or VLAN.
+5. Click - to remove a virtual interface.
+6. Click Configure to change settings such as IP addresses, DNS servers, or routing configuration
+for an existing interface (both virtual and physical).
+7. Type a host name for your system in the Host Name field.
+The host name can either be a fully qualified domain name (FQDN) in the format 
+hostname.domainname, or a short host name without the domain. Many networks have a
+Dynamic Host Configuration Protocol (DHCP) service that automatically supplies connected
+systems with a domain name. To allow the DHCP service to assign the domain name to this
+system, specify only the short host name.
+Red Hat Enterprise Linux 9 Configuring basic system settings
+6
+
+Host names can only contain alphanumeric characters and - or .. Host name should be equal to
+or less than 64 characters. Host names cannot start or end with - and .. To be compliant with
+DNS, each part of a FQDN should be equal to or less than 63 characters and the FQDN total
+length, including dots, should not exceed 255 characters.
+The value localhost means that no specific static host name for the target system is
+configured, and the actual host name of the installed system is configured during the
+processing of the network configuration, for example, by NetworkManager using DHCP or DNS.
+When using static IP and host name configuration, it depends on the planned system use case
+whether to use a short name or FQDN. Red Hat Identity Management configures FQDN during
+provisioning but some 3rd party software products may require a short name. In either case, to
+ensure availability of both forms in all situations, add an entry for the host in /etc/hosts in the
+format IP FQDN short-alias.
+8. Click Apply to apply the host name to the installer environment.
+9. Alternatively, in the Network and Hostname window, you can choose the Wireless option. Click 
+Select network in the right-hand pane to select your wifi connection, enter the password if
+required, and click Done.
+Additional resources
+Automatically installing RHEL
+For more information about network device naming standards, see Configuring and managing
+networking.
+1.2. CONFIGURING AN ETHERNET CONNECTION BY USING NMCLI
+If you connect a host to the network over Ethernet, you can manage the connection’s settings on the
+command line by using the nmcli utility.
+Prerequisites
+A physical or virtual Ethernet Network Interface Controller (NIC) exists in the server’s
+configuration.
+Procedure
+1. List the NetworkManager connection profiles:
+# nmcli connection show
+NAME UUID TYPE DEVICE
+Wired connection 1 a5eb6490-cc20-3668-81f8-0314a27f3f75 ethernet enp1s0
+By default, NetworkManager creates a profile for each NIC in the host. If you plan to connect
+this NIC only to a specific network, adapt the automatically-created profile. If you plan to
+connect this NIC to networks with different settings, create individual profiles for each network.
+2. If you want to create an additional connection profile, enter:
+# nmcli connection add con-name <connection-name> ifname <device-name> type 
+ethernet
+CHAPTER 1. CONFIGURING AND MANAGING BASIC NETWORK ACCESS
+7
+
+Skip this step to modify an existing profile.
+3. Optional: Rename the connection profile:
+# nmcli connection modify "Wired connection 1" connection.id "Internal-LAN"
+On hosts with multiple profiles, a meaningful name makes it easier to identify the purpose of a
+profile.
+4. Display the current settings of the connection profile:
+# nmcli connection show Internal-LAN
+...
+connection.interface-name: enp1s0
+connection.autoconnect: yes
+ipv4.method: auto
+ipv6.method: auto
+...
+5. Configure the IPv4 settings:
+To use DHCP, enter:
+# nmcli connection modify Internal-LAN ipv4.method auto
+Skip this step if ipv4.method is already set to auto (default).
+To set a static IPv4 address, network mask, default gateway, DNS servers, and search
+domain, enter:
+# nmcli connection modify Internal-LAN ipv4.method manual ipv4.addresses 
+192.0.2.1/24 ipv4.gateway 192.0.2.254 ipv4.dns 192.0.2.200 ipv4.dns-search 
+example.com
+6. Configure the IPv6 settings:
+To use stateless address autoconfiguration (SLAAC), enter:
+# nmcli connection modify Internal-LAN ipv6.method auto
+Skip this step if ipv6.method is already set to auto (default).
+To set a static IPv6 address, network mask, default gateway, DNS servers, and search
+domain, enter:
+# nmcli connection modify Internal-LAN ipv6.method manual ipv6.addresses 
+2001:db8:1::1/64 ipv6.gateway 2001:db8:1::fffe ipv6.dns 2001:db8:1::ffbb ipv6.dns-
+search example.com
+7. To customize other settings in the profile, use the following command:
+# nmcli connection modify <connection-name> <setting> <value>
+Enclose values with spaces or semicolons in quotes.
+Red Hat Enterprise Linux 9 Configuring basic system settings
+8

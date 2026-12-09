@@ -1,0 +1,212 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Ubuntu Server Guide (ubuntu_server_guide_clean.txt), corpus pages 226, 227, 228
+TEXT:
+COM: FILE :/ etc /krb5 . keytab
+* Added the
+e n t r i e s
+to
+the keytab :
+RestrictedKrbHost /ad−c l i e n t . ad1 . example .
+com@AD1.EXAMPLE.COM: FILE :/ etc /krb5 . keytab
+* / usr / sbin /update−rc . d sssd
+enable
+* / usr / sbin / s e r v i c e
+sssd
+r e s t a r t
+*
+S u c c e s s f u l l y
+e nr ol led
+machine in
+realm
+By default, realm will use the Administrator account of the domain to request the join. If you need to use
+another account, pass it to the tool with the −U option.
+Another popular way of joining a domain is using an OTP, or One Time Password, token. For that, use the
+−−one−time−password option.
+SSSD Configuration
+The realm tool already took care of creating an sssd configuration, adding the pam and nss modules, and
+starting the necessary services.
+Let’s take a look at /etc/sssd/sssd.conf:
+[ sssd ]
+domains = ad1 . example . com
+config_file_version = 2
+s e r v i c e s = nss , pam
+[ domain/ad1 . example . com ]
+default_shell = / bin /bash
+krb5_store_password_if_offline = True
+cache_credentials = True
+krb5_realm = AD1.EXAMPLE.COM
+realmd_tags = manages−system
+joined −with−a d c l i
+id_provider = ad
+fallback_homedir = /home/%u@%d
+ad_domain = ad1 . example . com
+use_fully_qualified_names = True
+ldap_id_mapping = True
+access_provider = ad
+Note
+Something very important to remember is that this file must have permissions 0600 and ownership
+root:root, or else sssd won’t start!
+Let’s highlight a few things from this config:
+• cache_credentials: this allows logins when the AD server is unreachable
+• home directory: it’s by default /home/<user>@<domain>. For example, the AD user john will have
+a home directory of /home/john@ad1.example.com
+• use_fully_qualified_names: users will be of the form user@domain, not just user. This should only be
+changed if you are certain no other domains will ever join the AD forest, via one of the several possible
+trust relationships
+Automatic home directory creation
+What the realm tool didn’t do for us is setup pam_mkhomedir, so that network users can get a home
+directory when they login. This remaining step can be done by running the following command:
+227
+
+sudo pam−auth−update −−enable mkhomedir
+Checks
+You should now be able to fetch information about AD users. In this example, John Smith is an AD user:
+$ getent passwd john@ad1 . example . com
+john@ad1 . example . com:*:1725801106:1725800513: John Smith :/ home/john@ad1 . example
+. com:/ bin /bash
+Let’s see his groups:
+$ groups john@ad1 . example . com
+john@ad1 . example . com :
+domain users@ad1 . example . com engineering@ad1 . example .
+com
+Note
+If you just changed the group membership of a user, it may be a while before sssd notices due to
+caching.
+Finally, how about we try a login:
+$ sudo
+login
+ad−c l i e n t
+login :
+john@ad1 . example . com
+Password :
+Welcome to Ubuntu 20.04 LTS (GNU/Linux 5.4.0−24−generic x86_64 )
+. . .
+Creating
+directory
+’/home/john@ad1 . example . com ’ .
+john@ad1 . example . com@ad−c l i e n t :~ $
+Notice how the home directory was automatically created.
+You can also use ssh, but note that the command will look a bit funny because of the multiple *@* signs:
+$ ssh john@ad1 . example . com@10 . 5 1 . 0 . 1 1
+Welcome to Ubuntu 20.04 LTS (GNU/Linux 5.4.0−24−generic x86_64 )
+( . . . )
+Last
+login : Thu Apr 16
+21:22:55
+2020
+john@ad1 . example . com@ad−c l i e n t :~ $
+Note
+In the ssh example, public key authentication was used, so no password was required. Remember
+that ssh password authentication is by default disabled in /etc/ssh/sshd_config.
+Kerberos Tickets
+If you install krb5−user, your AD users will also get a kerberos ticket upon logging in:
+john@ad1 . example . com@ad−c l i e n t :~ $
+k l i s t
+Ticket
+cache : FILE :/tmp/krb5cc_1725801106_9UxVIz
+Default
+p r i n c i p a l : john@AD1 .EXAMPLE.COM
+Valid
+s t a r t i n g
+Expires
+Service
+p r i n c i p a l
+04/16/20
+21:32:12
+04/17/20
+07:32:12
+krbtgt /AD1.EXAMPLE.COM@AD1.EXAMPLE.COM
+renew
+u n t i l
+04/17/20
+21:32:12
+228
+
+Note
+realm also configured /etc/krb5.conf for you, so there should be no further configuration prompts
+when installing krb5−user
+Let’s test with smbclient using kerberos authentication to list he shares of the domain controller:
+john@ad1 . example . com@ad−c l i e n t :~ $ smbclient −k −L server1 . ad1 . example . com
+Sharename
+Type
+Comment
+−−−−−−−−−
+−−−−
+−−−−−−−
+ADMIN$
+Disk
+Remote Admin
+C$
+Disk
+Default
+share
+IPC$
+IPC
+Remote IPC
+NETLOGON
+Disk
+Logon server
+share
+SYSVOL
+Disk
+Logon server
+share
+SMB1 disabled −−no workgroup
+a v a i l a b l e
+Notice how we now have a ticket for the cifs service, which was used for the share list above:
+john@ad1 . example . com@ad−c l i e n t :~ $
+k l i s t
+Ticket
+cache : FILE :/tmp/krb5cc_1725801106_9UxVIz
+Default
+p r i n c i p a l : john@AD1 .EXAMPLE.COM
+Valid
+s t a r t i n g
+Expires
+Service
+p r i n c i p a l
+04/16/20
+21:32:12
+04/17/20
+07:32:12
+krbtgt /AD1.EXAMPLE.COM@AD1.EXAMPLE.COM
+renew
+u n t i l
+04/17/20
+21:32:12
+04/16/20
+21:32:21
+04/17/20
+07:32:12
+c i f s / server1 . ad1 . example .com@AD1.EXAMPLE
+.COM
+Desktop Ubuntu Authentication
+The desktop login only shows local users in the list to pick from, and that’s on purpose.
+To login with an Active Directory user for the first time, follow these steps:
+• click on the “Not listed?” option:
+click-not-listed|690x517,50%
+• type in the login name followed by the password:
+type-in-username|690x517,50%
+• the next time you login, the AD user will be listed as if it was a local user:
+next-time|690x517,50%
+Resources
+• GitHub SSSD Project
+• Active Directory DNS Zone Entries
+SSSD and LDAP
+SSSD can also use LDAP for authentication, authorization, and user/group information. In this section we
+will configure a host to authenticate users from an OpenLDAP directory.
+229

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Why can the C++ ABI produced by G++ with the default -fabi-version change between compiler releases?",
+  "response": "The default of -fabi-version=0 selects the ABI that follows the C++ ABI specification most closely. Because of that, the resulting ABI shifts from one G++ version to the next whenever ABI bugs are corrected, whereas picking a fixed number such as 2 or 11 pins the behavior.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "What does GCC's -faligned-new option do for C++ code, and when is it already on?",
+  "response": "It turns on C++17 support for new on types needing more alignment than plain ::operator new offers. A numeric form such as -faligned-new=32 states how many bytes of alignment that function provides, though most users can keep the alignof(std::max_align_t) default, and the flag is already enabled with -std=c++17.",
+  "question_type": "factual"
+ }
+]

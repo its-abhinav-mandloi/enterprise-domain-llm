@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Running chronyc clients on my RHEL 9 NTP server takes ages to return. What can I do to speed it up?",
+  "response": "The delay is probably from DNS lookups of each client's name, so use chronyc -n clients to skip hostname resolution and show IP addresses. If you serve more than the default 4,096 monitored clients, also raise clientloglimit in /etc/chrony.conf.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "When should I choose PTP over NTP for hardware-timestamped time sync on RHEL, according to the chrony documentation?",
+  "response": "PTP also uses hardware timestamping but relies on help from network switches and routers, so use it on networks whose switches and routers support PTP. On networks lacking such equipment, NTP is the better choice.",
+  "question_type": "comparative"
+ }
+]

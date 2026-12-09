@@ -1,0 +1,4 @@
+[
+{"instruction":"A PostgreSQL 17 standby following an older-minor-version primary keeps crashing and restarting with 'could not access status of transaction'. Is there a known cause?","response":"Yes, the release notes describe a timing race between replaying checkpoints from WAL and creating multixact IDs. It could put such a standby into a crash-and-restart loop with that message, and a fix for it is listed among the changes.","question_type":"troubleshooting"},
+{"instruction":"Do I need a dump and restore to move to PostgreSQL 17.9, and when was it released?","response":"No dump/restore is needed for anyone already running a 17.X release, though when coming from anything older than 17.6 you should also read the notes in Section E.7. Release 17.9 came out on 2026-02-26 and contains a small number of fixes over 17.8.","question_type":"factual"}
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Why does Ubuntu Server answer a hostname from /etc/hosts without asking DNS, and where do I change that lookup order?",
+  "response": "The order of resolution methods is set by the hosts: line in the Name Service Switch file /etc/nsswitch.conf, and by default files comes first, so a match in /etc/hosts stops the lookup before DNS is tried. Rearranging the entries on that line, for instance putting dns ahead of mdns4_minimal, changes the preference.",
+  "question_type": "conceptual"
+ },
+ {
+  "instruction": "On Ubuntu with search domains example.com, sales.example.com and dev.example.com, a ping to server1 fails. Which names get queried?",
+  "response": "The resolver appends the search domains in the order they are listed, so it tries server1.example.com first, then server1.sales.example.com, and finally server1.dev.example.com. If none of those match, the DNS server returns notfound and the lookup fails, so the hostname may need to be given fully or a domain added.",
+  "question_type": "troubleshooting"
+ }
+]

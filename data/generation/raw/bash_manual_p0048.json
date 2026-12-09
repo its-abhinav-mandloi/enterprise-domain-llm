@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "A Bash script fails with a redirection error when it uses > to write to a log file that already exists. Why does this happen and how can it be avoided?",
+  "response": "This usually means the noclobber option of the set builtin is enabled, which makes > fail when the target is an existing regular file. Using the >| operator instead makes Bash attempt the redirection anyway and overwrite the file, as does turning noclobber off.",
+  "question_type": "troubleshooting"
+ },
+ {
+  "instruction": "Which Bash syntax sends both stdout and stderr to a single file, and which of the forms is preferred?",
+  "response": "Use &>word or >&word, with &>word being the preferred form because it is equivalent to >word 2>&1. To append both streams to the file rather than truncating it, use &>>word, which matches >>word 2>&1.",
+  "question_type": "procedural"
+ }
+]

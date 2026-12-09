@@ -1,0 +1,124 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 2244, 2245, 2246
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+Service runs user data more than once
+Resolution
+User data is handled diﬀerently between EC2Launch v1 and EC2Launch v2. EC2Launch v1 runs user 
+data as a scheduled task on the instance when persist is set to true. If persist is set to false, 
+the task is not scheduled even when it exits with a reboot or is interrupted while running.
+EC2Launch v2 runs user data as an agent task and tracks its run state. If user data issues a 
+computer restart or if user data was interrupted while running, the run state persists as pending
+and the user data will run again at the next instance boot. If you want to prevent the user data 
+script from running more than once, make the script idempotent.
+The following example idempotent script sets the computer name and joins a domain.
+<powershell> 
+ $name = $env:computername 
+ if ($name -ne $desiredName) { 
+ Rename-Computer -NewName $desiredName 
+ } 
+ $domain = Get-ADDomain 
+ if ($domain -ne $desiredDomain) 
+ { 
+ Add-Computer -DomainName $desiredDomain 
+ } 
+ $telnet = Get-WindowsFeature -Name Telnet-Client 
+ if (-not $telnet.Installed) 
+ { 
+ Install-WindowsFeature -Name "Telnet-Client" 
+ }
+</powershell>
+<persist>false</persist>
+Scheduled tasks from EC2Launch v1 fail to run after migration to EC2Launch v2
+Resolution
+The migration tool does not detect any scheduled tasks linked to EC2Launch v1 scripts; therefore, 
+it does not automatically set up those tasks in EC2Launch v2. To conﬁgure these tasks, edit the
+agent-config.yml ﬁle, or use the EC2Launch v2 settings dialog box. For example, if an instance 
+has a scheduled task that runs InitializeDisks.ps1, then after you run the migration tool, you 
+Windows launch agents
+2222
+
+Amazon Elastic Compute Cloud
+User Guide
+must specify the volumes you want to initialize in the EC2Launch v2 settings dialog box. See Step 6 
+of the procedure to Change settings using the EC2Launch v2 settings dialog box.
+Service initializes an EBS volume that is not empty
+Resolution
+Before it initializes a volume, EC2Launch v2 attempts to detect whether it is empty. If a volume is 
+not empty, it skips the initialization. Any volumes that are detected as not empty are not initialized. 
+A volume is considered empty if the ﬁrst 4 KiB of a volume are empty, or if a volume does not 
+have a Windows-recognizable drive layout. A volume that was initialized and formatted on a Linux 
+system does not have a Windows-recognizable drive layout, for example MBR or GPT. Therefore, 
+it will be considered as empty and initialized. If you want to preserve this data, do not rely on 
+EC2Launch v2 empty drive detection. Instead, specify volumes that you would like to initialize in 
+the EC2Launch v2 settings dialog box (see step 6) or in the agent-config.yml.
+setWallpaper task is not enabled but the wallpaper resets at reboot
+The setWallpaper task creates the setwallpaper.lnk shortcut ﬁle in the startup folder of 
+each existing user. This shortcut ﬁle runs when the user logs in for the ﬁrst time after instance 
+boot. It sets up the instance with a custom wallpaper that displays the instance attributes. 
+Removing the setWallpaper task does not delete this shortcut ﬁle. You must manually delete 
+this ﬁle or delete it using a script.
+The shortcut path is:
+$env:SystemDrive/Users/<user>/AppData/Roaming/Microsoft/Windows/Start Menu/
+Programs/Startup/setwallpaper.lnk
+Resolution
+Manually delete this ﬁle, or delete it using a script.
+Example PowerShell script to delete shortcut ﬁle
+foreach ($userDir in (Get-ChildItem "C:\Users" -Force -Directory).FullName)
+{ 
+ $startupPath = Join-Path $userDir -ChildPath "AppData\Roaming\Microsoft\Windows\Start 
+ Menu\Programs\Startup" 
+ if (Test-Path $startupPath) 
+ { 
+Windows launch agents
+2223
+
+Amazon Elastic Compute Cloud
+User Guide
+ $wallpaperSetupPath = Join-Path $startupPath -ChildPath "setwallpaper.lnk" 
+ if (Test-Path $wallpaperSetupPath) 
+ { 
+ Remove-Item $wallpaperSetupPath -Force -Confirm:$false 
+ } 
+ }
+}
+Service stuck in running status
+Description
+EC2Launch v2 is blocked, with log messages (agent.log) similar to the following:
+2022-02-24 08:08:58 Info: 
+ *****************************************************************************************
+2022-02-24 08:08:58 Info: EC2Launch Service starting
+2022-02-24 08:08:58 Info: Windows event custom log exists: Amazon EC2Launch
+2022-02-24 08:08:58 Info: ACPI SPCR table not supported. Bailing Out
+2022-02-24 08:08:58 Info: Serial port is in use. Waiting for Serial Port...
+2022-02-24 08:09:00 Info: ACPI SPCR table not supported. Use default console port.
+2022-02-24 08:09:02 Info: ACPI SPCR table not supported. Use default console port.
+2022-02-24 08:09:04 Info: ACPI SPCR table not supported. Use default console port.
+2022-02-24 08:09:06 Info: ACPI SPCR table not supported. Use default console port.
+Possible cause
+SAC is enabled and using the serial port. For more information, see Troubleshoot your Windows 
+instance using SAC.
+Resolution
+Try the following steps to resolve this issue:
+• Disable the service that is using the serial port.
+• If you want the service to continue to use the serial port, write custom scripts to perform launch 
+agent tasks and invoke them as scheduled tasks.
+Invalid agent-config.yml prevents opening EC2Launch v2 settings dialog box
+Description
+Windows launch agents
+2224

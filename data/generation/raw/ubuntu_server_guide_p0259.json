@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "Which Ubuntu HA resource agent should I use so a Pacemaker cluster can manage libvirt guests?",
+  "response": "Use the VirtualDomain agent, which is in the supported list under the virtualization group and handles libvirt-based guests, virtual machines only. For LXC containers the cluster would instead use the separate lxc agent, which lets those containers be managed by the cluster.",
+  "question_type": "factual"
+ },
+ {
+  "instruction": "What does it mean for an Ubuntu HA resource agent to be in the universe, universe-community or non-supported list?",
+  "response": "Agents in [universe] get the same support as any other universe package, while [universe]-community agents are backed only by the upstream community, with bugs passed upstream when the affected version is close to upstream. Agents in the non-supported list are not supported in Ubuntu at all and may be dropped from future Ubuntu HA versions.",
+  "question_type": "comparative"
+ }
+]

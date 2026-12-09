@@ -1,0 +1,135 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: GCC Manual (gcc_manual_clean.txt), corpus pages 65, 66, 67
+TEXT:
+Chapter 3: GCC Command Options
+53
+Here is a list of options that are only for compiling C++ programs:
+--compile-std-module
+Build the compiled module interfaces (see Section 3.23 [C++ Modules], page 565)
+for the ‘<bits/stdc++.h>’ header unit and the ‘std’ and ‘std.compat’ modules
+before compiling any source files explicitly specified on the command line. This
+is intended to be useful for building simple programs that use ‘import std;’
+with a single command.
+-fabi-version=n
+Use version n of the C++ ABI. The default is version 0.
+Version 0 refers to the version conforming most closely to the C++ ABI spec-
+ification. Therefore, the ABI obtained using version 0 will change in different
+versions of G++ as ABI bugs are fixed.
+Version 1 is the version of the C++ ABI that first appeared in G++ 3.2.
+Version 2 is the version of the C++ ABI that first appeared in G++ 3.4, and was
+the default through G++ 4.9.
+Version 3 corrects an error in mangling a constant address as a template argu-
+ment.
+Version 4, which first appeared in G++ 4.5, implements a standard mangling
+for vector types.
+Version 5, which first appeared in G++ 4.6, corrects the mangling of attribute
+const/volatile on function pointer types, decltype of a plain decl, and use of a
+function parameter in the declaration of another parameter.
+Version 6, which first appeared in G++ 4.7, corrects the promotion behav-
+ior of C++11 scoped enums and the mangling of template argument packs,
+const/static cast, prefix ++ and –, and a class scope function used as a tem-
+plate argument.
+Version 7, which first appeared in G++ 4.8, that treats nullptr t as a builtin
+type and corrects the mangling of lambdas in default argument scope.
+Version 8, which first appeared in G++ 4.9, corrects the substitution behavior
+of function types with function-cv-qualifiers.
+Version 9, which first appeared in G++ 5.2, corrects the alignment of nullptr_t.
+Version 10, which first appeared in G++ 6.1, adds mangling of attributes that
+affect type identity, such as ia32 calling convention attributes (e.g. ‘stdcall’).
+Version 11, which first appeared in G++ 7, corrects the mangling of sizeof... ex-
+pressions and operator names. For multiple entities with the same name within
+a function, that are declared in different scopes, the mangling now changes
+starting with the twelfth occurrence. It also implies -fnew-inheriting-ctors.
+Version 12, which first appeared in G++ 8, corrects the calling conventions for
+empty classes on the x86 64 target and for classes with only deleted copy/move
+constructors. It accidentally changes the calling convention for classes with a
+deleted copy constructor and a trivial move constructor.
+Version 13, which first appeared in G++ 8.2, fixes the accidental change in
+version 12.
+
+54
+Using the GNU Compiler Collection (GCC)
+Version 14, which first appeared in G++ 10, corrects the mangling of the nullptr
+expression.
+Version 15, which first appeared in G++ 10.3, corrects G++ 10 ABI tag regres-
+sion.
+Version 16, which first appeared in G++ 11, changes the mangling of __alignof_
+_ to be distinct from that of alignof, and dependent operator names.
+Version 17, which first appeared in G++ 12, fixes layout of classes that inherit
+from aggregate classes with default member initializers in C++14 and up.
+Version 18, which first appeared in G++ 13, fixes manglings of lambdas that
+have additional context.
+Version 19, which first appeared in G++ 14, fixes manglings of structured bind-
+ings to include ABI tags, handling of cv-qualified [[no unique address]] mem-
+bers, and adds mangling of C++20 constraints on function templates.
+Version 20, which first appeared in G++ 15, fixes manglings of lambdas in static
+data member initializers.
+Version 21, which first appeared in G++ 16, fixes unnecessary captures in noex-
+cept lambdas (c++/119764), layout of a base class with all explicitly defaulted
+constructors (c++/120012), and mangling of class and array objects with im-
+plicitly zero-initialized non-trailing subobjects (c++/121231).
+See also -Wabi.
+-fabi-compat-version=n
+On targets that support strong aliases, G++ works around mangling changes by
+creating an alias with the correct mangled name when defining a symbol with
+an incorrect mangled name. This switch specifies which ABI version to use for
+the alias.
+With -fabi-version=0 (the default), this defaults to 13 (GCC 8.2 compatibil-
+ity). If another ABI version is explicitly selected, this defaults to 0. For com-
+patibility with GCC versions 3.2 through 4.9, use -fabi-compat-version=2.
+If this option is not provided but -Wabi=n is, that version is used for compati-
+bility aliases. If this option is provided along with -Wabi (without the version),
+the version from this option is used for the warning.
+-fno-access-control
+Turn off all access checking. This switch is mainly useful for working around
+bugs in the access control code.
+-faligned-new
+-faligned-new=alignment
+Enable support for C++17 new of types that require more alignment than
+void* ::operator new(std::size_t) provides. A numeric argument such as
+-faligned-new=32 can be used to specify how much alignment (in bytes) is
+provided by that function, but few users will need to override the default of
+alignof(std::max_align_t).
+This flag is enabled by default for -std=c++17.
+
+Chapter 3: GCC Command Options
+55
+-fno-assume-sane-operators-new
+The C++ standard allows replacing the global new, new[], delete and delete[]
+operators, though a lot of C++ programs don’t replace them and just use the im-
+plementation provided version. Furthermore, the C++ standard allows omitting
+those calls if they are made from new or delete expressions (and by extension the
+same is assumed if __builtin_operator_new or __builtin_operator_delete
+functions are used). This option allows control over some optimizations around
+calls to those operators. With -fassume-sane-operators-new-delete option
+GCC may assume that calls to the replaceable global operators from new or
+delete expressions or from __builtin_operator_new or __builtin_operator_
+delete calls don’t read or modify any global variables or variables whose ad-
+dress could escape to the operators (global state; except for errno for the new
+and new[] operators). This allows most optimizations across those calls and
+is something that the implementation provided operators satisfy unless malloc
+implementation details are observable in the code or unless malloc hooks are
+used, but might not be satisfied if a program replaces those operators. This be-
+havior is enabled by default. With -fno-assume-sane-operators-new-delete
+option GCC must assume all these calls (whether from new or delete expressions
+or called directly) may read and write global state unless proven otherwise (e.g.
+when GCC compiles their implementation). Use this option if those operators
+are or may be replaced and code needs to expect such behavior.
+-fchar8_t
+-fno-char8_t
+Enable support for char8_t as adopted for C++20. This includes the addition
+of a new char8_t fu

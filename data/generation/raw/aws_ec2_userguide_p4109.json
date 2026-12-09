@@ -1,0 +1,4 @@
+[
+{"instruction":"Which Amazon EC2 feature lets me reach an instance by SSH or RDP when it has no public IPv4 address, and when was it added?","response":"That is EC2 Instance Connect Endpoint, which the release history lists as added on June 13, 2023. It allows SSH or RDP connections to an instance even if the instance has no public IPv4 address.","question_type":"factual"},
+{"instruction":"What triggers the AWS Health notifications we get about our EC2 Capacity Reservations?","response":"AWS Health sends a notification whenever the capacity utilization of Capacity Reservations in your account falls under 20 percent. This capability appears in the release history under April 3, 2023.","question_type":"factual"}
+]

@@ -33,47 +33,55 @@ from src.evaluation.baseline_evaluator import CANONICAL_PROMPTS
 
 logger = logging.getLogger(__name__)
 
+# Qwen2.5-Instruct ships a generation_config.json with do_sample=True, temperature=0.7,
+# top_k=20, top_p=0.8 and repetition_penalty=1.05. generate() merges those defaults with the
+# kwargs below, so without neutralising them "Top-K 50" would silently also apply top_p=0.8,
+# "Top-P 0.9" would also apply top_k=20, and every temperature run would be top-k/top-p
+# filtered. Each strategy therefore starts from these neutral values and overrides only the
+# knob it is meant to test.
+_NEUTRAL = {"top_k": 0, "top_p": 1.0, "temperature": 1.0, "repetition_penalty": 1.0}
+
 DECODING_CONFIGS = [
     {
         "strategy_id": "greedy",
         "name": "Greedy Decoding",
-        "kwargs": {"do_sample": False, "num_beams": 1},
+        "kwargs": {"do_sample": False, "num_beams": 1, **_NEUTRAL},
         "description": "Deterministic argmax selection; best for strict factual lookups",
     },
     {
         "strategy_id": "beam_search",
         "name": "Beam Search (k=4)",
-        "kwargs": {"do_sample": False, "num_beams": 4, "early_stopping": True},
+        "kwargs": {"do_sample": False, "num_beams": 4, "early_stopping": True, **_NEUTRAL},
         "description": "Explores top-4 beam hypotheses; high coherence for formal output",
     },
     {
         "strategy_id": "top_k",
         "name": "Top-K Sampling (k=50)",
-        "kwargs": {"do_sample": True, "top_k": 50, "temperature": 1.0},
+        "kwargs": {**_NEUTRAL, "do_sample": True, "top_k": 50, "temperature": 1.0},
         "description": "Limits candidate vocabulary to top 50 tokens at each step",
     },
     {
         "strategy_id": "top_p",
         "name": "Top-P Nucleus (p=0.9)",
-        "kwargs": {"do_sample": True, "top_p": 0.9, "temperature": 1.0},
+        "kwargs": {**_NEUTRAL, "do_sample": True, "top_p": 0.9, "temperature": 1.0},
         "description": "Dynamically selects smallest candidate set exceeding cumulative prob 0.9",
     },
     {
         "strategy_id": "temp_0_2",
         "name": "Temperature Scaling (T=0.2)",
-        "kwargs": {"do_sample": True, "temperature": 0.2, "top_p": 1.0},
+        "kwargs": {**_NEUTRAL, "do_sample": True, "temperature": 0.2},
         "description": "Low entropy scaling; highly conservative, safe, minimal hallucination",
     },
     {
         "strategy_id": "temp_0_7",
         "name": "Temperature Scaling (T=0.7)",
-        "kwargs": {"do_sample": True, "temperature": 0.7, "top_p": 1.0},
+        "kwargs": {**_NEUTRAL, "do_sample": True, "temperature": 0.7},
         "description": "Balanced temperature; natural phrasing with domain stability",
     },
     {
         "strategy_id": "temp_1_0",
         "name": "Temperature Scaling (T=1.0)",
-        "kwargs": {"do_sample": True, "temperature": 1.0, "top_p": 1.0},
+        "kwargs": {**_NEUTRAL, "do_sample": True, "temperature": 1.0},
         "description": "Standard softmax sampling; higher diversity and linguistic variation",
     },
 ]

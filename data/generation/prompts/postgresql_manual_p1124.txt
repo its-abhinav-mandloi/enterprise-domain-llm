@@ -1,0 +1,148 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: PostgreSQL 17 Documentation (postgresql_manual_clean.txt), corpus pages 1124, 1125, 1126
+TEXT:
+ECPG — Embedded SQL in C
+The general flow of a program that uses SQLDA is:
+1.
+Prepare a query, and declare a cursor for it.
+2.
+Declare an SQLDA for the result rows.
+3.
+Declare an SQLDA for the input parameters, and initialize them (memory allocation, parameter
+settings).
+4.
+Open a cursor with the input SQLDA.
+5.
+Fetch rows from the cursor, and store them into an output SQLDA.
+6.
+Read values from the output SQLDA into the host variables (with conversion if necessary).
+7.
+Close the cursor.
+8.
+Free the memory area allocated for the input SQLDA.
+34.7.2.1. SQLDA Data Structure
+SQLDA uses three data structure types: sqlda_t, sqlvar_t, and struct sqlname.
+Tip
+PostgreSQL's SQLDA has a similar data structure to the one in IBM DB2 Universal Database,
+so some technical information on DB2's SQLDA could help understanding PostgreSQL's one
+better.
+34.7.2.1.1. sqlda_t Structure
+The structure type sqlda_t is the type of the actual SQLDA. It holds one record. And two or more
+sqlda_t structures can be connected in a linked list with the pointer in the desc_next field, thus
+representing an ordered collection of rows. So, when two or more rows are fetched, the application
+can read them by following the desc_next pointer in each sqlda_t node.
+The definition of sqlda_t is:
+struct sqlda_struct
+{
+ char sqldaid[8];
+ long sqldabc;
+ short sqln;
+ short sqld;
+ struct sqlda_struct *desc_next;
+ struct sqlvar_struct sqlvar[1];
+};
+typedef struct sqlda_struct sqlda_t;
+The meaning of the fields is:
+sqldaid
+It contains the literal string "SQLDA ".
+sqldabc
+It contains the size of the allocated space in bytes.
+1089
+
+ECPG — Embedded SQL in C
+sqln
+It contains the number of input parameters for a parameterized query in case it's passed into OPEN,
+DECLARE or EXECUTE statements using the USING keyword. In case it's used as output of
+SELECT, EXECUTE or FETCH statements, its value is the same as sqld statement
+sqld
+It contains the number of fields in a result set.
+desc_next
+If the query returns more than one record, multiple linked SQLDA structures are returned, and
+desc_next holds a pointer to the next entry in the list.
+sqlvar
+This is the array of the columns in the result set.
+34.7.2.1.2. sqlvar_t Structure
+The structure type sqlvar_t holds a column value and metadata such as type and length. The
+definition of the type is:
+struct sqlvar_struct
+{
+ short sqltype;
+ short sqllen;
+ char *sqldata;
+ short *sqlind;
+ struct sqlname sqlname;
+};
+typedef struct sqlvar_struct sqlvar_t;
+The meaning of the fields is:
+sqltype
+Contains the type identifier of the field. For values, see enum ECPGttype in ecpgtype.h.
+sqllen
+Contains the binary length of the field. e.g., 4 bytes for ECPGt_int.
+sqldata
+Points to the data. The format of the data is described in Section 34.4.4.
+sqlind
+Points to the null indicator. 0 means not null, -1 means null.
+sqlname
+The name of the field.
+34.7.2.1.3. struct sqlname Structure
+A struct sqlname structure holds a column name. It is used as a member of the sqlvar_t
+structure. The definition of the structure is:
+1090
+
+ECPG — Embedded SQL in C
+#define NAMEDATALEN 64
+struct sqlname
+{
+ short length;
+ char data[NAMEDATALEN];
+};
+The meaning of the fields is:
+length
+Contains the length of the field name.
+data
+Contains the actual field name.
+34.7.2.2. Retrieving a Result Set Using an SQLDA
+The general steps to retrieve a query result set through an SQLDA are:
+1.
+Declare an sqlda_t structure to receive the result set.
+2.
+Execute FETCH/EXECUTE/DESCRIBE commands to process a query specifying the declared
+SQLDA.
+3.
+Check the number of records in the result set by looking at sqln, a member of the sqlda_t
+structure.
+4.
+Get the values of each column from sqlvar[0], sqlvar[1], etc., members of the sqlda_t
+structure.
+5.
+Go to next row (sqlda_t structure) by following the desc_next pointer, a member of the
+sqlda_t structure.
+6.
+Repeat above as you need.
+Here is an example retrieving a result set through an SQLDA.
+First, declare a sqlda_t structure to receive the result set.
+sqlda_t *sqlda1;
+Next, specify the SQLDA in a command. This is a FETCH command example.
+EXEC SQL FETCH NEXT FROM cur1 INTO DESCRIPTOR sqlda1;
+Run a loop following the linked list to retrieve the rows.
+sqlda_t *cur_sqlda;
+for (cur_sqlda = sqlda1;
+ cur_sqlda != NULL;
+ cur_sqlda = cur_sqlda->desc_next)
+{
+ ...
+1091

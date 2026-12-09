@@ -1,0 +1,136 @@
+You are building a supervised fine-tuning dataset for an enterprise IT Helpdesk & Incident Resolution assistant (Assignment 1B, Variant V5).
+
+Read the text below and generate 2 instruction-response pairs in JSON format based ONLY on this text. Each entry must have instruction and response keys, plus a question_type key.
+
+Rules:
+1. Each response must be a concise 1-3 sentence answer in your own words. Do not copy text verbatim.
+2. Each response must be at least 30 words long.
+3. Use only facts stated in the text. Exact command names, flags, file paths, option names and numeric limits may be quoted, but the surrounding explanation must be paraphrased. If the text does not support an answer, do not invent one.
+4. Cover different question types; question_type must be one of: factual, procedural, comparative, troubleshooting, conceptual. Use "comparative" only when the text really contrasts two options, and "troubleshooting" when the instruction describes a symptom or error a user or helpdesk engineer would report.
+5. Phrase every instruction the way a real user, administrator or helpdesk engineer would ask it. Vary the wording; do not start instructions with the same phrase, and do not use generic stems such as "Provide an overview of" or "Explain X based on the official documentation".
+6. Mention the product (e.g. Ubuntu Server, RHEL 9, Amazon EC2, PostgreSQL 17, Bash, GCC) inside the instruction when it is needed to make the question unambiguous.
+
+Return only a JSON list, e.g.
+[{"instruction": "...", "response": "...", "question_type": "procedural"}]
+
+SOURCE: Amazon EC2 User Guide (aws_ec2_userguide_clean.txt), corpus pages 1694, 1695, 1696
+TEXT:
+Amazon Elastic Compute Cloud
+User Guide
+AWS CLI
+To change the instance initiated shutdown behavior
+Use the modify-instance-attribute command.
+aws ec2 modify-instance-attribute \ 
+ --instance-id i-1234567890abcdef0 \ 
+ --instance-initiated-shutdown-behavior terminate
+PowerShell
+To change the instance initiated shutdown behavior
+Use the Edit-EC2InstanceAttribute cmdlet.
+Edit-EC2InstanceAttribute ` 
+ -InstanceId i-1234567890abcdef0 ` 
+ -InstanceInitiatedShutdownBehavior terminate
+Preserve data when an instance is terminated
+When an Amazon EC2 instance is terminated, you can preserve the data on your instance store 
+volumes or Amazon EBS volumes. This topic explains how to ensure your data persists beyond 
+instance termination.
+How instance termination aﬀects root and data volumes
+Instance store volumes
+When an instance is terminated, the instance store volumes are automatically deleted and the data 
+is lost. To preserve this data beyond the lifetime of the instance, before terminating the instance, 
+manually copy the data to persistent storage, such as an Amazon EBS volume, an Amazon S3 
+bucket, or an Amazon EFS ﬁle system. For more information, see Storage options for your Amazon 
+EC2 instances.
+Amazon EBS volumes
+When an instance is terminated, the EBS volumes are either deleted or preserved, depending on 
+the value of the DeleteOnTermination attribute for each volume:
+Terminate
+1672
+
+Amazon Elastic Compute Cloud
+User Guide
+• Yes (console) / true (CLI) – The volume is deleted when the instance is terminated.
+• No (console) / false (CLI) – The volume is preserved when the instance is terminated. Preserved 
+volumes continue to incur charges.
+Note
+After an instance terminates, you can take a snapshot of the preserved volume or attach 
+it to another instance. To avoid incurring charges, you must delete the volume.
+Default deletion behavior for EBS volumes
+The default DeleteOnTermination value diﬀers depending on the volume type, whether the 
+volume was attached at launch or after, and the method (console or CLI) used to attach the 
+volume:
+Volume type
+Attached when
+Method for 
+attaching
+Default behavior on 
+instance termination
+Root volume
+At launch
+Console or CLI
+Delete
+Root volume
+After launch
+Console or CLI
+Preserve
+Data volume
+At launch
+Console
+Preserve
+Data volume
+At launch
+CLI
+Delete
+Data volume
+After launch
+Console and CLI
+Preserve
+Check volume persistence settings
+The default value at launch for an EBS volume is determined by the DeleteOnTermination
+attribute set on the AMI. You can change the value at instance launch, overriding the AMI setting. 
+We recommend that you verify the default setting for the DeleteOnTermination attribute after 
+you launch an instance.
+To check if an Amazon EBS volume will be deleted on instance termination
+1.
+Open the Amazon EC2 console at https://console.aws.amazon.com/ec2/.
+Terminate
+1673
+
+Amazon Elastic Compute Cloud
+User Guide
+2.
+In the navigation pane, choose Instances.
+3.
+Select the instance.
+4.
+Choose the Storage tab.
+5.
+Under Block devices, scroll right to check the Delete on termination column.
+• If Yes, the volume is deleted when the instance is terminated.
+• If No, the volume is not be deleted when the instance is terminated. Any volumes not 
+deleted continue to incur charges.
+Change the root volume to persist at launch
+You can change the DeleteOnTermination attribute of an EBS root volume when you launch an 
+instance. You can also use the following procedure for a data volume.
+Console
+To change the root volume of an instance to persist at launch
+1.
+Follow the procedure to launch an instance, but don't launch the instance until you've 
+completed the following steps to change the root volume to persist.
+2.
+On the Conﬁgure storage pane, choose Advanced.
+3.
+Under EBS volumes, expand the root volume information.
+4.
+For Delete on termination, choose No.
+5.
+In the Summary panel, review your instance conﬁguration, and then choose Launch 
+instance. For more information, see Launch an EC2 instance using the launch instance 
+wizard in the console.
+AWS CLI
+To change the root volume of an instance to persist at launch
+Use the run-instances command to change the value of DeleteOnTermination in the block 
+device mapping.
+Add the --block-device-mappings option:
+--block-device-mappings file://mapping.json
+Terminate
+1674

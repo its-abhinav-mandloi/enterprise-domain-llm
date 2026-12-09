@@ -1,0 +1,12 @@
+[
+ {
+  "instruction": "What do I add to /etc/sudoers.d on RHEL 9 so one user may run only dnf and reboot on a particular host?",
+  "response": "Open a new file with visudo -f /etc/sudoers.d/<filename> and add a line such as user1 host1.example.com = /bin/dnf, /sbin/reboot, using absolute command paths separated by a comma and space. Omitting the run-as section lets the user run them as root.",
+  "question_type": "procedural"
+ },
+ {
+  "instruction": "A user tries sudo on RHEL 9 and gets 'is not in the sudoers file', 'is not allowed to run sudo on' the host, or 'is not allowed to execute' the command as root. What does each message mean?",
+  "response": "The first message means the user has no sudo permission at all, the second indicates the configuration was not completed correctly for that host, and the third means the command is not properly defined in the user's rule, for example a wrong path. Check the sudoers.d entry accordingly.",
+  "question_type": "troubleshooting"
+ }
+]
