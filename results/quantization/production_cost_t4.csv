@@ -1,0 +1,4 @@
+Configuration,Peak VRAM (GB),Throughput (tok/s),"Cost / 1M tokens (₹, T4 @ 3.5/hr)","Cost / 1M (₹, A100 @ 12/hr, reference)",ROUGE-L vs bf16 output,tok/s min–max over 10 prompts
+bfloat16 (Part A baseline),2.89,16.76,58.01,198.89,1.0,16.21–17.89
+4-bit NF4 quantized,1.17,13.46,72.23,247.65,0.459,13.2–13.75
+4-bit + Speculative Decoding (Step 2),2.15,10.13,95.97,329.06,0.484,6.24–14.0

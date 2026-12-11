@@ -1,0 +1,30 @@
+id,prompt,baseline_output,tokens,time_s,tok_s
+P1,"A service on our RHEL 9 server keeps failing after reboot. How do I check its status, read its logs and make sure it starts automatically at boot?","To check the status of a service on a RHEL 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps:
+
+### 1. Check the Service Status
+You can check the status of a service using the `systemctl` command. For example, if your service is named `my_service`, you can check its status with:
+
+```bash
+sudo systemctl status my_service
+```
+
+This command will show you whether the service is active (running), inactive (not running), or failed.
+
+### 2. Check the Logs
+To view the logs of the service, you can use the `journalctl` command. For example, to view the logs of `my_service`, you can use",150,21.58,6.95
+P2,I cannot SSH into my Amazon EC2 Linux instance after launching it. What should I check to troubleshoot the connection?,"There are several steps you can take to troubleshoot the SSH connection to your Amazon EC2 Linux instance:
+
+  1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the security group rules for your instance in the AWS Management Console or using the AWS CLI.
+  2. Check the instance status: Make sure that your EC2 instance is running and not in a stopped or terminated state. You can check the instance status in the AWS Management Console or using the AWS CLI.
+  3. Check the instance IP address: Make sure that you are using the correct IP address to connect to your EC2 instance. You can find the public",150,17.332,8.65
+P3,Our PostgreSQL 17 server is running out of disk space because of table bloat. What does VACUUM do and how should I use it?,"VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from the table. It is a necessary maintenance task to keep the database running smoothly and efficiently. Here are some key points about VACUUM:
+
+1. Purpose: VACUUM is used to reclaim disk space by removing unused or deleted rows from the table.
+
+2. Effect: It can reduce the size of the table and improve query performance.
+
+3. Frequency: It is recommended to run VACUUM periodically, especially after large insertions or deletions.
+
+4. Limitations: VACUUM cannot reclaim space that has been deleted and is no longer referenced by any table.
+
+5. Impact: Running VACU",150,19.934,7.52

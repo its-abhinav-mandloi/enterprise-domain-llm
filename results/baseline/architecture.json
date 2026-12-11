@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "torch.bfloat16",
+  "total_parameters": 1543714304,
+  "decoder_layers": 28,
+  "hidden_size": 1536,
+  "vocab_size": 151936,
+  "attention_heads": 12,
+  "kv_heads": 2,
+  "tokenizer_vocab": 151665
+}
