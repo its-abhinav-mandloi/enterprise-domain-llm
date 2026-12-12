@@ -1,4 +1,4 @@
 prompt,std_tok_s,spec_tok_s,std_latency_s,spec_latency_s,speedup_x,identical_output,common_prefix_tokens
-P1,16.38,12.39,9.156,12.104,0.76,False,72
-P2,16.41,10.91,9.142,13.748,0.66,True,150
-P3,16.4,5.42,9.146,27.663,0.33,False,90
+P1,18.08,13.37,8.298,11.217,0.74,False,72
+P2,19.34,11.91,7.755,12.591,0.62,True,150
+P3,17.88,5.91,8.387,25.377,0.33,False,90

@@ -17,9 +17,10 @@
   "gradient_accumulation_steps": 4,
   "learning_rate": 0.0002,
   "lr_scheduler_type": "cosine",
-  "warmup_steps": 0.1,
   "weight_decay": 0.0,
   "max_length": 512,
+  "warmup_ratio": 0.1,
+  "warmup_note": "10% of steps (passed as warmup_steps=0.1)",
   "effective_batch_size": 16,
   "optimizer": "paged_adamw_8bit",
   "steps": 33,
@@ -30,14 +31,14 @@
   "eval_examples": 41,
   "eval_loss_per_epoch": [
     2.8911,
-    2.657,
-    2.5833,
-    2.5698
+    2.6561,
+    2.5825,
+    2.5694
   ],
   "eval_perplexity_start_end": [
     18.01,
     13.06
   ],
-  "train_runtime_s": 77.4,
-  "peak_vram_gb": 4.14
+  "train_runtime_s": 72.3,
+  "peak_vram_gb": 1.75
 }

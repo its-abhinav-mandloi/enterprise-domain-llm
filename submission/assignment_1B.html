@@ -7882,7 +7882,7 @@ that interprets the outputs printed directly above it.</p>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"torch"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 
 <span class="n">REPO_URL</span> <span class="o">=</span> <span class="s2">"https://github.com/its-abhinav-mandloi/enterprise-domain-llm.git"</span>   <span class="c1"># or upload a zip of the repo</span>
-<span class="n">REPO_BRANCH</span> <span class="o">=</span> <span class="s2">"main"</span>   <span class="c1"># the branch that holds the 202-pair dataset and page-level corpus (merge the rebuild PR first)</span>
+<span class="n">REPO_BRANCH</span> <span class="o">=</span> <span class="s2">"main"</span>   <span class="c1"># holds the 202-pair dataset and the page-level cleaned corpus</span>
 <span class="n">REPO</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/content/enterprise-domain-llm"</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">REPO</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
     <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"clone"</span><span class="p">,</span> <span class="s2">"--depth"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"--branch"</span><span class="p">,</span> <span class="n">REPO_BRANCH</span><span class="p">,</span> <span class="n">REPO_URL</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">REPO</span><span class="p">)],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -7909,7 +7909,13 @@ that interprets the outputs printed directly above it.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>GPU: Tesla T4 | VRAM: 14.6 GB | native bf16: False
+<pre>  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+  Building wheel for langdetect (pyproject.toml) ... done
+<span class="ansi-red-fg">ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+cudf-cu13 26.6.0 requires pyarrow&lt;24,&gt;=19.0.0, but you have pyarrow 26.0.1 which is incompatible.</span><span class="ansi-red-fg">
+</span>GPU: Tesla T4 | VRAM: 14.6 GB | native bf16: False
 torch 2.14.1+cu130
 </pre>
 </div>
@@ -7929,7 +7935,7 @@ corpus (Ubuntu Server Guide, RHEL 9, Amazon EC2 User Guide, PostgreSQL 17).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell-04">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7967,6 +7973,50 @@ corpus (Ubuntu Server Guide, RHEL 9, Amazon EC2 User Guide, PostgreSQL 17).</p>
 <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>config.json:   0%|          | 0.00/660 [00:00&lt;?, ?B/s]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>tokenizer_config.json:   0%|          | 0.00/7.30k [00:00&lt;?, ?B/s]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>vocab.json:   0%|          | 0.00/2.78M [00:00&lt;?, ?B/s]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>merges.txt:   0%|          | 0.00/1.67M [00:00&lt;?, ?B/s]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>tokenizer.json:   0%|          | 0.00/7.03M [00:00&lt;?, ?B/s]</pre>
 </div>
 </div>
 </div>
@@ -8034,13 +8084,20 @@ adapter (B3) means differences in B3 come from fine-tuning, not from a change of
     <span class="k">return</span> <span class="n">neutralize</span><span class="p">(</span><span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bfloat16</span><span class="p">,</span> <span class="n">device_map</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">())</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">load_4bit</span><span class="p">(</span><span class="n">bnb_cfg</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">TARGET_MODEL</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">neutralize</span><span class="p">(</span><span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">quantization_config</span><span class="o">=</span><span class="n">bnb_cfg</span><span class="p">,</span> <span class="n">device_map</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">())</span>
+    <span class="c1"># non-quantized layers (embeddings, norms, lm_head) use the same dtype as the 4-bit compute dtype</span>
+    <span class="k">return</span> <span class="n">neutralize</span><span class="p">(</span><span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">quantization_config</span><span class="o">=</span><span class="n">bnb_cfg</span><span class="p">,</span> <span class="n">device_map</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">,</span>
+                                                           <span class="n">dtype</span><span class="o">=</span><span class="n">bnb_cfg</span><span class="o">.</span><span class="n">bnb_4bit_compute_dtype</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">())</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">free</span><span class="p">():</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">();</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">empty_cache</span><span class="p">()</span>
 
+<span class="k">def</span><span class="w"> </span><span class="nf">vram_now</span><span class="p">():</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">memory_allocated</span><span class="p">()</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
 <span class="k">def</span><span class="w"> </span><span class="nf">warmup</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">assistant</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"warm up"</span><span class="p">,</span> <span class="n">gen_config</span><span class="p">(</span><span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span> <span class="n">assistant</span><span class="o">=</span><span class="n">assistant</span><span class="p">)</span>
+    <span class="c1"># One full-length generation before timing anything: the first generations on a cold T4 run at roughly half</span>
+    <span class="c1"># the steady-state speed (GPU clocks ramp up, CUDA kernels are selected), which would distort the timings.</span>
+    <span class="n">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"Explain what a Linux systemd unit file is and how it is used."</span><span class="p">,</span> <span class="n">gen_config</span><span class="p">(),</span> <span class="n">assistant</span><span class="o">=</span><span class="n">assistant</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">rouge_l</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">b</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -8071,35 +8128,6 @@ adapter (B3) means differences in B3 come from fine-tuning, not from a change of
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>'&lt;|im_start|&gt;user\nexample question&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n'
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=H-UxxrezaNqY">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">base</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="n">BEST_STRATEGY</span> <span class="o">=</span> <span class="s2">"Greedy"</span>   <span class="c1"># or whatever you chose in C1</span>
-<span class="n">BEST_CFG</span> <span class="o">=</span> <span class="n">gen_config</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>[transformers] The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
 </pre>
 </div>
 </div>
@@ -8193,7 +8221,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-cf74c875-a6e6-44c3-8fa9-d069daf09d1f">
+<div class="colab-df-container" id="df-63cf564b-eb6d-4caa-a726-f57087e8b325">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -8271,7 +8299,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-cf74c875-a6e6-44c3-8fa9-d069daf09d1f')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-63cf564b-eb6d-4caa-a726-f57087e8b325')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -8318,12 +8346,12 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-cf74c875-a6e6-44c3-8fa9-d069daf09d1f button.colab-df-convert');
+        document.querySelector('#df-63cf564b-eb6d-4caa-a726-f57087e8b325 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-cf74c875-a6e6-44c3-8fa9-d069daf09d1f');
+        const element = document.querySelector('#df-63cf564b-eb6d-4caa-a726-f57087e8b325');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -8341,7 +8369,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
       }
     </script>
 </div>
-<div id="id_8479eade-e045-4ec4-bcff-4da23b8b55a6">
+<div id="id_8ee46c51-ecff-4962-b2a1-4d400e26e53d">
 <style>
       .colab-df-generate {
         background-color: #E8F0FE;
@@ -8381,7 +8409,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
 <script>
       (() => {
       const buttonEl =
-        document.querySelector('#id_8479eade-e045-4ec4-bcff-4da23b8b55a6 button.colab-df-generate');
+        document.querySelector('#id_8ee46c51-ecff-4962-b2a1-4d400e26e53d button.colab-df-generate');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
@@ -8398,7 +8426,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-e98871fc-36d9-4509-89d5-5b3ef47064e6">
+<div class="colab-df-container" id="df-4d2837fd-3ab2-4698-9e9a-97e5800d34e7">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -8471,7 +8499,7 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-e98871fc-36d9-4509-89d5-5b3ef47064e6')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-4d2837fd-3ab2-4698-9e9a-97e5800d34e7')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -8518,12 +8546,12 @@ pipeline; set <code>RUN_PIPELINE = True</code> to recompute everything from the 
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-e98871fc-36d9-4509-89d5-5b3ef47064e6 button.colab-df-convert');
+        document.querySelector('#df-4d2837fd-3ab2-4698-9e9a-97e5800d34e7 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-e98871fc-36d9-4509-89d5-5b3ef47064e6');
+        const element = document.querySelector('#df-4d2837fd-3ab2-4698-9e9a-97e5800d34e7');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -8791,7 +8819,7 @@ kv_heads          : 2
 tokenizer_vocab   : 151,665
 
 [P1] A service on our RHEL 9 server keeps failing after reboot. How do I check its status, read its logs and make sure it starts automatically at boot?
---- 6.95 tok/s ---
+--- 8.61 tok/s ---
 To check the status of a service on a RHEL 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps:
 
 ### 1. Check the Service Status
@@ -8807,7 +8835,7 @@ This command will show you whether the service is active (running), inactive (no
 To view the logs of the service, you can use the `journalctl` command. For example, to view the logs of `my_service`, you can use
 
 [P2] I cannot SSH into my Amazon EC2 Linux instance after launching it. What should I check to troubleshoot the connection?
---- 8.65 tok/s ---
+--- 9.96 tok/s ---
 There are several steps you can take to troubleshoot the SSH connection to your Amazon EC2 Linux instance:
 
   1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the security group rules for your instance in the AWS Management Console or using the AWS CLI.
@@ -8815,7 +8843,7 @@ There are several steps you can take to troubleshoot the SSH connection to your 
   3. Check the instance IP address: Make sure that you are using the correct IP address to connect to your EC2 instance. You can find the public
 
 [P3] Our PostgreSQL 17 server is running out of disk space because of table bloat. What does VACUUM do and how should I use it?
---- 7.52 tok/s ---
+--- 11.93 tok/s ---
 VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from the table. It is a necessary maintenance task to keep the database running smoothly and efficiently. Here are some key points about VACUUM:
 
 1. Purpose: VACUUM is used to reclaim disk space by removing unused or deleted rows from the table.
@@ -8861,9 +8889,9 @@ size, whereas the PostgreSQL 17 manual says standard VACUUM only marks dead-row 
 return it to the operating system (that needs <code>VACUUM FULL</code>). It also repeats its first sentence as point 1.</li>
 <li><strong>Overall:</strong> the base model knows the general territory, and we saw no invented commands. However, every answer
 is long, markdown-heavy and truncated at 150 tokens, and it does not use the manuals' precise terminology.</li>
-<li><strong>Speed:</strong> 6.95–8.65 tok/s. The first generations in a T4 session run much slower than steady state (the same
-model reaches ~16.8 tok/s in C1), so A2 timings are not used for comparisons. C3 uses a full-length warm-up
-for this reason.</li>
+<li><strong>Speed:</strong> 8.6 → 10.0 → 11.9 tok/s, rising with each prompt even after a full-length warm-up. This is the first
+model on the GPU in the session, and the T4 has not reached steady state yet: the same model runs at ~18.6 tok/s
+in C1. A2 timings are therefore not used for comparisons; C2 and C3 time models only after warm-up.</li>
 </ul>
 </div>
 </div>
@@ -8987,7 +9015,7 @@ Total training tokens per epoch: 14,964
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-548a8583-074f-441a-99e7-e16bd37aaaf2">
+<div class="colab-df-container" id="df-997be3ae-9aa6-42c0-aafb-bd82e860126a">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -9092,7 +9120,7 @@ Total training tokens per epoch: 14,964
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-548a8583-074f-441a-99e7-e16bd37aaaf2')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-997be3ae-9aa6-42c0-aafb-bd82e860126a')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -9139,12 +9167,12 @@ Total training tokens per epoch: 14,964
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-548a8583-074f-441a-99e7-e16bd37aaaf2 button.colab-df-convert');
+        document.querySelector('#df-997be3ae-9aa6-42c0-aafb-bd82e860126a button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-548a8583-074f-441a-99e7-e16bd37aaaf2');
+        const element = document.querySelector('#df-997be3ae-9aa6-42c0-aafb-bd82e860126a');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -9288,7 +9316,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
@@ -9296,7 +9324,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoraConfig</span><span class="p">,</span> <span class="n">TaskType</span><span class="p">,</span> <span class="n">get_peft_model</span><span class="p">,</span> <span class="n">prepare_model_for_kbit_training</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">trl</span><span class="w"> </span><span class="kn">import</span> <span class="n">SFTConfig</span><span class="p">,</span> <span class="n">SFTTrainer</span>
 
-<span class="c1"># clear leftovers from earlier attempts (safe to re-run this cell)</span>
+<span class="c1"># release the A2 model (and anything from an earlier attempt) before training</span>
 <span class="k">for</span> <span class="n">_n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"base"</span><span class="p">,</span> <span class="s2">"trainer"</span><span class="p">,</span> <span class="s2">"peft_model"</span><span class="p">,</span> <span class="s2">"qbase"</span><span class="p">):</span>
     <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">_n</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 <span class="n">free</span><span class="p">()</span>
@@ -9322,6 +9350,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 
 <span class="n">HP</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">per_device_train_batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">gradient_accumulation_steps</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">2e-4</span><span class="p">,</span>
           <span class="n">lr_scheduler_type</span><span class="o">=</span><span class="s2">"cosine"</span><span class="p">,</span> <span class="n">warmup_steps</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<span class="c1"># warmup_steps &lt; 1 is read by transformers 5 as a fraction of the total steps: 0.1 = 10% warm-up ratio</span>
 <span class="c1"># Mixed-precision scaler disabled: on T4 the fp16 GradScaler crashes on bf16 adapter grads.</span>
 <span class="c1"># The 4-bit base still computes in TRAIN_DTYPE; only the small LoRA weights train in fp32.</span>
 <span class="n">sft_args</span> <span class="o">=</span> <span class="n">SFTConfig</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="s2">"results/training/checkpoints"</span><span class="p">,</span> <span class="o">**</span><span class="n">HP</span><span class="p">,</span> <span class="n">per_device_eval_batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
@@ -9349,7 +9378,8 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"adapter"</span><span class="p">:</span> <span class="s2">"B (Balanced)"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="s2">"target_modules"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"q_proj"</span><span class="p">,</span> <span class="s2">"v_proj"</span><span class="p">],</span> <span class="s2">"dropout"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span>
         <span class="s2">"quantization"</span><span class="p">:</span> <span class="s2">"4-bit NF4 + double quant"</span><span class="p">,</span> <span class="s2">"compute_dtype"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">TRAIN_DTYPE</span><span class="p">),</span>
         <span class="s2">"adapter_weight_dtype"</span><span class="p">:</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="s2">"mixed_precision_scaler"</span><span class="p">:</span> <span class="s2">"disabled (T4 fp16/bf16 GradScaler issue)"</span><span class="p">,</span>
-        <span class="s2">"gpu"</span><span class="p">:</span> <span class="n">GPU</span><span class="p">,</span> <span class="o">**</span><span class="n">HP</span><span class="p">,</span>
+        <span class="s2">"gpu"</span><span class="p">:</span> <span class="n">GPU</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">HP</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"warmup_steps"</span><span class="p">},</span>
+        <span class="s2">"warmup_ratio"</span><span class="p">:</span> <span class="n">HP</span><span class="p">[</span><span class="s2">"warmup_steps"</span><span class="p">],</span> <span class="s2">"warmup_note"</span><span class="p">:</span> <span class="s2">"10</span><span class="si">% o</span><span class="s2">f steps (passed as warmup_steps=0.1)"</span><span class="p">,</span>
         <span class="s2">"effective_batch_size"</span><span class="p">:</span> <span class="n">HP</span><span class="p">[</span><span class="s2">"per_device_train_batch_size"</span><span class="p">]</span> <span class="o">*</span> <span class="n">HP</span><span class="p">[</span><span class="s2">"gradient_accumulation_steps"</span><span class="p">],</span>
         <span class="s2">"optimizer"</span><span class="p">:</span> <span class="s2">"paged_adamw_8bit"</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="n">trainer</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">global_step</span><span class="p">,</span> <span class="s2">"trainable_params"</span><span class="p">:</span> <span class="n">tr</span><span class="p">,</span> <span class="s2">"total_params"</span><span class="p">:</span> <span class="n">tot</span><span class="p">,</span>
         <span class="s2">"trainable_pct"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">tr</span> <span class="o">/</span> <span class="n">tot</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"train_examples"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">train_ds</span><span class="p">),</span> <span class="s2">"eval_examples"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">eval_ds</span><span class="p">),</span>
@@ -9359,6 +9389,10 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <span class="n">Path</span><span class="p">(</span><span class="s2">"results/training/training_metadata.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"results/training/training_history.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">hist</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">meta</span><span class="p">])</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"value"</span><span class="p">}))</span>
+
+<span class="c1"># free the training objects so B3 and Part C measure memory and speed on a clean GPU</span>
+<span class="k">del</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">peft_model</span><span class="p">,</span> <span class="n">qbase</span><span class="p">;</span> <span class="n">free</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"VRAM still allocated after B2: </span><span class="si">{</span><span class="n">vram_now</span><span class="p">()</span><span class="si">}</span><span class="s2"> GB"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9499,7 +9533,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <div>
 <progress max="33" style="width:300px; height:20px; vertical-align: middle;" value="33"></progress>
-      [33/33 01:14, Epoch 3/3]
+      [33/33 01:09, Epoch 3/3]
     </div>
 <table border="1" class="dataframe">
 <thead>
@@ -9515,26 +9549,26 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <tbody>
 <tr>
 <td>1</td>
-<td>2.771133</td>
-<td>2.656992</td>
-<td>2.304842</td>
-<td>0.444751</td>
+<td>2.770052</td>
+<td>2.656090</td>
+<td>2.303705</td>
+<td>0.444774</td>
 <td>14964.000000</td>
 </tr>
 <tr>
 <td>2</td>
-<td>2.245349</td>
-<td>2.583326</td>
-<td>2.393129</td>
-<td>0.451544</td>
+<td>2.243023</td>
+<td>2.582531</td>
+<td>2.399172</td>
+<td>0.453161</td>
 <td>29928.000000</td>
 </tr>
 <tr>
 <td>3</td>
-<td>2.563362</td>
-<td>2.569844</td>
-<td>2.409386</td>
-<td>0.454031</td>
+<td>2.561756</td>
+<td>2.569419</td>
+<td>2.415998</td>
+<td>0.453824</td>
 <td>44892.000000</td>
 </tr>
 </tbody>
@@ -9544,7 +9578,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-d3371b81-6438-4897-ab72-3faa2992748b">
+<div class="colab-df-container" id="df-808d87ab-3ea1-4f0b-bb7a-78f1c983f45a">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -9628,16 +9662,20 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <td>cosine</td>
 </tr>
 <tr>
-<th>warmup_steps</th>
-<td>0.1</td>
-</tr>
-<tr>
 <th>weight_decay</th>
 <td>0.0</td>
 </tr>
 <tr>
 <th>max_length</th>
 <td>512</td>
+</tr>
+<tr>
+<th>warmup_ratio</th>
+<td>0.1</td>
+</tr>
+<tr>
+<th>warmup_note</th>
+<td>10% of steps (passed as warmup_steps=0.1)</td>
 </tr>
 <tr>
 <th>effective_batch_size</th>
@@ -9673,7 +9711,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 </tr>
 <tr>
 <th>eval_loss_per_epoch</th>
-<td>[2.8911, 2.657, 2.5833, 2.5698]</td>
+<td>[2.8911, 2.6561, 2.5825, 2.5694]</td>
 </tr>
 <tr>
 <th>eval_perplexity_start_end</th>
@@ -9681,18 +9719,18 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 </tr>
 <tr>
 <th>train_runtime_s</th>
-<td>77.4</td>
+<td>72.3</td>
 </tr>
 <tr>
 <th>peak_vram_gb</th>
-<td>4.14</td>
+<td>1.75</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-d3371b81-6438-4897-ab72-3faa2992748b')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-808d87ab-3ea1-4f0b-bb7a-78f1c983f45a')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -9739,12 +9777,12 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-d3371b81-6438-4897-ab72-3faa2992748b button.colab-df-convert');
+        document.querySelector('#df-808d87ab-3ea1-4f0b-bb7a-78f1c983f45a button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-d3371b81-6438-4897-ab72-3faa2992748b');
+        const element = document.querySelector('#df-808d87ab-3ea1-4f0b-bb7a-78f1c983f45a');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -9766,6 +9804,13 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 </div>
 </div>
 </div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>VRAM still allocated after B2: 0.89 GB
+</pre>
+</div>
+</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-20">
@@ -9773,7 +9818,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -9783,7 +9828,6 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">tl</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"train loss"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">el</span><span class="p">),</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"eval loss"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"optimizer step"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"loss"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"QLoRA Adapter B — loss"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">.3</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"results/charts/training_loss.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="k">del</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">peft_model</span><span class="p">,</span> <span class="n">qbase</span><span class="p">;</span> <span class="n">free</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -9796,7 +9840,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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8OWXXxITE0OtWrUKPaaqqixcuJDu3bvz3HPPFXj9nXfeYcGCBYwePZqAgACAQru9bv9cS5Yswc7OjjVr1mBra2vYPnv27ELjKOyYp06dwsHBwTCYv7AWNoA6deqgqipBQUHUq1ev0H1MIScnB4DU1NQii7JPPvmk1F2AzZo1M3rfO72+3N3dGT16NKNHjyY1NZUuXbowdepUQ1EG+ry++OKLvPjii5w+fZrmzZvzySefGIp4ISoFM49pE0KU4PTp06qDg4MaEhKiXrt2Ld9r8fHxakhIiOri4qKePXvWsN3Ygf62trb5BqrHxcWpLi4uhQ70/+233wocY8iQIaqtra0aGxurqqqqBgcHFxg4n+fChQuqoijqBx98UGRMmzdvVgF17ty5hb7+3nvvqRqNRr148aKqqsYP9J80aZLq4OCgpqWlGbZFRUWpDg4O6u3/DXJz8PzevXsN22JiYlQ7Ozt14MCBhm0zZsxQAXX//v353n/mzBlVq9WqQ4cOVXU6Xb7XdDpdvu9h165d1UaNGhWZj9vlDfS/evVqvu3x8fFqtWrVVG9v7wLnLC8UMtDfmOvr9mtaVVX14YcfVqtXr66qqqqmpaWpN27cyPd6bm6uWqNGDfWhhx4q2w8hhJlJS5kQFi44OJi5c+fy2GOP0aRJE8aMGUNQUBDR0dHMmjWL69evs2jRokInjv3pp59YvXp1ge0vvPAC7777LuvWraNTp04899xzWFlZMXPmTDIzM/noo4+Miu3ll1/m119/5fPPP2fQoEGcOXOGcePGFbqvn58fLVu2ZMGCBUUum7RgwQK0Wi33339/oa/379+fN954g0WLFjFp0iTCw8O5//776dSpE0888QQJCQl89dVXNGrUiNTUVMP77r//fj799FP69OnD0KFDuXLlCt988w3BwcGFdg03btyY3r17M378eGxtbfn2228BmDZtmmGfvBsB3njjDR599FGsra3p168fderU4d1332Xy5MlER0czcOBAnJ2diYqKYtmyZTz11FO89NJLRuW3KL///jtOTk6oqsqlS5cM18F3331XZAteeTP2+goJCaFbt260atUKd3d39uzZw++//264jk6dOsW9997LkCFDCAkJwcrKimXLlnH58mUeffRRc308IUzD3FWhEMI4hw8fVocOHap6e3urGo1GBVQ7Ozv16NGjBfbNaykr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
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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
 "/>
 </div>
 </div>
@@ -9836,7 +9880,7 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 </tr>
 <tr>
 <td style="text-align:left">Optimizer / LR</td>
-<td style="text-align:left">paged AdamW 8-bit, 2e-4, cosine schedule, 10% warm-up</td>
+<td style="text-align:left">paged AdamW 8-bit, 2e-4, cosine schedule, 10% warm-up ratio</td>
 </tr>
 <tr>
 <td style="text-align:left">Epochs / steps</td>
@@ -9848,15 +9892,17 @@ B3 shows the downside of this choice for multi-step troubleshooting questions.</
 </tr>
 <tr>
 <td style="text-align:left">Runtime / peak VRAM</td>
-<td style="text-align:left">77.4 s / 4.14 GB</td>
+<td style="text-align:left">72.3 s / <strong>1.75 GB</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Loss:</strong> eval loss went <strong>2.891 → 2.657 → 2.583 → 2.570</strong> over 3 epochs (−11.1%); perplexity fell from 18.0 to
+<li><strong>Loss:</strong> eval loss went <strong>2.891 → 2.656 → 2.583 → 2.569</strong> over 3 epochs (−11.1%); perplexity fell from 18.0 to
 13.1. Most of the gain comes in epoch 1 and it flattens by epoch 3. Eval loss never rises, so there is no sign
-of overfitting. Training loss is noisy (2.97 → 2.56, dipping to 2.25 at step 22) because each step sees only
+of overfitting. Training loss is noisy (2.97 → 2.56, dipping to 2.24 at step 22) because each step sees only
 16 short examples.</li>
+<li><strong>Memory:</strong> QLoRA training of a 1.5B model peaked at only 1.75 GB, about 12% of the T4's 14.6 GB. The 4-bit base
+model, the small LoRA matrices and gradient checkpointing keep it far below what full fine-tuning would need.</li>
 <li><strong>Precision issue:</strong> with fp16 mixed precision, the gradient scaler failed with
 <code>_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'</code>, because the adapter weights had
 been created in bf16. We disabled the AMP scaler and kept the LoRA weights in fp32, while the 4-bit base still
@@ -9887,7 +9933,7 @@ model's answer against the reference answer.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">PeftModel</span>
@@ -9973,7 +10019,7 @@ There are several steps you can take to troubleshoot the SSH connection to your 
   2. Check the instance status: Make sure that your EC2 instance is running and not in a stopped or terminated state. You can check the instance status in the AWS Management Console or using the AWS CLI.
   3. Check the instance IP address: Make sure that you are using the correct IP address to connect to your EC2 instance. You can find the public
 --- ADAPTER ---
-You can check the status of your instance by running the command "ec2-describe-instances" in the AWS Management Console. If the instance is not running, you can start it by running the command "ec2-run-instances".
+You can check the status of the instance by running the command: sudo ec2-describe-instances. You can also check the status of the security group by running the command: sudo ec2-describe-security-groups.
 
 ==== P3: Our PostgreSQL 17 server is running out of disk space because of table bloat. What does VACUUM do and how should I use it?
 --- BASELINE ---
@@ -9996,7 +10042,7 @@ VACUUM is a command that can be used to reclaim space that has been freed up by 
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-81f671ad-6138-4627-9084-94c962ea490a">
+<div class="colab-df-container" id="df-a4514778-ad26-4d63-9a32-b4106bf12460">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -10028,34 +10074,34 @@ VACUUM is a command that can be used to reclaim space that has been freed up by 
 <tr>
 <th>comparative</th>
 <td>0.136</td>
-<td>0.172</td>
+<td>0.190</td>
 </tr>
 <tr>
 <th>conceptual</th>
 <td>0.155</td>
-<td>0.174</td>
+<td>0.145</td>
 </tr>
 <tr>
 <th>factual</th>
 <td>0.137</td>
-<td>0.180</td>
+<td>0.182</td>
 </tr>
 <tr>
 <th>procedural</th>
 <td>0.136</td>
-<td>0.146</td>
+<td>0.134</td>
 </tr>
 <tr>
 <th>troubleshooting</th>
 <td>0.127</td>
-<td>0.124</td>
+<td>0.131</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-81f671ad-6138-4627-9084-94c962ea490a')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-a4514778-ad26-4d63-9a32-b4106bf12460')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -10102,12 +10148,12 @@ VACUUM is a command that can be used to reclaim space that has been freed up by 
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-81f671ad-6138-4627-9084-94c962ea490a button.colab-df-convert');
+        document.querySelector('#df-a4514778-ad26-4d63-9a32-b4106bf12460 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-81f671ad-6138-4627-9084-94c962ea490a');
+        const element = document.querySelector('#df-a4514778-ad26-4d63-9a32-b4106bf12460');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -10133,9 +10179,9 @@ VACUUM is a command that can be used to reclaim space that has been freed up by 
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>rougeL_base        0.135
-rougeL_adapter     0.151
+rougeL_adapter     0.149
 len_base          85.341
-len_adapter       37.756
+len_adapter       35.829
 dtype: float64
 </pre>
 </div>
@@ -10150,8 +10196,8 @@ dtype: float64
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>B3 — Comparative analysis.</strong></p>
-<p><em>Held-out eval set (41 pairs), ROUGE-L against the reference answers:</em> baseline <strong>0.135</strong> → adapter <strong>0.151</strong>
-(+12%); the adapter is better on 25 of 41 pairs.</p>
+<p><em>Held-out eval set (41 pairs), ROUGE-L against the reference answers:</em> baseline <strong>0.135</strong> → adapter <strong>0.149</strong>
+(+10%); the adapter is better on 24 of 41 pairs.</p>
 <table>
 <thead>
 <tr>
@@ -10162,52 +10208,52 @@ dtype: float64
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">factual</td>
-<td style="text-align:right">0.137</td>
-<td style="text-align:right"><strong>0.180</strong></td>
-</tr>
-<tr>
 <td style="text-align:left">comparative</td>
 <td style="text-align:right">0.136</td>
-<td style="text-align:right"><strong>0.172</strong></td>
+<td style="text-align:right"><strong>0.190</strong></td>
 </tr>
 <tr>
-<td style="text-align:left">conceptual</td>
-<td style="text-align:right">0.155</td>
-<td style="text-align:right"><strong>0.174</strong></td>
-</tr>
-<tr>
-<td style="text-align:left">procedural</td>
-<td style="text-align:right">0.136</td>
-<td style="text-align:right">0.146</td>
+<td style="text-align:left">factual</td>
+<td style="text-align:right">0.137</td>
+<td style="text-align:right"><strong>0.182</strong></td>
 </tr>
 <tr>
 <td style="text-align:left">troubleshooting</td>
 <td style="text-align:right">0.127</td>
-<td style="text-align:right">0.124</td>
+<td style="text-align:right">0.131</td>
+</tr>
+<tr>
+<td style="text-align:left">procedural</td>
+<td style="text-align:right">0.136</td>
+<td style="text-align:right">0.134</td>
+</tr>
+<tr>
+<td style="text-align:left">conceptual</td>
+<td style="text-align:right">0.155</td>
+<td style="text-align:right">0.145</td>
 </tr>
 </tbody>
 </table>
-<p>Mean answer length fell from <strong>85 to 38 words</strong>: the adapter learned the concise, answer-first style of the dataset.</p>
+<p>Mean answer length fell from <strong>85 to 36 words</strong>: the adapter learned the concise, answer-first style of the dataset.</p>
 <p><em>The 3 domain prompts:</em></p>
 <ul>
 <li><strong>P1 (RHEL service):</strong> completeness got worse. The adapter only says to "use the systemctl command" to check
 status, logs and boot behaviour, without the actual <code>systemctl status</code> / <code>journalctl</code> / <code>enable</code> commands the
 baseline gave.</li>
 <li><strong>P2 (EC2 SSH):</strong> correctness got worse (hallucination). The adapter tells the user to run
-"ec2-describe-instances in the AWS Management Console", which mixes a legacy CLI command with the web console.
-It also suggests "ec2-run-instances" to start a stopped instance, but that command launches a new one. The
-baseline's security-group / port 22 / instance-state checklist is more useful.</li>
+<code>sudo ec2-describe-instances</code> and <code>sudo ec2-describe-security-groups</code>. These are legacy EC2 API-tools commands
+(today it is <code>aws ec2 describe-instances</code>), and <code>sudo</code> makes no sense for them. It also skips the real checks
+(port 22, key-file permissions, public IP). The baseline's checklist is more useful.</li>
 <li><strong>P3 (VACUUM):</strong> a mixed result. The core definition is right and shorter, but the adapter advises <em>against</em>
 vacuuming frequently updated tables. The PostgreSQL 17 manual says the opposite: heavily-updated tables should
 be vacuumed more often.</li>
 </ul>
-<p><em>Interpretation:</em> fine-tuning mostly transferred <strong>style</strong> (brevity, the dataset's terminology), which helps on
-short factual and comparative questions but not on open-ended troubleshooting. 161 short pairs and 33 steps can
-teach format, but not enough new knowledge, and the 1–3 sentence targets push the model to compress multi-step
-procedures into one vague sentence. To improve it we would use longer step-by-step answers for procedural and
-troubleshooting pairs, more pairs, Adapter C (adds <code>o_proj</code>), or retrieval over the corpus for exact commands.
-ROUGE-L also partly rewards matching the reference length, so the +12% overstates the real quality gain.</p>
+<p><em>Interpretation:</em> fine-tuning mostly transferred <strong>style</strong> (brevity, the dataset's terminology). It helps on short
+factual and comparative questions, but not on procedural, troubleshooting or conceptual ones. 161 short pairs and
+33 steps can teach format, but not enough new knowledge, and the 1–3 sentence targets push the model to compress
+multi-step procedures into one vague sentence. To improve it we would use longer step-by-step answers for procedural
+and troubleshooting pairs, more pairs, Adapter C (adds <code>o_proj</code>), or retrieval over the corpus for exact commands.
+ROUGE-L also partly rewards matching the reference length, so the +10% overstates the real quality gain.</p>
 </div>
 </div>
 </div>
@@ -10231,7 +10277,7 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">STRATEGIES</span> <span class="o">=</span> <span class="p">{</span>
@@ -10285,33 +10331,33 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <tbody>
 <tr>
 <td style="text-align:left">P1</td>
-<td style="text-align:left">To check the status of a service on a RHEL 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps: ### 1. Check the Service Status You can check the status of a service using the <code>systemctl</code> command. …<br/><strong>17.53 tok/s, 8.558s</strong></td>
-<td style="text-align:left">To check the status of a service on a Red Hat Enterprise Linux (RHEL) 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps: ### Step 1: Check the Service Status You can use the <code>systemctl</code> command to …<br/><strong>9.41 tok/s, 15.946s</strong></td>
-<td style="text-align:left">To manage the status, logs, and automatic startup of a service on your RHEL 9 server, you can use the following steps: ### 1. <strong>Check the Service Status</strong> You can use the <code>systemctl</code> command to check the status of a service: ```bash systemctl status service_name …<br/><strong>16.79 tok/s, 8.936s</strong></td>
-<td style="text-align:left">To diagnose and troubleshoot issues with a service on a RHEL 9 server, you can follow these steps: ### 1. <strong>Check the Service Status</strong> Use the <code>systemctl</code> command to check the status of the service. <code>bash sudo systemctl status &lt;service_name&gt; </code> Replace <code>&lt;service_name&gt;</code> with the …<br/><strong>16.57 tok/s, 9.05s</strong></td>
-<td style="text-align:left">To check the status of a service on a RHEL 9 server, you can use the <code>systemctl</code> command. Here are the steps to check the status, read logs, and ensure the service starts automatically at boot: ### 1. Check the Status of the Service To …<br/><strong>17.41 tok/s, 8.614s</strong></td>
-<td style="text-align:left">To check the status, read logs, and ensure a service starts automatically at boot on an RHEL 9 server, you can follow these steps: ### 1. Check Service Status First, you can use <code>systemctl</code> to check if the service is running: ```bash sudo systemctl status …<br/><strong>17.14 tok/s, 8.75s</strong></td>
-<td style="text-align:left">To manage the status, logs, and automatic startup of a service on your RHEL 9 server, you can use the following steps: ### 1. <strong>Check the Service Status</strong> You can use the <code>systemctl</code> command to check the status of a service: ```bash systemctl status service_name …<br/><strong>17.39 tok/s, 8.623s</strong></td>
+<td style="text-align:left">To check the status of a service on a RHEL 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps: ### 1. Check the Service Status You can check the status of a service using the <code>systemctl</code> command. …<br/><strong>18.06 tok/s, 8.304s</strong></td>
+<td style="text-align:left">To check the status of a service on a Red Hat Enterprise Linux (RHEL) 9 server, read its logs, and ensure it starts automatically at boot, you can follow these steps: ### Step 1: Check the Service Status You can use the <code>systemctl</code> command to …<br/><strong>9.68 tok/s, 15.498s</strong></td>
+<td style="text-align:left">To manage the status, logs, and automatic startup of a service on your RHEL 9 server, you can use the following steps: ### 1. <strong>Check the Service Status</strong> You can use the <code>systemctl</code> command to check the status of a service: ```bash systemctl status service_name …<br/><strong>19.5 tok/s, 7.693s</strong></td>
+<td style="text-align:left">To diagnose and troubleshoot issues with a service on a RHEL 9 server, you can follow these steps: ### 1. <strong>Check the Service Status</strong> Use the <code>systemctl</code> command to check the status of the service. <code>bash sudo systemctl status &lt;service_name&gt; </code> Replace <code>&lt;service_name&gt;</code> with the …<br/><strong>18.4 tok/s, 8.153s</strong></td>
+<td style="text-align:left">To check the status of a service on a RHEL 9 server, you can use the <code>systemctl</code> command. Here are the steps to check the status, read logs, and ensure the service starts automatically at boot: ### 1. Check the Status of the Service To …<br/><strong>18.17 tok/s, 8.256s</strong></td>
+<td style="text-align:left">To check the status, read logs, and ensure a service starts automatically at boot on an RHEL 9 server, you can follow these steps: ### 1. Check Service Status First, you can use <code>systemctl</code> to check if the service is running: ```bash sudo systemctl status …<br/><strong>18.44 tok/s, 8.134s</strong></td>
+<td style="text-align:left">To manage the status, logs, and automatic startup of a service on your RHEL 9 server, you can use the following steps: ### 1. <strong>Check the Service Status</strong> You can use the <code>systemctl</code> command to check the status of a service: ```bash systemctl status service_name …<br/><strong>18.14 tok/s, 8.269s</strong></td>
 </tr>
 <tr>
 <td style="text-align:left">P2</td>
-<td style="text-align:left">There are several steps you can take to troubleshoot the SSH connection to your Amazon EC2 Linux instance: 1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the …<br/><strong>16.66 tok/s, 9.005s</strong></td>
-<td style="text-align:left">There are several steps you can take to troubleshoot why you cannot SSH into your Amazon EC2 Linux instance after launching it. Here are some common issues and their corresponding solutions: 1. <strong>Check the Instance Status:</strong> - Ensure that your EC2 instance is in the …<br/><strong>9.52 tok/s, 15.764s</strong></td>
-<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key configurations and steps to troubleshoot the issue. Here's a step-by-step approach to help you identify the problem: ### 1. <strong>Verify Your SSH Public Key</strong> - If your …<br/><strong>16.38 tok/s, 9.159s</strong></td>
-<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key areas to troubleshoot the issue: ### 1. <strong>Verify EC2 Instance Connection Settings</strong> - <strong>Public IP</strong>: Ensure you are trying to SSH using the correct public IP address …<br/><strong>16.27 tok/s, 9.222s</strong></td>
-<td style="text-align:left">There are several things you can check to troubleshoot the SSH connection to your Amazon EC2 Linux instance: 1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the …<br/><strong>16.47 tok/s, 9.11s</strong></td>
-<td style="text-align:left">When you can't SSH into your Amazon EC2 Linux instance after launching it, you should check the following: 1. <strong>Ensure the Instance is Running</strong>: Make sure your EC2 instance is running. You can check this by visiting the EC2 Dashboard and looking at the status …<br/><strong>16.47 tok/s, 9.11s</strong></td>
-<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key configurations and steps to troubleshoot: 1. SSH Host Key Authentication: If the instance runs on a trusted SSH host as defined in your EC2 instances configuration, check …<br/><strong>16.57 tok/s, 9.054s</strong></td>
+<td style="text-align:left">There are several steps you can take to troubleshoot the SSH connection to your Amazon EC2 Linux instance: 1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the …<br/><strong>19.79 tok/s, 7.579s</strong></td>
+<td style="text-align:left">There are several steps you can take to troubleshoot why you cannot SSH into your Amazon EC2 Linux instance after launching it. Here are some common issues and their corresponding solutions: 1. <strong>Check the Instance Status:</strong> - Ensure that your EC2 instance is in the …<br/><strong>9.83 tok/s, 15.254s</strong></td>
+<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key configurations and steps to troubleshoot the issue. Here's a step-by-step approach to help you identify the problem: ### 1. <strong>Verify Your SSH Public Key</strong> - If your …<br/><strong>18.31 tok/s, 8.194s</strong></td>
+<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key areas to troubleshoot the issue: ### 1. <strong>Verify EC2 Instance Connection Settings</strong> - <strong>Public IP</strong>: Ensure you are trying to SSH using the correct public IP address …<br/><strong>18.21 tok/s, 8.237s</strong></td>
+<td style="text-align:left">There are several things you can check to troubleshoot the SSH connection to your Amazon EC2 Linux instance: 1. Check the security group: Make sure that the security group associated with your EC2 instance allows incoming SSH traffic on port 22. You can check the …<br/><strong>18.56 tok/s, 8.083s</strong></td>
+<td style="text-align:left">When you can't SSH into your Amazon EC2 Linux instance after launching it, you should check the following: 1. <strong>Ensure the Instance is Running</strong>: Make sure your EC2 instance is running. You can check this by visiting the EC2 Dashboard and looking at the status …<br/><strong>19.63 tok/s, 7.64s</strong></td>
+<td style="text-align:left">When you can't SSH into your Amazon EC2 instance after launching it, you should check a few key configurations and steps to troubleshoot: 1. SSH Host Key Authentication: If the instance runs on a trusted SSH host as defined in your EC2 instances configuration, check …<br/><strong>19.94 tok/s, 7.522s</strong></td>
 </tr>
 <tr>
 <td style="text-align:left">P3</td>
-<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from the table. It is a necessary maintenance task to keep the database running smoothly and efficiently. Here are some key points about VACUUM: 1. Purpose: …<br/><strong>16.32 tok/s, 9.192s</strong></td>
-<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is used to reclaim disk space used by deleted rows in a table. When you run <code>VACUUM</code> on a table, PostgreSQL will scan the table and remove any rows that are no longer referenced by any query. This can help …<br/><strong>9.72 tok/s, 15.428s</strong></td>
-<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is designed to free up disk space consumed by table bloat by physically deleting deleted data, rebuilding non-btree indexes, and running the <code>ANALYZE</code> command as needed. It's a critical tool for maintaining database performance and efficiency. ### Important Points to …<br/><strong>17.5 tok/s, 8.57s</strong></td>
-<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is used to reclaim disk space by removing unnecessary rows and shrinking the size of deleted rows, commonly known as "table bloat." Here's a breakdown of what <code>VACUUM</code> does and how you should use it: ### What <code>VACUUM</code> Does 1. …<br/><strong>17.29 tok/s, 8.674s</strong></td>
-<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from tables. It is a necessary maintenance task for any database to keep the database running efficiently. Here are some key points about VACUUM: ### What …<br/><strong>16.57 tok/s, 9.055s</strong></td>
-<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim storage space by removing duplicate rows and shrinking the size of deleted rows. It is typically used to improve the performance of queries that involve large tables, as it can reduce the amount of …<br/><strong>16.69 tok/s, 8.986s</strong></td>
-<td style="text-align:left">The correct concepts are: SELECT, UPDATE, UPDATEs. The postgres database you are managing a MongoDB cloud cluster. What types of data are managed within MongoDB? Options are: - JSON documents - JSON Collection - JSON Schema - JSON stored procedure<br/><strong>17.61 tok/s, 2.954s</strong></td>
+<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from the table. It is a necessary maintenance task to keep the database running smoothly and efficiently. Here are some key points about VACUUM: 1. Purpose: …<br/><strong>18.03 tok/s, 8.318s</strong></td>
+<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is used to reclaim disk space used by deleted rows in a table. When you run <code>VACUUM</code> on a table, PostgreSQL will scan the table and remove any rows that are no longer referenced by any query. This can help …<br/><strong>9.79 tok/s, 15.322s</strong></td>
+<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is designed to free up disk space consumed by table bloat by physically deleting deleted data, rebuilding non-btree indexes, and running the <code>ANALYZE</code> command as needed. It's a critical tool for maintaining database performance and efficiency. ### Important Points to …<br/><strong>19.69 tok/s, 7.62s</strong></td>
+<td style="text-align:left">The <code>VACUUM</code> command in PostgreSQL is used to reclaim disk space by removing unnecessary rows and shrinking the size of deleted rows, commonly known as "table bloat." Here's a breakdown of what <code>VACUUM</code> does and how you should use it: ### What <code>VACUUM</code> Does 1. …<br/><strong>19.86 tok/s, 7.552s</strong></td>
+<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim disk space by removing unused or deleted rows from tables. It is a necessary maintenance task for any database to keep the database running efficiently. Here are some key points about VACUUM: ### What …<br/><strong>19.43 tok/s, 7.719s</strong></td>
+<td style="text-align:left">VACUUM is a command in PostgreSQL that is used to reclaim storage space by removing duplicate rows and shrinking the size of deleted rows. It is typically used to improve the performance of queries that involve large tables, as it can reduce the amount of …<br/><strong>18.35 tok/s, 8.176s</strong></td>
+<td style="text-align:left">The correct concepts are: SELECT, UPDATE, UPDATEs. The postgres database you are managing a MongoDB cloud cluster. What types of data are managed within MongoDB? Options are: - JSON documents - JSON Collection - JSON Schema - JSON stored procedure<br/><strong>17.43 tok/s, 2.984s</strong></td>
 </tr>
 </tbody>
 </table>
@@ -10320,7 +10366,7 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-bd9e13f2-2ffb-455c-ba23-1d1c97727a8a">
+<div class="colab-df-container" id="df-4c956bf7-a6fe-415a-8aa8-4a57f1bbfef4">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -10355,50 +10401,50 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <tbody>
 <tr>
 <th>Greedy</th>
-<td>16.84</td>
-<td>8.92</td>
+<td>18.63</td>
+<td>8.07</td>
 <td>0.81</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Beam Search (4)</th>
-<td>9.55</td>
-<td>15.71</td>
+<td>9.77</td>
+<td>15.36</td>
 <td>0.86</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Top-K (k=50)</th>
-<td>16.89</td>
-<td>8.89</td>
+<td>19.17</td>
+<td>7.84</td>
 <td>0.94</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Top-P (p=0.9)</th>
-<td>16.71</td>
-<td>8.98</td>
+<td>18.82</td>
+<td>7.98</td>
 <td>0.96</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Temp 0.3</th>
-<td>16.82</td>
-<td>8.93</td>
+<td>18.72</td>
+<td>8.02</td>
 <td>0.85</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Temp 0.7</th>
-<td>16.77</td>
-<td>8.95</td>
+<td>18.81</td>
+<td>7.98</td>
 <td>0.89</td>
 <td>150.00</td>
 </tr>
 <tr>
 <th>Temp 1.2</th>
-<td>17.19</td>
-<td>6.88</td>
+<td>18.50</td>
+<td>6.26</td>
 <td>0.94</td>
 <td>117.33</td>
 </tr>
@@ -10407,7 +10453,7 @@ every sampling run. Sampling runs use a fixed seed.</p>
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-bd9e13f2-2ffb-455c-ba23-1d1c97727a8a')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-4c956bf7-a6fe-415a-8aa8-4a57f1bbfef4')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -10454,12 +10500,12 @@ every sampling run. Sampling runs use a fixed seed.</p>
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-bd9e13f2-2ffb-455c-ba23-1d1c97727a8a button.colab-df-convert');
+        document.querySelector('#df-4c956bf7-a6fe-415a-8aa8-4a57f1bbfef4 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-bd9e13f2-2ffb-455c-ba23-1d1c97727a8a');
+        const element = document.querySelector('#df-4c956bf7-a6fe-415a-8aa8-4a57f1bbfef4');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -10491,7 +10537,7 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>C1 — Decoding strategy for deployment.</strong></p>
-<p>For the helpdesk assistant we would deploy <strong>Greedy decoding</strong>. Users need exact, repeatable commands, and greedy produced the expected <code>systemctl</code> and security-group steps at full speed (16.84 tok/s, 8.9 s). Beam search added nothing useful at 1.8× the latency (9.55 tok/s, 15.7 s). Sampling kept the speed (16.7–17.2 tok/s) but hurt reliability: at T = 1.2 the VACUUM answer drifted into MongoDB quiz options, and Top-K (k = 50) claimed VACUUM rebuilds indexes, which the manual does not say. Top-P and T = 0.7 read more naturally (distinct-2 0.89–0.96 vs 0.81), but varied wording adds little to runbook answers. T = 0.3 is a reasonable fallback.</p>
+<p>For the helpdesk assistant we would deploy <strong>Greedy decoding</strong>. Users need exact, repeatable commands, and greedy produced the expected <code>systemctl</code> and security-group steps at full speed (18.63 tok/s, 8.1 s). Beam search added nothing useful at 1.9× the latency (9.77 tok/s, 15.4 s). Sampling kept the speed (18.5–19.2 tok/s) but hurt reliability: at T = 1.2 the VACUUM answer drifted into MongoDB quiz options, and Top-K (k = 50) claimed VACUUM rebuilds indexes, which the manual does not say. Top-P and T = 0.7 read more naturally (distinct-2 0.89–0.96 vs 0.81), but varied wording adds little to runbook answers. T = 0.3 is a reasonable fallback.</p>
 </div>
 </div>
 </div>
@@ -10500,7 +10546,7 @@ every sampling run. Sampling runs use a fixed seed.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">BEST_STRATEGY</span> <span class="o">=</span> <span class="s2">"Greedy"</span>   <span class="c1"># &lt;- change after reading the table if another strategy is better</span>
@@ -10529,7 +10575,7 @@ after warm-up.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">draft</span> <span class="o">=</span> <span class="n">load_bf16</span><span class="p">(</span><span class="n">DRAFT_MODEL</span><span class="p">)</span>
@@ -10594,14 +10640,14 @@ after warm-up.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>[transformers] Passing `generation_config` together with generation-related arguments=({'max_new_tokens', 'use_cache', 'min_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+<pre>[transformers] Passing `generation_config` together with generation-related arguments=({'max_new_tokens', 'min_new_tokens', 'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-e4dd9af1-3804-4eb5-a88a-568583cb308a">
+<div class="colab-df-container" id="df-07d6a646-07fa-438f-85d7-9298b9c577f9">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -10634,32 +10680,32 @@ after warm-up.</p>
 <tr>
 <th>0</th>
 <td>P1</td>
-<td>16.38</td>
-<td>12.39</td>
-<td>9.156</td>
-<td>12.104</td>
-<td>0.76</td>
+<td>18.08</td>
+<td>13.37</td>
+<td>8.298</td>
+<td>11.217</td>
+<td>0.74</td>
 <td>False</td>
 <td>72</td>
 </tr>
 <tr>
 <th>1</th>
 <td>P2</td>
-<td>16.41</td>
-<td>10.91</td>
-<td>9.142</td>
-<td>13.748</td>
-<td>0.66</td>
+<td>19.34</td>
+<td>11.91</td>
+<td>7.755</td>
+<td>12.591</td>
+<td>0.62</td>
 <td>True</td>
 <td>150</td>
 </tr>
 <tr>
 <th>2</th>
 <td>P3</td>
-<td>16.40</td>
-<td>5.42</td>
-<td>9.146</td>
-<td>27.663</td>
+<td>17.88</td>
+<td>5.91</td>
+<td>8.387</td>
+<td>25.377</td>
 <td>0.33</td>
 <td>False</td>
 <td>90</td>
@@ -10669,7 +10715,7 @@ after warm-up.</p>
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-e4dd9af1-3804-4eb5-a88a-568583cb308a')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-07d6a646-07fa-438f-85d7-9298b9c577f9')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -10716,12 +10762,12 @@ after warm-up.</p>
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-e4dd9af1-3804-4eb5-a88a-568583cb308a button.colab-df-convert');
+        document.querySelector('#df-07d6a646-07fa-438f-85d7-9298b9c577f9 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-e4dd9af1-3804-4eb5-a88a-568583cb308a');
+        const element = document.querySelector('#df-07d6a646-07fa-438f-85d7-9298b9c577f9');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -10739,7 +10785,7 @@ after warm-up.</p>
       }
     </script>
 </div>
-<div id="id_d34de5a5-538c-4a99-96c6-37b5ccf342b7">
+<div id="id_d983992c-2890-42ad-8330-1899ed93d41a">
 <style>
       .colab-df-generate {
         background-color: #E8F0FE;
@@ -10779,7 +10825,7 @@ after warm-up.</p>
 <script>
       (() => {
       const buttonEl =
-        document.querySelector('#id_d34de5a5-538c-4a99-96c6-37b5ccf342b7 button.colab-df-generate');
+        document.querySelector('#id_d983992c-2890-42ad-8330-1899ed93d41a button.colab-df-generate');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
@@ -10796,7 +10842,7 @@ after warm-up.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Mean speed-up: 0.58x | peak VRAM with both models: 7.16 GB
+<pre>Mean speed-up: 0.56x | peak VRAM with both models: 4.78 GB
 </pre>
 </div>
 </div>
@@ -10824,35 +10870,35 @@ after warm-up.</p>
 <tbody>
 <tr>
 <td style="text-align:left">P1</td>
-<td style="text-align:right">16.38</td>
-<td style="text-align:right">12.39</td>
-<td style="text-align:right">0.76×</td>
-<td style="text-align:left">9.2 s → 12.1 s</td>
+<td style="text-align:right">18.08</td>
+<td style="text-align:right">13.37</td>
+<td style="text-align:right">0.74×</td>
+<td style="text-align:left">8.3 s → 11.2 s</td>
 <td style="text-align:center">no (first 72 tokens match)</td>
 </tr>
 <tr>
 <td style="text-align:left">P2</td>
-<td style="text-align:right">16.41</td>
-<td style="text-align:right">10.91</td>
-<td style="text-align:right">0.66×</td>
-<td style="text-align:left">9.1 s → 13.7 s</td>
+<td style="text-align:right">19.34</td>
+<td style="text-align:right">11.91</td>
+<td style="text-align:right">0.62×</td>
+<td style="text-align:left">7.8 s → 12.6 s</td>
 <td style="text-align:center">yes (all 150)</td>
 </tr>
 <tr>
 <td style="text-align:left">P3</td>
-<td style="text-align:right">16.40</td>
-<td style="text-align:right">5.42</td>
+<td style="text-align:right">17.88</td>
+<td style="text-align:right">5.91</td>
 <td style="text-align:right">0.33×</td>
-<td style="text-align:left">9.1 s → 27.7 s</td>
+<td style="text-align:left">8.4 s → 25.4 s</td>
 <td style="text-align:center">no (first 90 tokens match)</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Speculative decoding was slower on all three prompts.</strong> Reasons:<ul>
+<li><strong>Speculative decoding was slower on all three prompts</strong> (mean 0.56×). Reasons:<ul>
 <li>The draft model (494 M) is only ~3× smaller than the target (1.54 B), so each draft token costs about a third
 of a target step.</li>
-<li>At batch size 1, the 1.5B target already generates a token in ~60 ms on the T4, so drafting plus verification
+<li>At batch size 1, the 1.5B target already generates a token in ~55 ms on the T4, so drafting plus verification
 overhead outweighs the saved target steps.</li>
 <li>Once the two models' outputs drift apart, more draft tokens are rejected; P3 is the worst case at 0.33×.</li>
 </ul>
@@ -10861,7 +10907,8 @@ overhead outweighs the saved target steps.</li>
 identical, but P1 and P3 diverge after 72 and 90 tokens. This is a numerical effect, not a quality change: the
 T4 emulates bf16, and verifying several draft tokens in one forward pass gives slightly different logits than
 one-token steps, so near-tied tokens can flip. The shared prefixes cover about half of each answer.</li>
-<li><strong>Memory:</strong> the draft adds about 1 GB (C3), so both models fit easily in the T4's 15 GB.</li>
+<li><strong>Memory:</strong> the draft adds about 1 GB (C3: 2.02 → 3.02 GB), so both models fit easily in the T4's 14.6 GB.
+(The 4.78 GB peak printed above includes 0.89 GB that stayed allocated after B2, see C3.)</li>
 <li>Speculative decoding pays off with a much larger target (7B+) and a small, well-aligned draft. At 1.5B on a T4
 it is not worth it.</li>
 </ul>
@@ -10886,16 +10933,16 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">bnb_c3</span> <span class="o">=</span> <span class="n">BitsAndBytesConfig</span><span class="p">(</span><span class="n">load_in_4bit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bnb_4bit_quant_type</span><span class="o">=</span><span class="s2">"nf4"</span><span class="p">,</span> <span class="n">bnb_4bit_compute_dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bfloat16</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 4-bit compute dtype: fp16 on T4 (no native bf16, same as B2), bf16 on GPUs that support it</span>
+<span class="n">bnb_c3</span> <span class="o">=</span> <span class="n">BitsAndBytesConfig</span><span class="p">(</span><span class="n">load_in_4bit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bnb_4bit_quant_type</span><span class="o">=</span><span class="s2">"nf4"</span><span class="p">,</span> <span class="n">bnb_4bit_compute_dtype</span><span class="o">=</span><span class="n">TRAIN_DTYPE</span><span class="p">)</span>
 <span class="n">N_WARMUP</span> <span class="o">=</span> <span class="mi">2</span>   <span class="c1"># full-length warm-up generations per configuration before timing</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">bench</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">assistant</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cfg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">cfg</span> <span class="ow">or</span> <span class="n">BEST_CFG</span>
-    <span class="c1"># Full-length warm-up: with only an 8-token warm-up, bf16 measured ~6 tok/s when it was the first model in a</span>
-    <span class="c1"># fresh T4 session vs ~16.6 tok/s later in the session (cold GPU clocks / kernel selection).</span>
+    <span class="c1"># Full-length warm-up on every configuration, so no configuration is timed on a cold GPU.</span>
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">PRODUCTION_PROMPTS</span><span class="p">[:</span><span class="n">N_WARMUP</span><span class="p">]:</span>
         <span class="n">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">assistant</span><span class="o">=</span><span class="n">assistant</span><span class="p">)</span>
     <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">reset_peak_memory_stats</span><span class="p">()</span>
@@ -10906,9 +10953,10 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="n">tps</span><span class="p">,</span> <span class="n">rate</span><span class="p">):</span> <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1_000_000</span> <span class="o">/</span> <span class="n">tps</span> <span class="o">/</span> <span class="mi">3600</span> <span class="o">*</span> <span class="n">rate</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 
-<span class="k">for</span> <span class="n">_n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"base"</span><span class="p">,</span> <span class="s2">"m"</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">,</span> <span class="s2">"q_ft"</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">_n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"base"</span><span class="p">,</span> <span class="s2">"ft"</span><span class="p">,</span> <span class="s2">"trainer"</span><span class="p">,</span> <span class="s2">"peft_model"</span><span class="p">,</span> <span class="s2">"qbase"</span><span class="p">,</span> <span class="s2">"m"</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">,</span> <span class="s2">"q_ft"</span><span class="p">):</span>
     <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">_n</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 <span class="n">free</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"VRAM allocated before C3: </span><span class="si">{</span><span class="n">vram_now</span><span class="p">()</span><span class="si">}</span><span class="s2"> GB (should be ~0, so peak VRAM below is per configuration)"</span><span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="n">m</span> <span class="o">=</span> <span class="n">load_bf16</span><span class="p">();</span> <span class="n">results</span><span class="p">[</span><span class="s2">"bfloat16 (Part A baseline)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">bench</span><span class="p">(</span><span class="n">m</span><span class="p">);</span> <span class="k">del</span> <span class="n">m</span><span class="p">;</span> <span class="n">free</span><span class="p">()</span>
@@ -10939,6 +10987,13 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>VRAM allocated before C3: 0.89 GB (should be ~0, so peak VRAM below is per configuration)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Loading weights:   0%|          | 0/338 [00:00&lt;?, ?it/s]</pre>
 </div>
 </div>
@@ -10957,7 +11012,7 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="colab-df-container" id="df-5af5718f-f52b-4dcc-9e7b-4e95d52e9c17">
+<div class="colab-df-container" id="df-70ec2d49-55f0-41cf-8230-764dea9e4f04">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -10989,39 +11044,39 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 <tr>
 <th>0</th>
 <td>bfloat16 (Part A baseline)</td>
-<td>2.89</td>
-<td>16.76</td>
-<td>58.01</td>
-<td>198.89</td>
+<td>3.77</td>
+<td>18.93</td>
+<td>51.36</td>
+<td>176.09</td>
 <td>1.000</td>
-<td>16.21–17.89</td>
+<td>18.28–20.17</td>
 </tr>
 <tr>
 <th>1</th>
 <td>4-bit NF4 quantized</td>
-<td>1.17</td>
-<td>13.46</td>
-<td>72.23</td>
-<td>247.65</td>
-<td>0.459</td>
-<td>13.2–13.75</td>
+<td>2.02</td>
+<td>18.39</td>
+<td>52.87</td>
+<td>181.26</td>
+<td>0.437</td>
+<td>17.7–19.56</td>
 </tr>
 <tr>
 <th>2</th>
 <td>4-bit + Speculative Decoding (Step 2)</td>
-<td>2.15</td>
-<td>10.13</td>
-<td>95.97</td>
-<td>329.06</td>
-<td>0.484</td>
-<td>6.24–14.0</td>
+<td>3.02</td>
+<td>14.63</td>
+<td>66.45</td>
+<td>227.84</td>
+<td>0.437</td>
+<td>12.35–16.62</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="colab-df-buttons">
 <div class="colab-df-container">
-<button class="colab-df-convert" onclick="convertToInteractive('df-5af5718f-f52b-4dcc-9e7b-4e95d52e9c17')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<button class="colab-df-convert" onclick="convertToInteractive('df-70ec2d49-55f0-41cf-8230-764dea9e4f04')" style="display:none;" title="Convert this dataframe to an interactive table.">
 <svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
 <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
 </svg>
@@ -11068,12 +11123,12 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
   </style>
 <script>
       const buttonEl =
-        document.querySelector('#df-5af5718f-f52b-4dcc-9e7b-4e95d52e9c17 button.colab-df-convert');
+        document.querySelector('#df-70ec2d49-55f0-41cf-8230-764dea9e4f04 button.colab-df-convert');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
       async function convertToInteractive(key) {
-        const element = document.querySelector('#df-5af5718f-f52b-4dcc-9e7b-4e95d52e9c17');
+        const element = document.querySelector('#df-70ec2d49-55f0-41cf-8230-764dea9e4f04');
         const dataTable =
           await google.colab.kernel.invokeFunction('convertToInteractive',
                                                     [key], {});
@@ -11091,7 +11146,7 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
       }
     </script>
 </div>
-<div id="id_58f1b725-e517-4818-a09e-6b05c1504d13">
+<div id="id_6192deb8-8289-4db9-959a-9609f0109448">
 <style>
       .colab-df-generate {
         background-color: #E8F0FE;
@@ -11131,7 +11186,7 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 <script>
       (() => {
       const buttonEl =
-        document.querySelector('#id_58f1b725-e517-4818-a09e-6b05c1504d13 button.colab-df-generate');
+        document.querySelector('#id_6192deb8-8289-4db9-959a-9609f0109448 button.colab-df-generate');
       buttonEl.style.display =
         google.colab.kernel.accessAllowed ? 'block' : 'none';
 
@@ -11156,19 +11211,31 @@ Cost / 1M tokens = (1,000,000 ÷ throughput) ÷ 3600 × hourly rate.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><em>"ROUGE-L vs bf16 output"</em> measures how much the quantized / speculative answers drift from the bf16 answers for the
 same 10 prompts (1.0 = identical) — a cheap proxy for the quality trade-off of quantization. Each configuration
-is timed after two full-length warm-up generations; the narrow per-prompt tok/s range shows the timings are stable.</p>
+is timed after two full-length warm-up generations, and the last column shows how much the speed varies between prompts.</p>
+<p><em>Note on peak VRAM:</em> 0.89 GB was still allocated when C3 started (printed above the table): memory from B2's
+training that was not released even after deleting the trainer and model. Every peak in the table includes it, so
+the memory each configuration itself needs is the peak minus 0.89 GB: <strong>bf16 2.88 GB, 4-bit 1.13 GB,
+4-bit + speculative 2.13 GB</strong>. Throughput and cost are not affected.</p>
 <p><strong>C3 — Recommendation.</strong></p>
-<p>We would deploy the <strong>bf16 model on a T4</strong>. It is the cheapest per token (<strong>₹58.01 per 1M tokens</strong> at
-16.76 tok/s) and it is the quality reference. 4-bit NF4 cuts peak VRAM by 60% (2.89 → 1.17 GB) but is about 20%
-slower (13.46 tok/s, ₹72.23/1M), because bitsandbytes de-quantizes weights at every step. Its greedy answers also
-drift noticeably from bf16 (ROUGE-L 0.46), so we would switch to 4-bit only if memory became the constraint
-(a smaller GPU, or several models or larger batches on one GPU). Adding speculative decoding on top is the most
-expensive option (₹95.97/1M, 10.13 tok/s, unstable 6.2–14.0 tok/s per prompt) and is not worth it at this model size.</p>
+<p>For a single helpdesk instance on a T4 we would deploy <strong>bf16</strong>. It is the cheapest per token (<strong>₹51.36 per 1M
+tokens</strong> at 18.93 tok/s) and it is the quality reference. 4-bit NF4 is a close second (₹52.87/1M, 18.39 tok/s, only
+3% slower) and needs 61% less memory (1.13 vs 2.88 GB). That makes it the better choice as soon as memory is the
+constraint (a smaller GPU, several models or more concurrent users on one GPU), but its greedy answers differ
+noticeably from bf16 (ROUGE-L 0.44), so we would check its quality on the eval set first. Adding speculative
+decoding on top is the most expensive option (₹66.45/1M, 14.63 tok/s, 12.4–16.6 tok/s per prompt) and is not
+worth it at this model size.</p>
 <ul>
-<li>At the A100 rate (₹12/hr) the ranking is the same: ₹198.89 / ₹247.65 / ₹329.06 per 1M tokens.</li>
-<li><strong>Optional extension</strong> (fine-tuned adapter + 4-bit + speculative): 2.16 GB, 7.31 tok/s, ₹133.0/1M tokens,
-the slowest setup, because the unmerged LoRA layers add work on every step. For production we would merge the
-adapter into the bf16 weights so it costs nothing at inference time.</li>
+<li>At the A100 rate (₹12/hr) the ranking is the same: ₹176.09 / ₹181.26 / ₹227.84 per 1M tokens.</li>
+<li><strong>Compute dtype matters for 4-bit on a T4.</strong> bitsandbytes de-quantizes the weights to the compute dtype at every
+step. With fp16 compute (as here), 4-bit is within 3% of bf16. When we tried bf16 compute, which the T4 can only
+emulate, 4-bit was about 20% slower than bf16.</li>
+<li>4-bit and 4-bit + speculative have the same ROUGE-L (0.437) because, with greedy decoding, speculative decoding
+reproduces the 4-bit target's answers; it changes speed, not content.</li>
+<li><strong>Optional extension</strong> (fine-tuned adapter + 4-bit + speculative): 3.03 GB peak (2.14 GB without the 0.89 GB
+carry-over), 9.68 tok/s, ₹100.44/1M tokens. This is the slowest setup, because the unmerged LoRA layers add work on
+every step. Quality is mixed: P1 now gives the exact <code>systemctl status</code> / <code>journalctl -u</code> / <code>systemctl enable</code>
+commands, but P3 repeats the same sentence four times (a greedy repetition loop). For production we would merge the
+adapter into the weights and add a repetition penalty.</li>
 </ul>
 </div>
 </div>
@@ -11189,7 +11256,7 @@ adapter into the bf16 weights so it costs nothing at inference time.</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">peft</span><span class="w"> </span><span class="kn">import</span> <span class="n">PeftModel</span>
@@ -11212,10 +11279,16 @@ adapter into the bf16 weights so it costs nothing at inference time.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Adapter + 4-bit + speculative: 2.16 GB | 7.31 tok/s | ₹133.0/1M tokens (T4)
+<pre>Adapter + 4-bit + speculative: 3.03 GB | 9.68 tok/s | ₹100.44/1M tokens (T4)
 
 [P1] A service on our RHEL 9 server keeps failing after reboot. How do I check its status, read its logs and make sure it starts automatically at boot?
-You can use the systemctl command to check the status of the service, read the logs and make sure it starts automatically at boot.
+Run the following commands to check the status of the service, read its logs and make sure it starts automatically at boot:
+
+```bash
+sudo systemctl status &lt;service_name&gt;
+sudo journalctl -u &lt;service_name&gt;
+sudo systemctl enable &lt;service_name&gt;
+```
 
 [P2] I cannot SSH into my Amazon EC2 Linux instance after launching it. What should I check to troubleshoot the connection?
 You can check the following:
@@ -11245,7 +11318,7 @@ VACUUM is a system maintenance command that can be used to reclaim disk space by
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -11267,9 +11340,9 @@ VACUUM is a system maintenance command that can be used to reclaim disk space by
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4de958af-f52d-438c-879f-54a41cd48997" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4ef7e622-4820-42dc-bdc2-3027c383d3a7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('4de958af-f52d-438c-879f-54a41cd48997');
+var element = document.getElementById('4ef7e622-4820-42dc-bdc2-3027c383d3a7');
 
     async function download(id, filename, size) {
       if (!google.colab.kernel.accessAllowed) {
@@ -11316,18 +11389,18 @@ var element = document.getElementById('4de958af-f52d-438c-879f-54a41cd48997');
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e6180844-b8ee-4d0c-921c-5339b6019fa7" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="26377f19-5eae-4ef3-b998-e5dd58fd6cef" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e6180844-b8ee-4d0c-921c-5339b6019fa7');
-download("download_a97189dc-1a63-4541-abc4-c8243eeafac2", "assignment_1B_results.zip", 2695286)
+var element = document.getElementById('26377f19-5eae-4ef3-b998-e5dd58fd6cef');
+download("download_fc50ccb5-1147-4a61-a484-af67c4438726", "assignment_1B_results.zip", 2694572)
 </script>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="8b3478f0-136f-46e5-ab39-313c27842a77" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fa1fc745-9438-419d-a457-f4fab6560f19" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('8b3478f0-136f-46e5-ab39-313c27842a77');
+var element = document.getElementById('fa1fc745-9438-419d-a457-f4fab6560f19');
 
     async function download(id, filename, size) {
       if (!google.colab.kernel.accessAllowed) {
@@ -11374,10 +11447,10 @@ var element = document.getElementById('8b3478f0-136f-46e5-ab39-313c27842a77');
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e85301df-b673-4dbe-9ce9-527cdec1f14b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="50551cde-d888-4e82-8b0e-38a3191e1b7f" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e85301df-b673-4dbe-9ce9-527cdec1f14b');
-download("download_94515ff9-a56b-4035-9e6d-e28dfab1f24c", "assignment_1B_adapter.zip", 10176725)
+var element = document.getElementById('50551cde-d888-4e82-8b0e-38a3191e1b7f');
+download("download_65932fff-a443-4199-9a66-557e00467712", "assignment_1B_adapter.zip", 10176419)
 </script>
 </div>
 </div>
