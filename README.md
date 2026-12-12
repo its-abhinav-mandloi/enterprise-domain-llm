@@ -36,10 +36,11 @@ Full matrix: [`submission/rubric_compliance.md`](submission/rubric_compliance.md
 - **Part A1 — done.** Page-level cleaning: 9,239 raw pages → 9,197 (length < 100 chars) → 9,008 (TOC pages) →
   8,908 (exact + normalised-text dedup) → 8,692 (langdetect on every page). Stats per step in
   `results/corpus_statistics.json` / `.csv`.
-- **Part B1 — done, spot-check pending.** Dataset rebuilt (old extractive version kept in `data/legacy/`): 202 pairs,
+- **Part B1 — done.** Dataset rebuilt (old extractive version kept in `data/legacy/`): 202 pairs,
   161 train / 41 eval (seed 42), all audit gates pass. Manual review sheet: `results/dataset_quality/spot_check_sheet.md`.
-- **Parts A2, B2, B3, C1, C2, C3 — ready, need the T4 run.** The code is in `notebooks/assignment_1B_colab_t4.ipynb`
-  and runs end to end; the real numbers come from running it on a Colab T4.
+- **Parts A2, B2, B3, C1, C2, C3 — done.** `notebooks/assignment_1B_colab_t4.ipynb` was run top to bottom on one
+  Colab T4; outputs are in `results/`, the trained adapter in `models/lora_adapter/`, and the HTML export in
+  `submission/assignment_1B.html`. Measured numbers per part are in the rubric matrix linked above.
 - **Legacy:** the old Apple M4 / MPS results are kept only for comparison in `results/legacy_mps/`,
   `models/legacy_mps_lora_adapter/`, `notebooks/legacy/` and `submission/legacy_mps/` (see `REVIEW_CHANGES.md`).
 
